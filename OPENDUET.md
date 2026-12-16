@@ -1,7 +1,7 @@
 # OpenDuet Desktop
 
 Локальная ветка openduet/freeze основана на oleyyu/OpenClaudeDesktop 783646d1.
-Рабочий каталог — next-4.16336.0/app. Нативный OpenDuet остаётся отдельным проектом.
+Рабочий каталог — next-4.16336.0/app. Сохраните рядом каталог harness из того же коммита для импорта shell-description.js. Нативный OpenDuet остаётся отдельным проектом.
 
 ## Запуск
 
