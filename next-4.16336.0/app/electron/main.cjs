@@ -1923,10 +1923,12 @@ function sharedConfig() {
   return shared;
 }
 // Quick Entry's global shortcut (official eF(ZP.QUICK_ENTRY, accelerator) over globalShortcut.register). The saved
-// preference has the original's shape — "off", or { accelerator } — and defaults to the original's accelerator for the
-// web Quick Entry, oUe = "Alt+Space". Its macOS default "double-tap-option" needs the native key monitor of
-// @ant/claude-swift, which this build does not have, so that value reads as the default accelerator.
-const QUICK_ENTRY_DEFAULT_ACCELERATOR = "Alt+Space";
+// preference has the original's shape — "off", or { accelerator }. OpenDuet registers no global shortcut by
+// default (the original's web Quick Entry accelerator, oUe = "Alt+Space" / Option+Space, stays off so it cannot
+// hijack Option+Space system-wide); an explicit { accelerator } preference still registers. Its macOS default
+// "double-tap-option" needs the native key monitor of @ant/claude-swift, which this build does not have, so that
+// value also reads as no shortcut.
+const QUICK_ENTRY_DEFAULT_ACCELERATOR = null;
 function quickEntryAcceleratorPreference() {
   const saved = config?.quickEntryShortcut;
   if (saved === "off") return null;
