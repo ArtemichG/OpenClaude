@@ -1,3 +1,4 @@
+import { ToolSidebar } from "./duet/ToolSidebar.jsx";
 import { DesktopIcon } from "./duet/DesktopIcon.jsx";
 import {startFileContextDrag} from "./file-context-drag.mjs";
 import {dispatchTerminalFind} from "./terminal-find-model.mjs";
@@ -341,7 +342,7 @@ import { setCodeThemes } from "./code-theme-store.mjs";
 import { applyAppearanceRoot, applyChatFontRoot, cdsFontFor, CHAT_FONT_STORAGE_KEY, FONT_CHANGE_EVENT, PERSISTED_INTERFACE_FONT_KEY, resolveInterfaceFont } from "./appearance-root.mjs";
 import { useOfficialEditorPrefsRoot } from "./settings-pages-host.jsx";
 import codeThemeColors from "./generated/code-theme-colors.json";
-import { fileListRoute, paneShortcut, paneShortcutKind } from "./pane-shortcuts.mjs";
+import { fileListRoute, paneShortcutKind } from "./pane-shortcuts.mjs";
 import { SourceTerminalPane } from "./source-terminal-pane.jsx";
 import { SourcePreviewPane, usePreviewSnapshot } from "./source-preview-pane.jsx";
 import { previewRunningToolLabel } from "./preview-model.mjs";
@@ -999,6 +1000,7 @@ function App({ side = 0, initialSession = null }) {
   // again when they close or the window widens (pane-sidebar-squeeze.mjs). Worked out during render, in the same commit
   // as the layout change: an effect would first commit the closed pane beside a still-folded sidebar, and the session
   // rail (rail-layout Yx) would take that wide transient row as room to dock and never measure again.
+  const [toolsOpen, setToolsOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(() => window.innerWidth);
   useEffect(() => {
     const sync = () => setWindowWidth(window.innerWidth);
@@ -1008,8 +1010,8 @@ function App({ side = 0, initialSession = null }) {
   const localSqueezeLayout = useSyncExternalStore(tileStore.subscribe, () => tileStore.getState().sessions[current ?? HOME_TILE_KEY]?.tileLayout ?? null);
   const cloudSqueezeLayout = useSyncExternalStore(tileStore.subscribe, () => tileStore.getState().sessions[activeCloudSessionId ? `cloud:${activeCloudSessionId}` : HOME_TILE_KEY]?.tileLayout ?? null);
   const squeezeLayout = (!current && mode === "code" && section === "new" && activeCloudSessionId) ? cloudSqueezeLayout : localSqueezeLayout;
-  const paneSqueeze = side === 0 && !NO_SIDEBAR && !PANE_WINDOW && paneSqueezesSidebar({ layout: squeezeLayout, config: lineTileConfig(),
-    windowWidth, sidebarWidth: effectiveSidebarWidth(sidebarWidth, sidebarFloor) });
+  const paneSqueeze = side === 0 && !NO_SIDEBAR && !PANE_WINDOW && ((toolsOpen && windowWidth - effectiveSidebarWidth(sidebarWidth, sidebarFloor) < 760) || paneSqueezesSidebar({ layout: squeezeLayout, config: lineTileConfig(),
+    windowWidth, sidebarWidth: effectiveSidebarWidth(sidebarWidth, sidebarFloor) }));
   const narrowViewport = narrowMedia || cuDocked || paneSqueeze;
   const narrowRef = useRef(narrowViewport);
   narrowRef.current = narrowViewport;
@@ -1895,6 +1897,9 @@ function App({ side = 0, initialSession = null }) {
   useEffect(() => () => { agentOpeners.current.clear(); }, []);
   const btwControllerRef = useRef(null);
   const [popouts, setPopouts] = useState([]);
+  const toolsAvailable = mode === "code" && section === "new" && !PANE_WINDOW && !cloudViewActive;
+  const showTools = toolsAvailable && toolsOpen && !hasPane;
+  useEffect(() => { setToolsOpen(false); }, [hasPane, current, mode, section, sideChat.open]);
   const popoutKeys = useMemo(() => new Set(popouts.map((entry) => `${entry.sessionId}:${entry.pane}`)), [popouts]);
   const openPaneTile = useCallback((kind, sessionId = tileOwnerRef.current) => {
     // A pane window has its one pane; files it opens go to the main window (openFileRef).
@@ -4203,10 +4208,11 @@ function App({ side = 0, initialSession = null }) {
         if (!e.repeat) toggleTerminalPane();
         return;
       }
-      const paneKind = paneShortcutKind(e);
+      const paneKind = modeRef.current === "code" && e.code === "KeyB" && e.metaKey && e.shiftKey && !e.altKey && !e.ctrlKey && !e.isComposing
+        ? "preview" : paneShortcutKind(e);
       if (paneKind) {
         e.preventDefault();
-        if (paneShortcut(e)) paneShortcutRef.current?.(paneKind);
+        if (!e.repeat) paneShortcutRef.current?.(paneKind);
         return;
       }
       // pR cmd+w (shared-21-D098Wd--.js:14357-14360) with File > Close Session (index.chunk-ChZ67Jhw.js
@@ -4645,7 +4651,7 @@ function App({ side = 0, initialSession = null }) {
   useEffect(() => { if (!commandContext.sideQuestions) setSideChat(value => value.open ? { open: false, pending: null } : value); }, [commandContext.sideQuestions]);
   useEffect(() => {
     const toggle = (event) => {
-      if (event.repeat || event.isComposing || !event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || event.key !== ";") return;
+      if (event.repeat || event.isComposing || !event.metaKey || event.shiftKey || event.altKey || event.ctrlKey || (event.key !== ";" && event.code !== "Semicolon")) return;
       if (!currentRef.current || settings || !splitActiveRef.current) return;
       // G9: in Chat, ⌘; is Chat's side chat (its own btw_side_chat listener, ca2ef848d c0: source-chat-side-chat-v4-adapters.jsx).
       if (modeRef.current === "chat") return;
@@ -11037,8 +11043,8 @@ function App({ side = 0, initialSession = null }) {
           // R4i-graph GR3: the session pane's root is YI (`p(YI, {onDropped: jn, appDrag: Mn, disabled: me || !Bt, …})`):
           // a drop anywhere over the Code pane goes to the composer; inert (filesElsewhere) on Chat / Cowork.
           <SourcePaneDropZone dropRef={paneDropRef} owner={fileContextOwner} filesElsewhere={mode !== "code"} disabled={!composerAttachable || cloudViewActive}>
-          <div className="source-chat-tile-content" data-surface={mode} data-section={section} data-home={(!current && !cloudViewActive && section === "new") || undefined} data-incognito-home={(incognitoDraft && !cloudViewActive) || undefined} data-quiet-start={(mode === "code" && !current && !cloudViewActive && section === "new") || undefined} data-cloud-active={cloudViewActive ? "true" : undefined}>
-            {!artifactPreviewOpen && !(incognitoShell && !current) && <SourceTitlebar surface={mode} activityOpen={activityShown}
+          <div className="source-chat-tile-content" data-tools-open={showTools || undefined} data-surface={mode} data-section={section} data-home={(!current && !cloudViewActive && section === "new") || undefined} data-incognito-home={(incognitoDraft && !cloudViewActive) || undefined} data-quiet-start={(mode === "code" && !current && !cloudViewActive && section === "new") || undefined} data-cloud-active={cloudViewActive ? "true" : undefined}>
+            {!artifactPreviewOpen && !(incognitoShell && !current) && <SourceTitlebar onShowTools={toolsAvailable && !hasPane && !showTools ? () => setToolsOpen(true) : undefined} toolsOpen={showTools} surface={mode} activityOpen={activityShown}
               onToggleActivity={toggleActivity} activityShortcut={activityKeyBound} onExitIncognito={incognitoActive && !incognitoShell ? () => incognitoKey.current?.() : undefined /* w13-close-chat-surface (E77): in the shell, Iy sits in the Fy row */} onStartIncognito={isIncognitoSurface(mode) && !current && section === "new" && !incognitoActive && !cloudViewActive ? startIncognito : undefined} collapsed={effectiveCollapsed && !SESSION_POPOUT} onExpand={expandSidebar} section={section}
               topLeft={side === 0 && !SESSION_POPOUT}
               sectionLabel={mode !== 'code' && section === 'routines' ? t('Scheduled')
@@ -11659,6 +11665,20 @@ function App({ side = 0, initialSession = null }) {
               <SessionRailColumn />
             </SessionRailRow>
             </div>
+            {showTools && <ToolSidebar onClose={() => setToolsOpen(false)}
+              unavailable={{
+                changes: !session && "Start a session to review changes.",
+                preview: !previewAvailable && "Choose a project folder to open Browser.",
+                files: !filesAvailable && "Choose a project folder to browse files.",
+                terminal: !effectiveTerminalAvailable && "Choose a local project folder to use Terminal.",
+                sideChat: !current ? "Start a session to use Side chat." : !commandContext.sideQuestions && "This provider does not support Side chat.",
+              }}
+              onPick={kind => {
+                setToolsOpen(false);
+                if (kind === "terminal") toggleTerminalPane();
+                else if (kind === "sideChat") setSideChat({ open: true, pending: null });
+                else openPaneTile(kind);
+              }} />}
           </div>
           </SourcePaneDropZone>
           )} />

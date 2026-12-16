@@ -1,0 +1,66 @@
+.source-chat-tile-content[data-tools-open] {
+  position: relative;
+  --tools-width: min(414px, 55%);
+  padding-inline-end: var(--tools-width);
+  box-sizing: border-box;
+  container-type: inline-size;
+}
+.source-chat-tile-content[data-tools-open] > .st-toolbar {
+  height: 45px;
+  min-height: 45px;
+  padding-top: 0;
+  border-bottom: 1px solid color-mix(in srgb,currentColor 12%,transparent);
+}
+.duet-tools {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--tiles-padding, 8px)) auto;
+  width: var(--tools-width);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-left: 1px solid color-mix(in srgb,currentColor 12%,transparent);
+  background: var(--cds-bg-page, #fff);
+  color: var(--cds-text-primary, #202020);
+  z-index: 5;
+}
+[data-mode=dark] .duet-tools { background: #1a1a1a; color: #eee; }
+.duet-tools header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 45px;
+  flex: none;
+  padding: 0 6px;
+  border-bottom: 1px solid color-mix(in srgb,currentColor 12%,transparent);
+  -webkit-app-region: drag;
+}
+.duet-tools button {
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  color: inherit;
+  background: transparent;
+}
+.duet-tools button:hover, .duet-tools button[aria-expanded=true] { background: color-mix(in srgb,currentColor 7%,transparent); }
+.duet-tool-body { flex: 1; overflow: auto; display: flex; padding: 8px; }
+.duet-tool-list { margin: auto; width: min(100%, 280px); }
+.duet-tool-list button { width: 100%; height: 40px; padding: 0 12px; justify-content: flex-start; gap: 6px; line-height: 20px; font-family: inherit; font-size: 15px; font-weight: 400; }
+.duet-tool-list kbd { margin-left: auto; font: inherit; font-size: 12px; letter-spacing: 1px; opacity: .64; }
+.duet-tool-list p { margin: 8px 12px; font-size: 13px; opacity: .72; }
+.duet-tool-menu { position: absolute; top: 39px; left: 8px; max-width: calc(100% - 16px); max-height: calc(100% - 48px); overflow: auto; background: inherit; padding: 5px; box-shadow: 0 4px 20px #0003, 0 0 0 1px #8884; border-radius: 10px; }
+.duet-tool-menu button { height: 32px; font-size: 14px; }
+@container (width < 290px) { .duet-tools { width: 100%; } }
+.source-chat-tile-content[data-tools-open]::after {
+  content: "";
+  position: absolute;
+  inset: 44px var(--tools-width) auto calc(-1 * var(--tiles-padding, 8px));
+  height: 1px;
+  background: color-mix(in srgb,currentColor 12%,transparent);
+  pointer-events: none;
+}
+.duet-tool-list button { font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+.duet-tool-list button > :first-child { flex: none; }

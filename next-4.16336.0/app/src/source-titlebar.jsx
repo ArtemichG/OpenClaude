@@ -244,6 +244,7 @@ export function SourceTitlebar({
   session,
   panes = new Set(),
   onTogglePane,
+  onShowTools, toolsOpen,
   onMenu,
   menuKind,
   // The open titlebar menu was opened by a right-click at the cursor (main.jsx menu.point): the title's context menu,
@@ -900,7 +901,7 @@ export function SourceTitlebar({
             a bottom Tooltip of the label + shortcut, onMouseDown preventDefault, click = spec.toggle) in hy's order
             over the host panes (titlebar-controls-model.mjs). onButton is CY's E: the fold focus hand-off's ref by
             pane (foldRef). hy's specs carry no activity indicator, so the 3.6556.2 / D15 dots are gone. */}
-        {inline.map((spec) => <TitlebarPaneToggle key={spec.pane} spec={paneToggleSpec(spec, onTogglePane)}
+        {!toolsOpen && !onShowTools && inline.map((spec) => <TitlebarPaneToggle key={spec.pane} spec={paneToggleSpec(spec, onTogglePane)}
           ownerId={session?.id ?? "landing"} onButton={attachPaneToggle} />)}
         </div>
         {/* w13-coworkui-panel (cwui-25): shared-16 Oc as c21f11e6d KM mounts it in the title row (showActiveState,
@@ -910,6 +911,7 @@ export function SourceTitlebar({
             p = vendor-frame Ia useDirection): under an RTL document TV("end") is Sidebar.
             r3 sidebar-titlebar-r3-01: Cowork only. A Chat route has no KM, and shared-20 $w (topbar-activity-panel-toggle)
             is `!e||a?null:…` with e = Mi() (a local agent session), so Chat draws nothing here. */}
+        {onShowTools && <ToolButton label="Show tools" icon="SidebarRight" className={titlebarControlClass(false)} onClick={onShowTools} />}
         {surface === "cowork" && onToggleActivity && <ToolButton label={t("Activity panel")} icon={globalThis.document?.documentElement?.dir === "rtl" ? "Sidebar" : "SidebarRight"}
           className={titlebarControlClass(activityOpen)} active={activityOpen} aria-pressed={activityOpen}
           tooltip={{content:t("Sidebar"), shortcut:activityShortcut ? "cmd+shift+s" : undefined, side:"bottom", automatic:false, open:menuKind ? false : undefined}} onClick={onToggleActivity} />}
