@@ -4,7 +4,7 @@
 // save/restore, :3886-3960 persist partialize). Storage is localStorage-like.
 import { CHAT_TILE_ID, PANE_KINDS, sanitizeLayout, tileIds } from "./tile-layout-model.mjs";
 
-export const isToolTab = kind => ["terminal", "preview", "changes", "tasks", "plan"].includes(kind);
+export const isToolTab = kind => (typeof kind === "string" && /^sideChat(?:-[2-9]|-[1-9]\d+)?$/.test(kind)) || ["terminal", "preview", "changes", "tasks", "plan"].includes(kind);
 export function selectToolTab(entry, kind) {
   if (!isToolTab(kind)) return {activeTool: null};
   return {activeTool: kind, toolTabs: [...new Set([...(entry.toolTabs ?? []), kind])]};
@@ -22,7 +22,7 @@ const ALLOWED_TILES = new Set([CHAT_TILE_ID, ...PANE_KINDS]);
 
 export function emptySessionEntry() {
   return {
-    taskViews: [],
+    taskViews: [], toolTabs: [], activeTool:null, hideFilesTab:false, unifiedTabOrder:[],
     // null until the person toggles Finished (cccc2cf0a finishedExpandedBySession[id] is undefined until then); the
     // list then opens it by default when nothing runs (W14-code r4 r4pa-01, EN `j ?? (w || F)`).
     finishedExpanded: null,
@@ -70,6 +70,7 @@ export function sanitizeSessionEntry(value) {
   entry.activePath = typeof value.activePath === "string" && entry.fileTabs.some((tab) => tab.path === value.activePath) ? value.activePath : null;
   entry.treeShown = value.treeShown === true;
   entry.treeHiddenWhileEmpty = value.treeHiddenWhileEmpty === true;
+  entry.hideFilesTab = value.hideFilesTab === true;
   entry.toolTabs = [...new Set((Array.isArray(value.toolTabs) ? value.toolTabs : []).filter(isToolTab))];
   entry.activeTool = entry.toolTabs.includes(value.activeTool) ? value.activeTool : null;
   entry.unifiedTabOrder = Array.isArray(value.unifiedTabOrder) ? value.unifiedTabOrder.filter(id => typeof id === "string") : [];

@@ -170,3 +170,19 @@
   overflow: hidden;
 }
 .duet-tab-content[hidden] { display: none; }
+.sut-bar { background:var(--cds-bg-page); padding-inline:8px; -webkit-app-region:drag; }
+.sut-bar button, .sut-tab { -webkit-app-region:no-drag; }
+.sut-tab, .sut-tab-icon, .sut-tab-close { color:var(--cds-text-primary); }
+.sut-tab { border-radius:8px; }
+.sut-tab-trigger, .sut-tab:hover .sut-tab-trigger, .sut-tab[data-selected] .sut-tab-trigger {
+  font-size:14px; padding-inline:9px 27px; gap:8px;
+}
+.sut-tab[data-selected] { background:color-mix(in srgb,currentColor 7%,transparent); border-color:color-mix(in srgb,currentColor 13%,transparent); box-shadow:none; }
+.sut-tab[data-selected] .sut-tab-close { opacity:1; pointer-events:auto; }
+.duet-chat { display:flex; flex-direction:column; flex:1; min-height:0; background:var(--cds-bg-page); }
+.duet-chat .ssc-composer { width:min(100%,800px); margin-inline:auto; padding:0 16px 16px; }
+.duet-empty { display:flex; flex:1; align-items:center; justify-content:center; flex-direction:column; gap:18px; font-size:14px; }
+.duet-empty svg { opacity:.6; }
+[data-mode=dark] :is(.duet-chat,.sut-bar) { background:#1a1a1a; color:#eee; }
+.sut-bar { border-bottom-color:color-mix(in srgb,currentColor 12%,transparent); }
+.sut-controls svg, .sut-add-btn svg { width:16px; height:16px; }

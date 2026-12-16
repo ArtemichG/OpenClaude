@@ -63,7 +63,7 @@ const ESCAPE_OWNER = { [escapeOwnerAttribute]: '' };
 // disabled while an answer streams; isPanelActive !1: Escape belongs to the panel (side-chat-keyboard), not the card.
 // The follows-transcript text size flag only applies under the fizzy-lake "type" part (shared-7 kR `e && di("type")`), which is off,
 // so the card keeps the composer's own size. Je is the staged selection's tiles (Rp in the shell's Attachments part).
-function SideChatComposer({ threadId, busy, interrupting, value, onChange, placeholder, onSubmit, onStop, inputRef, stagedContext, onRemoveContext, searchFiles, mentions, mentionActions, portalRef }) {
+function SideChatComposer({ docked, threadId, busy, interrupting, value, onChange, placeholder, onSubmit, onStop, inputRef, stagedContext, onRemoveContext, searchFiles, mentions, mentionActions, portalRef }) {
   const scope = useId();
   const submit = () => { const text = value.trim(); if (!text || busy) return; onChange(''); onSubmit(text); };
   const snippet = stagedContext === null ? null : makeSnippet(maskSecrets(stagedContext), { id: "side-chat-staged-selection" });
@@ -73,7 +73,8 @@ function SideChatComposer({ threadId, busy, interrupting, value, onChange, place
   // panes-08: 6.28899.6 c9bd7af9c (side chat St, 14838-14841) is "shrink-0 px-md pb-md flex flex-col gap-2", and the
   // composer qp gets `editorName: "Side chat prompt"` (_t, 7Lc+3FoZqA), the editor's name in place of "Prompt".
   return <div className="ssc-composer shrink-0 px-md pb-md flex flex-col gap-2" data-approval-hotkey-scope={scope}>
-    <SourceComposer embedded isPanelActive={false} codeLayout="side-session" commandScope={`side-${threadId}`} draft={value}
+    <SourceComposer embedded embeddedLeading={docked ? <CdsButton variant="ghost" iconOnly icon="Add" aria-label={t("Mention a file")} disabled={busy}
+      onClick={() => { inputRef.current?.focus(); onChange(value + (value && !/\s$/.test(value) ? " @" : "@")); }} /> : undefined} isPanelActive={false} codeLayout="side-session" commandScope={`side-${threadId}`} draft={value}
       setDraft={next => onChange(typeof next === 'function' ? next(value) : next)} textarea={inputRef} attachmentStrip={strip}
       onSubmit={submit} onStop={onStop} running={busy} stopping={interrupting} editable={!busy} placeholder={placeholder} folderMenu={false}
       searchFiles={searchFiles} onMention={option => sideChatStore.rememberMention(threadId, option)} mentions={mentions}
@@ -175,10 +176,11 @@ function SideChatPane({ flush = false, leadingClearance = false, trailingClearan
 // with the panel's rect in screen points; windowed — the panel fills a side chat window (kT onReattach branch:
 // epitaxy-pane-window with the title, the trailing actions, Open in main window and Keep window on top), where
 // windowControls is { onDock, alwaysOnTop, onTogglePin }.
-export function SourceSideChat({ threadId, open, onClose, rpc, assistantName = 'Claude', pending = null, onPendingTaken, searchFiles, mentionActions, onPopOut = null, windowed = false, windowControls = null, cwd = null, onOpenFileRef = null }) {
+export function SourceSideChat({ docked = false, threadId, parentId = threadId, open, onClose, rpc, assistantName = 'Claude', pending = null, onPendingTaken, searchFiles, mentionActions, onPopOut = null, windowed = false, windowControls = null, cwd = null, onOpenFileRef = null }) {
   const state = useSyncExternalStore(sideChatStore.subscribe, () => sideChatStore.get(threadId), () => sideChatStore.get(threadId));
   // root: the floating aside (geometry, popout rect, mention portal) or the window's frame; frame: UF's focus frame U.
   const root = useRef(null), frame = useRef(null), input = useRef(null), returnFocus = useRef(null);
+  const [needsSession, setNeedsSession] = React.useState(false);
   const geometry = useSideChatGeometry(root, open && !windowed, threadId);
   // Current store close clears selection context, while the unsent draft survives.
   useEffect(() => { if (open) sideChatStore.markStarted(threadId); else sideChatStore.clearStagedContext(threadId); }, [open, threadId]);
@@ -225,13 +227,21 @@ export function SourceSideChat({ threadId, open, onClose, rpc, assistantName = '
   // panes-08: 6.28899.6 c9bd7af9c-CB9eJenD.js#ZM:14758 renders `ut` (`C && p.px-lg pb-1.25 text-footnote text-danger
   // select-text shrink-0`) unconditionally after the turn list / empty body (`lt`) and before the composer (`St`).
   const body = <div className="flex flex-col flex-1 min-h-0">
-    <SideChatMessages cwd={cwd} onOpenFileRef={onOpenFileRef} assistantName={assistantName} threadId={threadId} messages={messages} status={status} interrupting={state.interrupting} thinkingSince={state.thinkingSince} progress={state.progress} error={error}/>
+    {docked && !messages.length && !error ? <div className="duet-empty">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M13 3a10 10 0 1 1 0 20H3l3-4A10 10 0 0 1 13 3Z"/></svg>
+      {t("No messages yet")}
+    </div> : <SideChatMessages cwd={cwd} onOpenFileRef={onOpenFileRef} assistantName={assistantName} threadId={threadId} messages={messages} status={status} interrupting={state.interrupting} thinkingSince={state.thinkingSince} progress={state.progress} error={error}/>}
     {error && <p className="px-lg pb-1.25 text-footnote text-danger select-text shrink-0">{error}</p>}
-    <SideChatComposer searchFiles={searchFiles} mentions={state.draftMentions} mentionActions={{ ...mentionActions, layerBase: 440 }} portalRef={root} stagedContext={state.stagedContext} onRemoveContext={() => sideChatStore.clearStagedContext(threadId)} threadId={threadId} inputRef={input} busy={thinking} interrupting={state.interrupting} value={state.draft}
-      onChange={draft => sideChatStore.setDraft(threadId, draft)} onStop={() => void stopSideQuestion({ rpc, threadId })} placeholder={messages.length ? t('Follow up…') : t('Ask a quick question…')}
-      onSubmit={question => void askSideQuestion({ rpc, threadId, question, useStagedContext: true })}/>
+    {needsSession && !parentId && <p role="status" className="text-center pb-sm">Start a session to use Side chat.</p>}
+    <SideChatComposer docked={docked} searchFiles={searchFiles} mentions={state.draftMentions} mentionActions={{ ...mentionActions, layerBase: 440 }} portalRef={root} stagedContext={state.stagedContext} onRemoveContext={() => sideChatStore.clearStagedContext(threadId)} threadId={threadId} inputRef={input} busy={thinking} interrupting={state.interrupting} value={state.draft}
+      onChange={draft => sideChatStore.setDraft(threadId, draft)} onStop={() => void stopSideQuestion({ rpc, threadId })} placeholder={messages.length ? t('Follow up…') : docked ? t('Ask a quick question') : t('Ask a quick question…')}
+      onSubmit={question => {
+        if (!parentId) { sideChatStore.setDraft(threadId, question); setNeedsSession(true); return; }
+        void askSideQuestion({ rpc, threadId, parentId, question, useStagedContext: true });
+      }}/>
   </div>;
   const onKeyDownCapture = event => sideChatEscape(event, { state: sideChatStore.get(threadId), onStop: () => void stopSideQuestion({ rpc, threadId }), onClose });
+  if (docked) return <div ref={node => { root.current = node; frame.current = node; }} className="ssc-root duet-chat" tabIndex={-1} {...ESCAPE_OWNER} onKeyDownCapture={onKeyDownCapture}>{body}</div>;
   if (windowed) {
     // kT onReattach: div.epitaxy-pane-window (U, tabIndex -1, data-escape-owner) > N_ flush with both clearances, title
     // "Side chat", trailing [Ye, ti (shared-18 bx: Open in main window), bi (shared-18 gx: Keep window on top)].

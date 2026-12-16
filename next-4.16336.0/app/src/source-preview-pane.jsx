@@ -480,7 +480,7 @@ export function usePreviewSnapshot(sessionId, desktop = globalThis.desktop) {
  * @param {() => void} [props.onTurnOnAgentPreview]  turns that setting on (the off state's Turn on Browser tools)
  * @param {string|null} [props.runningToolLabel]  the session's running tool, named while the agent starts a server
  */
-export function SourcePreviewPane({ sessionId, desktop = globalThis.desktop, headerCenter = null, controls = null, onAttachScreenshot, onAttachElement, onAskAgent, onError, onClose, initialState = null, agentUsesPreview = true, onTurnOnAgentPreview, runningToolLabel = null }) {
+export function SourcePreviewPane({ tabActions, sessionId, desktop = globalThis.desktop, headerCenter = null, controls = null, onAttachScreenshot, onAttachElement, onAskAgent, onError, onClose, initialState = null, agentUsesPreview = true, onTurnOnAgentPreview, runningToolLabel = null }) {
   const instanceId = useRef(newInstanceId()).current;
   const attachElement = useRef(onAttachElement); attachElement.current = onAttachElement;
   // initialState: a snapshot to paint before main answers (server rendering and tests).
@@ -598,6 +598,7 @@ export function SourcePreviewPane({ sessionId, desktop = globalThis.desktop, hea
     } catch (error) { report(error); }
     finally { setClosingTab(false); }
   };
+  React.useImperativeHandle(tabActions, () => ({createTab, selectTab, closeTab}));
   const rows = useMemo(() => serverRows(state), [state]);
   // cf580efe9 Xr xt: the Dev servers trigger shows only with a server to list or Add server to offer. When it goes away
   // while it had focus, focus moves to the next button of the header group (Xr's r() effect on St / Ct).
@@ -921,11 +922,11 @@ export function SourcePreviewPane({ sessionId, desktop = globalThis.desktop, hea
         if (pageTool) { event.preventDefault(); event.stopPropagation(); if (!event.repeat) { if (pageTool === 'toggleSketchMode') void toggleSketch(); else togglePick(); } }
       }}>
       <header className="source-pane-header spv-tabs-header" data-pane-header="preview">
-        <SourcePreviewTabs tabs={state?.tabs} activeId={state?.activeTabId} onSelect={selectTab} onCreate={createTab}
+        {!tabActions && <SourcePreviewTabs tabs={state?.tabs} activeId={state?.activeTabId} onSelect={selectTab} onCreate={createTab}
           onClose={id => void closeTab(id)} onCloseOthers={id => void closeTab(id, true)}
           onExternal={tabId => call('preview-tab-external', { tabId }).catch(report)}
           onReorder={(tabId, toIndex) => call('preview-tab-reorder', { tabId, toIndex }).then(acceptTabState, report)}
-          onFocusPage={() => call('preview-focus').catch(() => {})} />
+          onFocusPage={() => call('preview-focus').catch(() => {})} />}
         <span ref={serverGroup} className="contents">
         {showServerMenu && <SourcePreviewServerMenu rows={menuRows} loading={!state} onStart={start} onStop={stop}
           onAddServer={onAskAgent ? () => onAskAgent(ADD_SERVER_PROMPT) : undefined} />}

@@ -54,7 +54,7 @@ export async function stopSideQuestion({ rpc, threadId }) {
 }
 
 /** Ask one side question for `threadId`; resolves when the answer settles. */
-export async function askSideQuestion({ rpc, threadId, question, useStagedContext = false, subscribe = handler => globalThis.desktop?.onEvent?.(handler) }) {
+export async function askSideQuestion({ rpc, threadId, parentId = threadId, question, useStagedContext = false, subscribe = handler => globalThis.desktop?.onEvent?.(handler) }) {
   const text = String(question ?? '').trim();
   if (!text || !threadId) return;
   if (isSideChatReset(text)) { clearSideChat({ rpc, threadId }); return; }
@@ -70,11 +70,11 @@ export async function askSideQuestion({ rpc, threadId, question, useStagedContex
     // The request owns its stream, independently of mounted panels/split views.
     unsubscribe = subscribe(event => {
       const params = event?.params;
-      if (params?.threadId !== threadId || params.requestId !== requestId) return;
+      if (params?.threadId !== parentId || params.requestId !== requestId) return;
       if (event?.method === 'codeDesktop/sideQuestion/delta') sideChatStore.delta(threadId, requestId, params.text);
       else if (event?.method === 'codeDesktop/sideQuestion/progress') sideChatStore.progress(threadId, requestId, params);
     });
-    const result = await rpc('codeDesktop/sideQuestion', { threadId, question: wireText, history, requestId });
+    const result = await rpc('codeDesktop/sideQuestion', { threadId: parentId, question: wireText, history, requestId });
     // CF: `r.status === "answered" ? appendMessage… : r.status !== "cancelled" && setError(o, SF(r, n, a))`.
     if (UNANSWERED.has(result?.status)) sideChatStore.finish(threadId, requestId, { error: sideQuestionErrorText(result.status), retryable: result.status !== 'unsupported' && result.status !== 'outbound_only' });
     else sideChatStore.finish(threadId, requestId, { text: result?.text, closed: result?.closed === true });

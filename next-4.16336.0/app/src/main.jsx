@@ -1909,13 +1909,30 @@ function App({ side = 0, initialSession = null }) {
   const openPaneTile = useCallback((kind, sessionId = tileOwnerRef.current) => {
     // A pane window has its one pane; files it opens go to the main window (openFileRef).
     const entry = tileStore.getSession(sessionId);
-    const existing = entry?.tileLayout && tileIds(entry.tileLayout);
+    const existing = entry?.tileLayout && tileIds(baseTileLayout(entry));
+    if (!existing?.has("files") && (!existing || existing.size <= 1) && !PANE_WINDOW && modeRef.current === "code" && !cloudViewActiveRef.current && (kind === "files" || isToolTab(kind))) {
+      const width = document.querySelector(".source-chat-tile-content")?.clientWidth || window.innerWidth;
+      const flex = tileStore.getState().lastPaneFlexByKind.files ?? Math.max(2, (width - 320) / 160);
+      const layout = fromSpec({direction:"row",children:[[CHAT_TILE_ID,2],["files",flex]]});
+      tileStore.setSession(sessionId, {tileLayout:tileStore.fitOpenedLayout(sessionId,layout), baseLayout:null, expandedTile:null,
+        toolTabs:kind === "files" ? [] : [kind], activeTool:kind === "files" ? null : kind, hideFilesTab:kind !== "files", unifiedTabOrder:["pane:"+kind]});
+      return;
+    }
+    if (modeRef.current === "code" && !PANE_WINDOW && !cloudViewActiveRef.current && isToolTab(kind) && !existing?.has("files") && !existing?.has(kind)) {
+      openSessionPaneTile(tileStore, sessionId, "files");
+      tileStore.setSession(sessionId, {...selectToolTab(entry ?? {}, kind), hideFilesTab:true, unifiedTabOrder:["pane:" + kind]});
+      return;
+    }
     if (!PANE_WINDOW && modeRef.current === "code" && !cloudViewActiveRef.current && existing?.has("files") &&
         (kind === "files" || (isToolTab(kind) && !existing.has(kind)))) {
-      tileStore.setSession(sessionId, selectToolTab(entry, kind));
+      const id = "pane:" + kind;
+      const order = entry.unifiedTabOrder ?? [];
+      tileStore.setSession(sessionId, {...selectToolTab(entry, kind), ...(kind === "files" && {hideFilesTab:false}),
+        unifiedTabOrder: order.includes(id) || (kind === "preview" && order.some(key => key.startsWith("browser:"))) ? order : [...order, id]});
       return;
     }
     openSessionPaneTile(tileStore, sessionId, kind, { paneWindow: PANE_WINDOW });
+    if (kind === "files" && !PANE_WINDOW) tileStore.setSession(sessionId, {hideFilesTab:false, unifiedTabOrder:["pane:files"]});
   }, []);
   // poppedOut (TR3): the tile left for its own window (cccc2cf0a XO calls closeSidePane, not the tile's onClose), so a
   // /btw child is not closed with it.
@@ -1935,7 +1952,8 @@ function App({ side = 0, initialSession = null }) {
     const entry = tileStore.getSession(sessionId);
     if (!entry?.tileLayout) return;
     if (entry.toolTabs?.includes(kind) && !tileIds(baseTileLayout(entry)).has(kind)) {
-      tileStore.setSession(sessionId, closeToolTab(entry, kind));
+      if (entry.hideFilesTab && entry.toolTabs.length === 1 && !entry.fileTabs.length) return closePaneTile("files",sessionId);
+      tileStore.setSession(sessionId, {...closeToolTab(entry, kind), unifiedTabOrder:entry.unifiedTabOrder.filter(id => id !== "pane:"+kind)});
       return;
     }
     const next = removeTile(baseTileLayout(entry), kind);
@@ -2087,7 +2105,17 @@ function App({ side = 0, initialSession = null }) {
   const railHidesBand = useSessionRailHidesBand(sessionRail);
   const sessionRailToggle = sessionRail.railToggle;
   const [titlebarRailFolded, setTitlebarRailFolded] = useState(false);
+  const browserActions = useRef(null);
   const previewSnapshot = usePreviewSnapshot(previewAvailable ? previewOwner : null, api);
+  useEffect(() => {
+    if (!tabbed || !tileEntry?.toolTabs?.includes("preview") || !previewSnapshot?.tabs?.length) return;
+    const ids = previewSnapshot.tabs.map(tab => "browser:"+tab.id);
+    const order = tileEntry.unifiedTabOrder ?? [];
+    const next = order.filter(id => !id.startsWith("browser:") || ids.includes(id))
+      .map(id => id === "pane:preview" ? ids[0] : id);
+    const unifiedTabOrder = [...new Set([...next, ...ids])];
+    if (JSON.stringify(order) !== JSON.stringify(unifiedTabOrder)) tileStore.setSession(tileOwner, {unifiedTabOrder});
+  }, [previewSnapshot?.tabs, tabbed, tileEntry?.toolTabs, tileOwner]);
   const previewRunning = (previewSnapshot?.servers ?? []).some(server => ['running', 'starting'].includes(server.status));
   const stoppingTaskIds = useSyncExternalStore(taskRowsStore.subscribe, () => taskRowsStore.stopping(current, "task"), () => taskRowsStore.stopping(current, "task"));
   const stoppingServerIds = useSyncExternalStore(taskRowsStore.subscribe, () => taskRowsStore.stopping(current, "server"), () => taskRowsStore.stopping(current, "server"));
@@ -4674,7 +4702,11 @@ function App({ side = 0, initialSession = null }) {
       // A core without side questions (Codex) leaves ⌘; alone; an open card still closes.
       if (!sideQuestionsRef.current) { setSideChat(value => value.open ? { open: false, pending: null } : value); return; }
       event.preventDefault(); event.stopPropagation();
-      setSideChat(value => ({ open: !value.open, pending: null }));
+      if (modeRef.current === "code" && !PANE_WINDOW && !cloudViewActiveRef.current) {
+        const entry = tileStore.getSession(tileOwnerRef.current);
+        if (entry?.activeTool?.startsWith("sideChat")) closePaneTile(entry.activeTool);
+        else openPaneTile("sideChat");
+      } else setSideChat(value => ({ open: !value.open, pending: null }));
     };
     document.addEventListener("keydown", toggle, true);
     return () => document.removeEventListener("keydown", toggle, true);
@@ -10897,7 +10929,7 @@ function App({ side = 0, initialSession = null }) {
                 onMoveToEdge={edge => moveTileEdge('session', edge)} onToggleExpand={() => toggleExpandTile('session')}
                 onPopOut={api && current && btwView ? () => popoutTile("session") : undefined} onClose={() => closePaneTile('session')}/>} />
           ) : tileId === "preview" ? (
-            previewOwner ? <SourcePreviewPane key={previewOwner} sessionId={previewOwner} desktop={api} headerCenter={tileApi.dragHandle} onError={setError} onClose={() => closePaneTile("preview")}
+            previewOwner ? <SourcePreviewPane tabActions={tabbed ? browserActions : undefined} key={previewOwner} sessionId={previewOwner} desktop={api} headerCenter={tileApi.dragHandle} onError={setError} onClose={() => closePaneTile("preview")}
               onAttachScreenshot={(file) => stageComposerFiles([file], { imagesOnly: true })}
               onAttachElement={current ? stageSelectedElement : undefined}
               // Settings › Code › Preview › 'Let {assistant} use the preview' off: the agent has no preview tools, so the pane
@@ -11040,16 +11072,38 @@ function App({ side = 0, initialSession = null }) {
               onPopOut={tileId === "files" && api && !popoutKeys.has(`${current}:${tileId}`) ? () => popoutTile(tileId) : null}
               unifiedTabBar={tileId === "files" && !PANE_WINDOW ? {
                 openPanes: tabbed ? tileEntry?.toolTabs ?? [] : openPanes,
-                tabbed, activeTool, includeNewTab: !tabbed,
+                tabbed, activeTool, browserActions, previewSnapshot, hideFilesTab:tileEntry?.hideFilesTab,
+                onHideFiles: () => changeTileView({hideFilesTab:true, activeTool:activeTool ?? tileEntry.toolTabs.at(-1), unifiedTabOrder:tileEntry.unifiedTabOrder.filter(id => id !== "pane:files")}),
+                includeNewTab: !tabbed,
                 customOrder: tileEntry?.unifiedTabOrder ?? [],
                 onOrderChange: (unifiedTabOrder) => changeTileView({ unifiedTabOrder }),
                 onSelectPane: (kind) => openPaneTile(kind),
                 onClosePane: (kind) => closePaneTile(kind),
-                onCreateTab: (kind) => openPaneTile(kind),
-                onPopOutPane: (kind) => { if (kind && api && !popoutKeys.has(`${current}:${kind}`)) popoutTile(kind); },
+                onCreateTab: (kind) => {
+                  if (kind === "preview" && browserActions.current) {
+                    const add = async () => {
+                      if (!previewSnapshot?.tabs?.length) await call("preview-tab-new",{sessionId:previewOwner});
+                      browserActions.current?.createTab();
+                    };
+                    add().catch(actionFailed("preview-tab-new"));
+                  }
+                  if (kind === "sideChat") {
+                    let n = 1;
+                    while (openPanes.has(kind)) kind = "sideChat-" + (++n);
+                  }
+                  openPaneTile(kind);
+                },
+                onPopOutPane: (kind) => {
+                  if (!current) return setError("Start a session to open a separate window.");
+                  if (kind.startsWith("sideChat")) {
+                    if (sideChatPoppedOut) return setError("A side chat window is already open.");
+                    const seed = sideChatStore.exportThread(tileOwner + ":" + kind);
+                    call("popout-open", {sessionId:current, pane:"side-chat", seed}).then(() => closePaneTile(kind)).catch(actionFailed("popout-open"));
+                  } else if (api && !popoutKeys.has(`${current}:${kind}`)) popoutTile(kind);
+                },
                 expanded: expandedTile === tileId,
                 onToggleExpand: () => toggleExpandTile(tileId),
-                createOptions: { canOpenPlan: !!(state.plans[current]?.length || state.planDocs?.[current]) },
+                createOptions: { docked:tabbed, canOpenPlan: !!(state.plans[current]?.length || state.planDocs?.[current]) },
               } : null}
               headerCenter={tileApi.dragHandle}
               paneControls={({ menuSections, leading }) => <SourcePaneControls tileId={tileId} paneName={PANE_NAMES[tileId]} layout={baseTileLayout(tileEntry)} expanded={expandedTile === tileId}
@@ -11059,7 +11113,9 @@ function App({ side = 0, initialSession = null }) {
             />
             {tileId === "files" && tabbed && tileEntry?.toolTabs?.map(kind =>
               <div key={kind} className="duet-tab-content" hidden={activeTool !== kind}>
-                {renderTile(kind, {dragHandle: null})}
+                {kind.startsWith("sideChat") ? <SourceSideChat docked open={activeTool === kind} threadId={tileOwner + ":" + kind} parentId={current || null}
+                  rpc={rpc} assistantName={coreName(boot?.core)} searchFiles={searchSideMentionFiles} mentionActions={mentionActions}
+                  cwd={workdir} onOpenFileRef={openFileRef} onClose={() => closePaneTile(kind)} /> : renderTile(kind, {dragHandle: null})}
               </div>)}
             </>
           ) : (
@@ -11067,7 +11123,7 @@ function App({ side = 0, initialSession = null }) {
           // a drop anywhere over the Code pane goes to the composer; inert (filesElsewhere) on Chat / Cowork.
           <SourcePaneDropZone dropRef={paneDropRef} owner={fileContextOwner} filesElsewhere={mode !== "code"} disabled={!composerAttachable || cloudViewActive}>
           <div className="source-chat-tile-content" data-tools-open={showTools || undefined} data-surface={mode} data-section={section} data-home={(!current && !cloudViewActive && section === "new") || undefined} data-incognito-home={(incognitoDraft && !cloudViewActive) || undefined} data-quiet-start={(mode === "code" && !current && !cloudViewActive && section === "new") || undefined} data-cloud-active={cloudViewActive ? "true" : undefined}>
-            {!artifactPreviewOpen && !(incognitoShell && !current) && <SourceTitlebar onShowTools={toolsAvailable && !hasPane && !showTools ? () => setToolsOpen(true) : undefined} toolsOpen={showTools} surface={mode} activityOpen={activityShown}
+            {!artifactPreviewOpen && !(incognitoShell && !current) && <SourceTitlebar onShowTools={toolsAvailable && !hasPane && !showTools ? () => setToolsOpen(true) : undefined} toolsOpen={showTools || tabbed} surface={mode} activityOpen={activityShown}
               onToggleActivity={toggleActivity} activityShortcut={activityKeyBound} onExitIncognito={incognitoActive && !incognitoShell ? () => incognitoKey.current?.() : undefined /* w13-close-chat-surface (E77): in the shell, Iy sits in the Fy row */} onStartIncognito={isIncognitoSurface(mode) && !current && section === "new" && !incognitoActive && !cloudViewActive ? startIncognito : undefined} collapsed={effectiveCollapsed && !SESSION_POPOUT} onExpand={expandSidebar} section={section}
               topLeft={side === 0 && !SESSION_POPOUT}
               sectionLabel={mode !== 'code' && section === 'routines' ? t('Scheduled')
@@ -11698,12 +11754,8 @@ function App({ side = 0, initialSession = null }) {
               }}
               onPick={kind => {
                 setToolsOpen(false);
-                if (kind === "sideChat") setSideChat({ open: true, pending: null });
-                else {
-                  openPaneTile("files");
-                  if (kind !== "files") openPaneTile(kind);
-                  if (kind === "terminal") setTerminalFocus(nextTerminalFocusRequest());
-                }
+                openPaneTile(kind);
+                if (kind === "terminal") setTerminalFocus(nextTerminalFocusRequest());
               }} />}
           </div>
           </SourcePaneDropZone>

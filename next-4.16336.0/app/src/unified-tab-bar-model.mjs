@@ -215,6 +215,7 @@ export function unifiedTabContextMenuItems({
 
 /** Items for the `+` button menu in the unified tab bar. */
 export function unifiedCreateMenuItems({
+  docked = false,
   canOpenBrowser = true,
   canOpenTasks = true,
   canOpenFiles = true,
@@ -225,9 +226,11 @@ export function unifiedCreateMenuItems({
   return [
     canOpenBrowser && { kind: "preview", label: t("New tab"), icon: UNIFIED_TAB_ICONS.preview },
     canOpenTasks && { kind: "tasks", label: t("Background tasks"), icon: UNIFIED_TAB_ICONS.tasks },
-    canOpenFiles && { kind: "files", label: t("Open file…"), icon: UNIFIED_TAB_ICONS.file },
+    canOpenFiles && docked && {kind:"files", label:t("Files"), icon:"Folder"},
+    canOpenFiles && !docked && { kind: "files", label: t("Open file…"), icon: UNIFIED_TAB_ICONS.file },
     canOpenChanges && { kind: "changes", label: t("Changes"), icon: UNIFIED_TAB_ICONS.changes },
     canOpenTerminal && { kind: "terminal", label: t("Terminal"), icon: UNIFIED_TAB_ICONS.terminal },
+    docked && {kind:"sideChat", label:t("Side chat"), icon:"Chats"},
     canOpenPlan && { kind: "plan", label: t("Plan"), icon: UNIFIED_TAB_ICONS.plan },
   ].filter(Boolean);
 }

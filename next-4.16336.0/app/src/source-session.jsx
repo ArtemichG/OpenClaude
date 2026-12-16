@@ -2490,6 +2490,8 @@ function FilePane({
         };
         const closeUnifiedItem = (item) => {
           if (item.closable === false) return;
+          if (item.browserId) return unifiedTabBar.browserActions.current?.closeTab(item.browserId);
+          if (item.kind === "files" && unifiedTabBar.openPanes.length) return unifiedTabBar.onHideFiles();
           const action = unifiedTabCloseAction(item);
           if (!action) return;
           if (action.kind === "file") closeFile(action.path);
@@ -2507,8 +2509,30 @@ function FilePane({
           previewTabs: fileViewSettings.previewTabs,
           includeNewTab,
         });
-        if (unifiedTabBar.tabbed) unifiedTabs.unshift({ id: "pane:files", kind: "files", pane: "files", label: t("Files"), icon: "Folder", closable: false });
-        const activeUnifiedId = unifiedTabBar.activeTool ? "pane:" + unifiedTabBar.activeTool : activePath ? fileTabId(activePath) : (unifiedTabs[0]?.id ?? null);
+        const browser = unifiedTabBar.previewSnapshot;
+        if (unifiedTabBar.tabbed) {
+          if (!unifiedTabBar.hideFilesTab || !unifiedTabBar.openPanes.length)
+            unifiedTabs.unshift({ id: "pane:files", kind: "files", pane: "files", label: t("Files"), icon: "Folder", closable: true });
+          for (const pane of unifiedTabBar.openPanes) {
+            if (pane.startsWith("sideChat")) unifiedTabs.push({id:"pane:"+pane, pane, kind:"sideChat", icon:"Chats",
+              label:t("Side chat") + (pane.split("-")[1] ? " " + pane.split("-")[1] : ""), closable:true});
+          }
+          const first = unifiedTabs.findIndex(tab => tab.pane === "preview");
+          if (first >= 0 && browser?.tabs?.length) {
+            unifiedTabs.splice(first, 1, ...browser.tabs.map((tab) => ({
+              ...unifiedTabs[first], id:"browser:"+tab.id, browserId:tab.id,
+              label:tab.title?.trim() || t("New tab")
+            })));
+          }
+          const rank = tab => {
+            const index = unifiedTabBar.customOrder.indexOf(tab.id);
+            return index < 0 ? Infinity : index;
+          };
+          unifiedTabs.sort((a,b) => rank(a)-rank(b));
+        }
+        const activeUnifiedId = unifiedTabBar.activeTool === "preview" ?
+          unifiedTabs.find(tab => tab.browserId && tab.browserId === browser?.activeTabId)?.id ?? "pane:preview" :
+          unifiedTabBar.activeTool ? "pane:" + unifiedTabBar.activeTool : activePath ? fileTabId(activePath) : (unifiedTabBar.tabbed ? "pane:files" : unifiedTabs[0]?.id ?? null);
         const treeLead = cwd ? (
           <PaneListToggle label={treeVisible ? t("Hide file tree") : t("Show file tree")} shortcut={treeToggleRef ? TREE_TOGGLE_SHORTCUT : undefined}
             pressed={treeVisible} className="shrink-0 rounded text-secondary" onClick={() => setVisibleTree(!treeVisible)} />
@@ -2521,13 +2545,16 @@ function FilePane({
             fileMenu={fileMenu}
             expanded={!!unifiedTabBar.expanded}
             createOptions={unifiedTabBar.createOptions}
-            leading={treeLead}
+            leading={unifiedTabBar.tabbed ? null : treeLead}
+            trailing={unifiedTabBar.tabbed && <CdsButton variant="ghost" iconOnly icon="WindowNew" aria-label={t("Open in new window")}
+              onClick={() => unifiedTabBar.onPopOutPane(unifiedTabBar.activeTool ?? "files")} />}
             onActivate={(item) => {
               if (item.kind === "file") {
                 if (unifiedTabBar.tabbed) unifiedTabBar.onSelectPane("files");
                 selectFile(item.path);
                 setFileFocusRequest({ path: item.path, seq: opened.current.seq });
               } else {
+                if (item.browserId) unifiedTabBar.browserActions.current?.selectTab(item.browserId);
                 if (item.pane === "files") { selectFile(null); setVisibleTree(true); }
                 unifiedTabBar.onSelectPane?.(item.pane);
               }
@@ -2568,7 +2595,7 @@ function FilePane({
               else unifiedTabBar.onPopOutPane?.(item?.pane);
             }}
             onCreateTab={(kind) => {
-              if (kind === "files") { if (unifiedTabBar.tabbed) unifiedTabBar.onSelectPane("files"); focusFilesFilter("filter"); }
+              if (kind === "files") { if (unifiedTabBar.tabbed) { selectFile(null); setVisibleTree(true); unifiedTabBar.onSelectPane("files"); return; } focusFilesFilter("filter"); }
               else unifiedTabBar.onCreateTab?.(kind);
             }}
             onToggleExpand={unifiedTabBar.onToggleExpand}

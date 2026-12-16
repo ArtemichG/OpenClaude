@@ -181,7 +181,7 @@ export function SourceUnifiedTabBar({
                 onClick={() => onActivate?.(tab)}
                 onKeyDown={(event) => handleKeyDown(event, tab, index)}
               >
-                {tab.icon && <span className="sut-tab-icon" aria-hidden="true"><CdsIcon name={tab.icon} size="sm" /></span>}
+                {tab.icon && <span className="sut-tab-icon" aria-hidden="true"><CdsIcon name={tab.icon} size="md" /></span>}
                 <span className="sut-tab-label">{tab.label}</span>
               </button>
               {tab.closable !== false && onClose && (
@@ -200,7 +200,7 @@ export function SourceUnifiedTabBar({
                     onClose(tab);
                   }}
                 >
-                  <CdsIcon name="X" size="xs" />
+                  <CdsIcon name="X" size="sm" />
                 </button>
               )}
             </div>

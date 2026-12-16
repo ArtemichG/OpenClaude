@@ -194,7 +194,7 @@ export function DraftGroupNotice({ group, onClear, placement = "block" }) {
 }
 
 export function SourceComposer({
-  embedded = false, isPanelActive = true,
+  embedded = false, embeddedLeading, isPanelActive = true,
   // marlin-chin (U-MARLIN): the inline disclaimer (ca2ef848d H9 `inline: !0`) a Chat conversation's chin centres.
   chatDisclaimer = null,
   chatAnsweringQuestion = false,
@@ -1032,7 +1032,7 @@ export function SourceComposer({
               <ComposerAttachmentTiles entries={attachments} contextPills={contextPills} onRemove={onRemoveAttachment} onOpenFile={onOpenAttachmentFile} onClickAnnotation={onClickAnnotation} onEditHeldText={onEditHeldText} disabled={sending} />
             </div> : null}</ComposerShellParts.Attachments>
           <ComposerShellParts.Actions
-            leading={singleRowCard ? renderCodeAddControl(CARD_ADD_TRIGGER) : undefined}
+            leading={embeddedLeading ?? (singleRowCard ? renderCodeAddControl(CARD_ADD_TRIGGER) : undefined)}
             trailing={bashMode || (quietNewPageCard && dictation.shown) ? (
               <span data-quiet-composer-actions={quietNewPageCard ? "true" : undefined}>
                 {bashMode ? <CdsBadge aria-hidden variant="pro" size="sm" title={t("Run as a shell command")}>{t("bash")}</CdsBadge> : null}
