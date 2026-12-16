@@ -1280,9 +1280,20 @@ function App({ side = 0, initialSession = null }) {
   // W14-code r4-composer-04: c0fbbe82d Ha raises its addWarning from the event handler, never from a state updater. As in
   // stageComposerFiles below, the setAttachments updater only computes ({entries, notices}); the notices of its last run
   // are shown once, from a microtask scheduled by its first run (a rerun replaces them, it never toasts twice).
+  // The same intake handles the open project without touching the Code session underneath.
+  const [projectTarget, setProjectTarget] = useState(null);
+  const [projectFiles, setProjectFiles] = useState({});
+  const bindProject = useCallback((scope, change) => {
+    setProjectTarget({scope, change});
+    return () => { setProjectTarget(null); setMenu(null); };
+  }, []);
+  const intakeAttachments = projectTarget ? update => {
+    const {scope} = projectTarget;
+    setProjectFiles(all => ({...all, [scope]: update(all[scope] || [])}));
+  } : setAttachments;
   const stageAttachments = (compute, follow = stagingNotices) => {
     let notices = [], scheduled = false;
-    setAttachments((entries) => {
+    intakeAttachments((entries) => {
       const result = compute(entries);
       notices = result.notices ?? [];
       if (!scheduled) { scheduled = true; queueMicrotask(() => follow(notices)); }
@@ -3277,11 +3288,11 @@ function App({ side = 0, initialSession = null }) {
   }, [branchCheck, heldRevision, branchSwitch, workspaceInfo?.branch, workdir, current, worktree, boot?.connected, loading, sending, actionPending]); // eslint-disable-line react-hooks/exhaustive-deps
   // Late staging results (markReady / markFailed) reach the live composer and every stashed draft.
   function updateComposerAttachments(update) {
-    setAttachments(update);
+    intakeAttachments(update);
     composerDrafts.current = mapDraftAttachments(composerDrafts.current, update);
   }
   function removeComposerAttachment(id) {
-    setAttachments((entries) => { entries.filter((entry) => entry.id === id).forEach(revokePreview); return removeAttachment(entries, id); });
+    intakeAttachments((entries) => { entries.filter((entry) => entry.id === id).forEach(revokePreview); return removeAttachment(entries, id); });
   }
   function stageSelectedElement(event) {
     if (event.sessionId !== currentRef.current) return;
@@ -3330,7 +3341,7 @@ function App({ side = 0, initialSession = null }) {
     // updates are queued), so the follow-up is scheduled from inside the updater with that run's outcome, never from a
     // microtask that could find nothing collected yet. A repeated run replaces the outcome; the follow-up runs once.
     let outcome = null, scheduled = false;
-    setAttachments((entries) => {
+    intakeAttachments((entries) => {
       const referenced = descriptors.filter((item) => item.path);
       const clipboard = descriptors.filter((item) => !item.path);
       let next = entries, notices = [];
@@ -9153,7 +9164,7 @@ function App({ side = 0, initialSession = null }) {
           github: !current && issueStatus?.folder === issueFolder && (issueStatus.available || issueStatus.unavailableReason)
             ? { available: !!issueStatus.available, disabledReason: issueStatus.available ? undefined : githubIssueUnavailableMessage(issueStatus.unavailableReason), onSelect: () => setIssuePicker(true) }
             : null,
-          slashCommands: () => { setDraft(d => d.startsWith("/") ? d : "/" + d); textarea.current?.focus(); textarea.current?.dispatchEvent(new Event("open-slash")); },
+          slashCommands: () => { (projectTarget?.change ?? setDraft)(d => d.startsWith("/") ? d : "/" + d); textarea.current?.focus(); textarea.current?.dispatchEvent(new Event("open-slash")); },
           tools: toolSelection ? codeToolsMenuSlot({ catalog: toolsCatalog, selection: sessionTools, profiles: toolProfiles,
             onToggle: (name, options) => setSessionTools(toggleInSelection(sessionTools, name, options)),
             onProfile: applyToolProfile, onManage: () => setSettings("profiles") }) : null,
@@ -10132,7 +10143,44 @@ function App({ side = 0, initialSession = null }) {
     : cloudHomeSelected && cloudStatus?.available === true && cloudStatus?.signedIn === false
       ? { kind: "blocking", content: <CloudEnvironmentStatusLine kind="signed-out" onSignIn={hasSignInOptions(boot?.core) ? startCoreSignIn : null} onRefresh={() => void refreshCloudStatus()} /> }
       : null;
-  const renderMainComposer = ({ notices = false } = {}) => (
+  const [projectUsage,setProjectUsage] = useState(null);
+  const renderMainComposer = ({ notices = false, projectFeed = null } = {}) => {
+    let overrides = {};
+    if (projectFeed) {
+      const {scope, draft: value, change, feed, stop, sending: pending} = projectFeed;
+      const files = projectFiles[scope] || [];
+      const usage = feed.context ? {last:{totalTokens:feed.context.used}, modelContextWindow:feed.context.limit} : null;
+      overrides = {
+        mode:"code", draft:value, setDraft:change, attachments:files, contextPills:[], mentions:[],
+        running:!!feed.busy, stopping:!!feed.busy?.stopping, sending:pending, queueEnabled:!!feed.busy,
+        onStop:stop, canSubmit:true, editable:true, stayOnDraft:false, forkAvailable:false,
+        usage, usageFresh:!usage, onMenu:(kind,...args)=>{
+          if(kind==="usage")setProjectUsage(usage);
+          openMenu(kind,...args);
+        },
+        commandScope:scope, historyResetKey:scope,
+        getHumanPrompts:()=>feed.messages.filter(m=>m.role==="human").map(m=>m.text),
+        placeholder:t("Type / for commands"), showContext:false, environmentMenu:false, quietStart:false,
+        beforeComposer:null, afterComposer:null, suggestion:null, warning:null, connectingHint:undefined,
+        shellMode:null,onRewind:null,onEmptyArrowUp:()=>false,onMention:undefined,
+        onEditHeldText:(id,text)=>intakeAttachments(entries=>editHeldText(entries,id,text)),
+        onSubmit:async ({priority}={})=>{
+          const paths=files.map(f=>f.path).filter(Boolean);
+          const text=snippetText(files)+withHeldText(files,value);
+          if(/^\/(model|effort|permissions)$/.test(text.trim())){
+            const kind=text.trim().slice(1);
+            change("");
+            openMenu(kind==="permissions"?"permission":kind,textarea.current);
+            return;
+          }
+          if(await projectFeed.send({text:text.trim()?text:paths.join("\n"),files:paths,model:chosen?.model,effort,priority})){
+            files.forEach(revokePreview);
+            setProjectFiles(all=>({...all,[scope]:(all[scope]||[]).filter(f=>!files.includes(f))}));
+          }
+        }
+      };
+    }
+    return (
     <CdsRoot density={windowDensity} font={cdsFont} platform="desktop" experimental={codePaneExperimental} className="contents">
     <CdsCoreRoot font={cdsCoreFont} platform="desktop" experimental={codePaneExperimental} className="contents">
     <SourceComposer
@@ -10328,10 +10376,12 @@ function App({ side = 0, initialSession = null }) {
       onClearDraftGroup={() => setDraftGroup(null)}
       spawnNotice={spawnNotice}
       onUseSuggestedCommand={(command) => { setDraft(`/${command} `); setSpawnNotice(null); textarea.current?.focus(); }}
+      {...overrides}
     />
     </CdsCoreRoot>
     </CdsRoot>
   );
+  };
   const composerEscapeClaimed = !!(settings || actionDialog || rename || whatsNew || workflowLaunch || bypassMode.confirming || confirmDelete || worktreeQueue.length || localEnvOpen || showSearch || environmentEditor || (effectiveCollapsed && peek.hovering));
   const activeCloudUsage = activeCloudSession
     ? normalizeCloudContextUsage(
@@ -11156,7 +11206,7 @@ function App({ side = 0, initialSession = null }) {
               cowork-r4-09: Chat and Cowork are the same new page (TT / shared-19 ED), so Cowork takes them too. */}
           <SourceNewPageFrame home={!current && mode !== 'code' && section === 'new'}>
           <div ref={bandEnterRef} {...(!current && mode !== 'code' && section === 'new' ? { [NEW_PAGE_SCROLL_COLUMN]: "" } : {})} className={`conversation ${!current && mode !== 'code' && section === 'new' ? homeScrollClass : codeLanding ? LANDING_SCROLL_CLASS : ''} ${sessionRail.bandClassName}`}>
-            {section === "duet-projects" ? <DuetProjects Markdown={SourceMarkdown} /> : section === "new" ? (
+            {section === "duet-projects" ? <DuetProjects renderComposer={renderMainComposer} bindProject={bindProject} toggleSidebar={()=>toggleSidebarRef.current?.()} Markdown={SourceMarkdown} /> : section === "new" ? (
               cloudViewActive ? (
                 <SourceAntigravityCloudView
                   session={activeCloudSession}
@@ -11796,8 +11846,8 @@ function App({ side = 0, initialSession = null }) {
         onAgentChange={(name) => setAgentChoices((choices) => ({ ...choices, [current || ""]: name }))} /> : menu?.kind === "session-title" && (mode === "chat" || mode === "cowork") ? null /* sidebar-titlebar r4-03 / new#6: SourceTitlebar titleMenu (CDS) */ : ["session", "session-title", "titlebar", "move-model"].includes(menu?.kind) ? <SourceSidebarMenu key={menu.token ?? menu.kind} anchor={menu.anchor} point={menu.point} kind={menu.kind} onClose={closeMenu} initialHighlight={menu.entry} align={menu.kind === "session-title" && mode !== "chat" ? "start" : undefined}>{menuContent()}</SourceSidebarMenu> : menu?.kind === "account" ? null /* r2 sidebar-titlebar-r2-03: the account menu is the official CDS Dropdown under frame-sidebar-host.jsx AccountMenu (frameHost.account.menuItems) */ : menu?.kind === "add" ? null /* composer-12: Chat, Cowork, and Code "+" menus all use CDS Dropdown (chatAddMenu / codeAddMenu) */ : menu?.kind === "effort" ? <SourceEffortPopover key={menu.token ?? "effort"} anchor={menu.anchor} levels={markDefaultEffort(efforts, chosen?.defaultReasoningEffort)} value={effort}
         onChange={pickEffort} onClose={closeMenu} />
       : menu?.kind === "usage" ? <SourceUsagePopover key={menu.token ?? "usage"} anchor={menu.anchor}
-        usage={cloudViewActive ? activeCloudUsage : state.usage[current]}
-        fresh={cloudViewActive ? !activeCloudUsage : !current}
+        usage={projectTarget ? projectUsage : cloudViewActive ? activeCloudUsage : state.usage[current]}
+        fresh={projectTarget ? !projectUsage : cloudViewActive ? !activeCloudUsage : !current}
         plan={planUsage} onViewUsage={() => { closeMenu(); setSettings("usage"); }}
         onSeeDetails={current ? () => executeCommand("status") : undefined} onClose={closeMenu}
         // c360a9e1c :4136-4139 hd: oe = an onCompact for an open session; ae closes the popover, then compacts

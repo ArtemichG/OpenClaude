@@ -2,6 +2,7 @@ const fs=require('node:fs'), path=require('node:path');
 const {randomUUID:uuid}=require('node:crypto');
 const {spawn}=require('node:child_process');
 const {createInterface}=require('node:readline');
+const queues=new Map();
 let data, root, file, agent;
 const active=new Map();
 function save(){
@@ -31,9 +32,14 @@ function finish(e){
   const job=active.get(e.id);
   if(!job)return;
   const {name,thread}=job;
-  if(e.type==='tool'){job.progress=e.name;return}
-  if(!['error','result','cancelled'].includes(e.type))return;
+  if(e.type==='tool'||e.type==='progress'){
+    job.progress=e.text||e.name?.replace(/^mcp__duet__/,'').replaceAll('_',' ');
+    job.since=Date.now();return;
+  }
+  if(!['error','result','cancelled','interrupted'].includes(e.type))return;
   active.delete(e.id);
+  const key=thread||'channel:'+name;
+  if(e.context)(data.contexts??={})[key]=e.context;
   if(e.session)data.sessions[thread||'channel:'+name]=e.session;
   if(e.error)post(name,thread,'error',e.error);
   const workers=[];
@@ -55,10 +61,17 @@ function finish(e){
   if(e.text)post(name,thread,thread?'worker':'coordinator',e.text);
   save();
   for(const entry of workers)dispatch(entry);
+  const pending=queues.get(key);
+  if(pending?.length){
+    const {text,extra}=pending.shift();
+    if(!pending.length)queues.delete(key);
+    dispatch(post(name,thread,'human',text,extra));save();
+  }
 }
+const workspacePath=name=>path.join(root,'workspaces',require('node:crypto').createHash('sha256').update(name).digest('hex'));
 function dispatch(entry){
   const id=entry.id,name=entry.channel,thread=entry.thread;
-  const workspace=path.join(root,'workspaces',require('node:crypto').createHash('sha256').update(name).digest('hex'));
+  const workspace=workspacePath(name);
   fs.mkdirSync(workspace,{recursive:true,mode:0o700});
   if(!agent){
     const child=spawn(process.execPath,[path.join(fs.existsSync(path.join(process.resourcesPath||'', 'duet-agent'))?process.resourcesPath:path.resolve(__dirname,'../..'),'duet-agent','run.mjs')],{
@@ -76,13 +89,13 @@ function dispatch(entry){
     };
     child.on('error',failed);child.on('close',failed);child.stdin.on('error',failed);
   }
-  active.set(id,{name,thread});
+  active.set(id,{name,thread,start:Date.now()});
   const scoped=m=>m.channel===name;
   const journal={channels:data.channels.filter(c=>c.name===name),messages:data.messages.filter(scoped),
     tasks:data.tasks.filter(scoped),threads:data.threads.filter(scoped),sessions:data.sessions,models:{},pending:[...active.keys()]};
   agent.stdin.write(JSON.stringify({type:'request',id,trigger:id,workspace,journal})+'\n');
 }
-module.exports=function projects(app,{action,name,text,thread=null}){
+module.exports=function projects(app,{action,name,text,thread=null,model='',effort,files,priority}){
   if(!data)init(app);
   if(action==='list')return data.channels.map(c=>({...c,updated:data.messages.findLast(m=>m.channel===c.name)?.time??c.created}));
   if(typeof name!=='string'||!name.trim()||name.length>200)throw Error('Invalid project name');
@@ -93,10 +106,37 @@ module.exports=function projects(app,{action,name,text,thread=null}){
   const threads=data.threads.filter(t=>t.channel===name);
   if(thread&&!threads.some(t=>t.id===thread))throw Error('Thread not found');
   const busy=[...active.values()].find(j=>j.name===name&&j.thread===thread);
-  if(action==='feed')return {messages:data.messages.filter(m=>thread?m.thread===thread:m.channel===name&&!m.thread),
-    tasks:data.tasks.filter(t=>t.channel===name),threads,busy:busy?.progress||(busy?'Thinking…':null)};
-  if(action==='send'&&!busy&&!project.archive&&typeof text==='string'&&text.trim()&&text.length<=100000){
-    const entry=post(name,thread,'human',text);
+  if(action==='thread'&&!project.archive&&typeof text==='string'&&text.trim()&&text.length<=200){
+    const id=uuid();
+    data.threads.push({id,title:text.trim(),channel:name,time:Date.now()});
+    save();
+    return id;
+  }
+  if(action==='instructions'&&typeof text==='string'&&text.length<=50000){project.instructions=text;save();return true}
+  const key=thread||'channel:'+name;
+  if(action==='feed'){
+    const dir=workspacePath(name);
+    const files=fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).filter(f=>!f.name.startsWith('.')&&!f.isSymbolicLink()).map(f=>({name:f.name,folder:f.isDirectory(),time:fs.lstatSync(path.join(dir,f.name),{throwIfNoEntry:false})?.mtimeMs})).sort((a,b)=>b.time-a.time):[];
+    return {files,instructions:project.instructions||'',messages:data.messages.filter(m=>thread?m.thread===thread:m.channel===name&&!m.thread),
+    tasks:data.tasks.filter(t=>t.channel===name),threads,context:data.contexts?.[key],queued:queues.get(key)?.map(m=>m.text)||[],
+      busy:busy?{...busy,tasks:threads.filter(t=>[...active.values()].some(a=>a.thread===t.id)).length}:null};
+  }
+  if(action==='stop'){
+    if(busy)busy.stopping=true;
+    if(busy)agent?.stdin.write(JSON.stringify({type:'cancel',key:thread||'channel:'+name})+'\n');
+    return true;
+  }
+  if(action==='send'&&!project.archive&&typeof text==='string'&&text.trim()&&text.length<=100000){
+    const extra={};
+    if(typeof model==='string'&&model&&model.length<256)extra.requestedModel=model;
+    if(['low','medium','high','xhigh','max'].includes(effort))extra.effort=effort;
+    if(Array.isArray(files))extra.files=files.filter(f=>typeof f==='string'&&path.isAbsolute(f));
+    if(busy){
+      const pending=queues.get(key)||[];
+      if(priority==='next')pending.unshift({text,extra});else pending.push({text,extra});
+      queues.set(key,pending);return true;
+    }
+    const entry=post(name,thread,'human',text,extra);
     save();dispatch(entry);return true;
   }
   throw Error('Invalid command or duplicate project');

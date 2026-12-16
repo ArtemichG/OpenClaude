@@ -30,7 +30,7 @@ import React, { Component, cloneElement, createContext, useContext, useEffect, u
 import { installFrameSidebarHost } from "./frame-sidebar-adapter.mjs";
 import { installHostWindowState } from "./host-window-state.mjs";
 import { installHostSessionPresets } from "./host-session-presets.mjs";
-import { DesktopFrame, SidebarDockRootMarks, SidebarGlassLayer } from "./generated/frame-sidebar/frame.mjs";
+import { DesktopFrame, SidebarDockRootMarks } from "./generated/frame-sidebar/frame.mjs";
 import { SidebarCollapsedTrigger } from "./generated/frame-sidebar/frame-chrome.mjs";
 // D-07: shared-140 Bm (peek open, arms km) and Am (the trigger's swallow of the click after a hover open), as fO links them.
 import { Am as officialPeekClickSwallow, Bm as officialPeekOpen } from "./generated/frame-sidebar/sidebar-layout.mjs";
@@ -92,16 +92,13 @@ const noEffect = () => undefined;
 // shared-22 _B (FrameSidebarDock, always mounted by vB with the root's ref). Its root marks are the sliced official hB
 // (generated/frame-sidebar SidebarDockRootMarks, H12, round-4 wave 8c sidebar lane): data-hovering / data-peeked /
 // data-resizing / data-session-dragging from the official stores (cds-core Y, this frame's session-dragging store), the
-// data-strip-lined mark (shared-31 nu) and the cursor lock (shared-26 UH over cds-core BH). _B's glass layer
-// `o(Yz, { rootRef: t, docked: n })` is sliced too (generated/frame-sidebar SidebarGlassLayer: shared-22 Yz → Kz / vz over the
-// preload's claude.windowVibrancy bridge). Both are mounted here as _B mounts them. _B's platform layers (gm / dm, Gp, gB, Id,
-// D_, nc, bv, Cv, Mu and the rest) are a later slice (gap).
+// Keep the dock state marks without mounting the optional macOS vibrancy layer.
 // The host adds only its own marks on the same element (review P2): the `desktop-app` class (style.css
 // `.desktop-app.dframe-root`, source-split-view.css) and main.jsx's rootAttributes (data-frame-mode). CdsRoot rewrites the
 // root's class when its merged class changes, so the class is re-added by an observer.
 // (was FrameRootMarks: a host stand-in of hB writing data-hovering / data-peeked / data-resizing from Y.)
-function FrameSidebarDock({ rootRef, sidebarDocked }) {
-  return <><SidebarDockRootMarks rootRef={rootRef} /><HostRootMarks rootRef={rootRef} /><SidebarGlassLayer rootRef={rootRef} docked={sidebarDocked} /></>;
+function FrameSidebarDock({ rootRef }) {
+  return <><SidebarDockRootMarks rootRef={rootRef} /><HostRootMarks rootRef={rootRef} /></>;
 }
 function HostRootMarks({ rootRef }) {
   const host = useHost();

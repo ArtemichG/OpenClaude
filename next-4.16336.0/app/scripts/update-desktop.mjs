@@ -11,6 +11,18 @@ const stamp = '../releases/installed.sha256';
 const roots = ['../duet-agent','src','public','electron','native','scripts','extensions','mobile','third-party','index.html','vite.config.js','package.json','package-lock.json',
   ...['bin','packages','profile','package.json','package-lock.json'].map(x=>'../harness/'+x)];
 const log = message => console.log(new Date().toISOString(), message);
+// Reuse Electron's download only when its bytes match the installed package.
+function cachedElectron(){
+  const cache=path.join(process.env.HOME,'Library/Caches/electron');
+  const version=JSON.parse(fs.readFileSync('node_modules/electron/package.json')).version;
+  const zip='electron-v'+version+'-darwin-arm64.zip';
+  if(!fs.existsSync(cache)||!fs.existsSync('node_modules/electron/checksums.json'))return;
+  const expected=JSON.parse(fs.readFileSync('node_modules/electron/checksums.json'))[zip];
+  for(const entry of fs.readdirSync(cache)){
+    const file=path.join(cache,entry,zip);
+    if(fs.existsSync(file)&&createHash('sha256').update(fs.readFileSync(file)).digest('hex')===expected)return path.dirname(file);
+  }
+}
 function snapshot() {
   const hash = createHash('sha256');
   function visit(file) {
@@ -31,6 +43,8 @@ function update() {
   const run = (cmd,...args) => execFileSync(cmd,args,{stdio:'inherit',env:{...process.env,OPENDUET_STAGE:stage,OPENCLAUDE_SIGN_IDENTITY:'-'}});
   run('npm','run','build');
   run('npm','run','build:native');
+  const zipDir=cachedElectron();
+  if(zipDir)process.env.OPENDUET_ELECTRON_ZIP=zipDir;
   run('npm','run','package:local');
   const id = app => execFileSync('plutil',['-extract','CFBundleIdentifier','raw',app+'/Contents/Info.plist'],{encoding:'utf8'}).trim();
   if (id(stage)!=='local.openduet.desktop' || (fs.existsSync(target) && id(target)!==id(stage))) throw Error('Unexpected bundle ID');

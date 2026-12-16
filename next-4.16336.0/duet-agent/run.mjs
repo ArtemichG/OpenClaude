@@ -141,6 +141,7 @@ export function handleRequest({id, journal:j, trigger, replaceSession, workspace
     }
     catch { busy.delete(key); emit({type:'error',id,key,error:'Channel workspace unavailable'}); return }
   }
+  if (target?.instructions !== undefined) instructions = target.instructions
   const server = createSdkMcpServer({name:'duet', tools})
   const current = j.threads.find(t => t.id === thread)
   const owner = (j.tasks ?? []).find(t => local(t) && t.threadID && t.threadID === (thread || input.link))
@@ -180,7 +181,7 @@ export function handleRequest({id, journal:j, trigger, replaceSession, workspace
   else delete sdkEnv.ANTHROPIC_MODEL
   if (profile) sdkEnv.CLAUDE_CONFIG_DIR = profile
   const controller = new AbortController()
-  const options = {env: sdkEnv, abortController:controller, ...(model ? {model} : {}), ...(code ? {systemPrompt:{type:'preset',preset:'claude_code'}} : {systemPrompt, mcpServers:{duet:server}}),
+  const options = {env: sdkEnv, ...(input.effort ? {effort:input.effort} : {}), abortController:controller, ...(model ? {model} : {}), ...(code ? {systemPrompt:{type:'preset',preset:'claude_code'}} : {systemPrompt, mcpServers:{duet:server}}),
     permissionMode:"dontAsk", allowedTools:["mcp__duet__*"],
     ...(session ? {resume: session} : {}), cwd:workspace, includePartialMessages:true}
 

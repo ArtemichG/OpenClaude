@@ -22,6 +22,13 @@ test('OpenDuet project migration isolates feeds and preserves the source journal
   assert.equal(call('feed','Alpha','worker').messages[0].text,'work');
   assert.throws(()=>call('feed','Beta','worker'));
   assert.equal(call('feed','Beta').tasks.length,0);
+  const update=(action,text)=>projects({getPath:()=>root},{action,name:'Alpha',text});
+  const id=update('thread','New thread');
+  assert.equal(call('feed','Alpha',id).threads.at(-1).title,'New thread');
+  assert.throws(()=>call('feed','Beta',id));
+  update('instructions','Keep it short');
+  assert.equal(call('feed').instructions,'Keep it short');
+  assert.equal(call('feed','Beta').instructions,'');
   call('create','Gamma');
   call('pin','Gamma');
   call('archive','Gamma');
