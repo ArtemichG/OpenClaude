@@ -30,3 +30,11 @@ Claude Desktop 19.28495.1, ion-dist.asar/images/install-hub/claude_duet-icon*.sv
 Инструменты upstream остались в scripts и ../tools. Команда npm run extract:ui
 требует исходные снимки и перезаписывает файлы. Запускайте её в отдельной копии,
 переносите только нужные изменения. Обычный цикл разработки от неё не зависит.
+
+## Обновление приложения на этом Mac
+
+Пользовательский LaunchAgent local.openduet.desktop.update проверяет исходники каждые 30 секунд и при входе в macOS. При изменениях собирает приложение локально, подписывает и проверяет его. После установки в /Applications/OpenDuet Desktop.app перезапустите открытое приложение, когда удобно. Предыдущая версия сохраняется в next-4.16336.0/releases/previous-desktop.app.
+
+Лог находится в ~/Library/Logs/local.openduet.desktop.update.log. Повторная регистрация из app — `bash scripts/enable-updates.sh`. Для отключения выгрузите агент через `launchctl bootout gui/$(id -u)/local.openduet.desktop.update` и переместите одноимённый plist из ~/Library/LaunchAgents.
+
+Для локальной упаковки в build/icon.icns скопирован Duet.icns нативного OpenDuet, в build/cowork/smol-bin.arm64.img — одноимённый образ из OpenClaude Desktop 0.3.1. Эти ресурсы остаются на Mac и не входят в Git. При изменениях зависимостей обновите node_modules в соответствующем каталоге.

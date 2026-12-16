@@ -192,7 +192,7 @@ function githubIssues() {
 const { recordActivity, readableLedger, ledgerStats, statsShape, statsCoreKey, keptCodeStats } = require("./activity.cjs");
 const { workspaceGitStatus, workspaceGitDiff, workspaceGitComparison, workspaceGitCommits, workspaceGitBranches, workspaceGitImage, workspaceGitFilePatch, workspaceGitFileText } = require("./git-status.cjs");
 const { porcelainEntries, wouldBranchSwitchConflict } = require("./branch-switch.cjs");
-app.setName("OpenClaude Desktop");
+app.setName("OpenDuet Desktop");
 // The installed 0.3 keeps its own data folder beside 0.2's "OpenClaude Desktop", so going back to an installed 0.2 finds
 // its sessions as it left them (the two UIs store some things differently).
 if (process.env.CODE_DESKTOP_DATA)

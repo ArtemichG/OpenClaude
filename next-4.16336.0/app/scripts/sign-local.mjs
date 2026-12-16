@@ -2,7 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
 import {execFileSync, spawnSync} from 'node:child_process';
-const app=path.resolve(import.meta.dirname,'../../releases/OpenClaude Desktop-darwin-arm64/OpenClaude Desktop.app');
+const app=process.env.OPENDUET_STAGE ?? path.resolve(import.meta.dirname,'../../releases/OpenClaude Desktop-darwin-arm64/OpenClaude Desktop.app');
 const entitlements=path.join(import.meta.dirname,'entitlements.mac.plist');
 // Signs the packaged Mac app.
 // - With a "Developer ID Application" identity in the keychain (or OPENCLAUDE_SIGN_IDENTITY naming one): a distribution
