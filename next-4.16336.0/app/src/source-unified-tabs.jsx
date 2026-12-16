@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CdsButton, CdsIcon, CdsTooltip } from "./cds-core.mjs";
 import { CdsDropdown, useDirection } from "./generated/view-tabs/index.js";
 import { SourceFileTabMenuItems } from "./source-file-tabs.jsx";
@@ -50,6 +50,10 @@ export function SourceUnifiedTabBar({
   const [contextMenu, setContextMenu] = useState(null);
   const [dragId, setDragId] = useState(null);
 
+  useLayoutEffect(() => {
+    tabElementForId(strip, activeId)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [activeId]);
+
   const createItems = useMemo(() => unifiedCreateMenuItems(createOptions ?? {}), [createOptions]);
 
   const menuIndex = contextMenu ? tabs.findIndex((tab) => tab.id === contextMenu.id) : -1;
@@ -94,6 +98,15 @@ export function SourceUnifiedTabBar({
   };
 
   const handleKeyDown = (event, tab, index) => {
+    if (!event.shiftKey && !event.ctrlKey && !event.metaKey && !event.altKey &&
+        ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+      event.preventDefault();
+      const delta = (event.key === "ArrowRight") !== (direction === "rtl") ? 1 : -1;
+      const next = tabs[event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + delta + tabs.length) % tabs.length];
+      tabElementForId(strip, next.id)?.querySelector('[role="tab"]')?.focus();
+      onActivate?.(next);
+      return;
+    }
     if (onReorder && event.shiftKey && (event.ctrlKey || event.metaKey) && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
       event.preventDefault();
       const delta = event.key === (direction === "rtl" ? "ArrowRight" : "ArrowLeft") ? -1 : 1;

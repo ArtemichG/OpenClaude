@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LEGACY_RATIO_KEY, MAX_SESSION_ENTRIES, PERSISTED_VALUE_PREFIX, TILE_STORE_KEY, capSessions, createPersistedValues, createTileLayoutStore, emptyStoreState, migrateLegacyRatios, partialize, sanitizeSessionEntry, sanitizeStoreState } from "../src/tile-layout-store.mjs";
+import { selectToolTab, closeToolTab, LEGACY_RATIO_KEY, MAX_SESSION_ENTRIES, PERSISTED_VALUE_PREFIX, TILE_STORE_KEY, capSessions, createPersistedValues, createTileLayoutStore, emptyStoreState, migrateLegacyRatios, partialize, sanitizeSessionEntry, sanitizeStoreState } from "../src/tile-layout-store.mjs";
 import { fromSpec, layoutKey } from "../src/tile-layout-model.mjs";
 
 function memoryStorage(initial = {}) {
@@ -136,4 +136,23 @@ test("persisted values: JSON under persisted.<key>, updaters read the stored val
   assert.equal(none.read("k", 1), 1);
   none.write("k", 2, 1);
   assert.equal(none.read("k", 1), 2);
+});
+
+test("selecting a tool switches content without splitting the file tile or duplicating tabs", () => {
+  const storage = memoryStorage();
+  const store = createTileLayoutStore({ storage });
+  const layout = filesLayout();
+  store.setSession("a", {tileLayout: layout});
+  for (const kind of ["terminal", "preview", "terminal"]) {
+    store.setSession("a", entry => selectToolTab(entry, kind));
+  }
+  assert.equal(store.getSession("a").tileLayout, layout);
+  const restored = createTileLayoutStore({ storage }).getSession("a");
+  assert.deepEqual(restored.toolTabs, ["terminal", "preview"]);
+  assert.equal(restored.activeTool, "terminal");
+  assert.equal(selectToolTab(restored, "files").activeTool, null);
+  assert.equal(closeToolTab(restored, "preview").activeTool, "terminal");
+  const remaining = closeToolTab(restored, "terminal");
+  assert.equal(remaining.activeTool, "preview");
+  assert.equal(closeToolTab(remaining, "preview").activeTool, null);
 });

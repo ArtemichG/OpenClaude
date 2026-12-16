@@ -1,3 +1,4 @@
+import { selectToolTab, closeToolTab, isToolTab } from "./tile-layout-store.mjs";
 import { ToolSidebar } from "./duet/ToolSidebar.jsx";
 import { DesktopIcon } from "./duet/DesktopIcon.jsx";
 import {startFileContextDrag} from "./file-context-drag.mjs";
@@ -1889,7 +1890,11 @@ function App({ side = 0, initialSession = null }) {
   const storedLayout = tileEntry?.tileLayout ?? null;
   // A pane window (B27) shows its one pane whatever the session's saved layout (the side chat window has no tiles).
   const displayLayout = useMemo(() => PANE_WINDOW && PANE_WINDOW.pane !== "side-chat" ? fromSpec({ direction: "row", children: [PANE_WINDOW.pane] }) : storedLayout ?? chatOnlyLayout(), [storedLayout]);
-  const openPanes = useMemo(() => tileIds(displayLayout), [displayLayout]);
+  const layoutPanes = useMemo(() => tileIds(displayLayout), [displayLayout]);
+  const tabbed = mode === "code" && !PANE_WINDOW && !cloudViewActive && layoutPanes.has("files");
+  const activeTool = tabbed ? tileEntry?.activeTool : null;
+  const openPanes = useMemo(() => tabbed ? new Set([...layoutPanes, ...(tileEntry?.toolTabs ?? [])]) : layoutPanes,
+    [layoutPanes, tabbed, tileEntry?.toolTabs]);
   const hasPane = openPanes.size > 1 || !openPanes.has(CHAT_TILE_ID);
   const expandedTile = tileEntry?.expandedTile ?? null;
   expandedTileRef.current = expandedTile;
@@ -1903,6 +1908,13 @@ function App({ side = 0, initialSession = null }) {
   const popoutKeys = useMemo(() => new Set(popouts.map((entry) => `${entry.sessionId}:${entry.pane}`)), [popouts]);
   const openPaneTile = useCallback((kind, sessionId = tileOwnerRef.current) => {
     // A pane window has its one pane; files it opens go to the main window (openFileRef).
+    const entry = tileStore.getSession(sessionId);
+    const existing = entry?.tileLayout && tileIds(entry.tileLayout);
+    if (!PANE_WINDOW && modeRef.current === "code" && !cloudViewActiveRef.current && existing?.has("files") &&
+        (kind === "files" || (isToolTab(kind) && !existing.has(kind)))) {
+      tileStore.setSession(sessionId, selectToolTab(entry, kind));
+      return;
+    }
     openSessionPaneTile(tileStore, sessionId, kind, { paneWindow: PANE_WINDOW });
   }, []);
   // poppedOut (TR3): the tile left for its own window (cccc2cf0a XO calls closeSidePane, not the tile's onClose), so a
@@ -1922,9 +1934,13 @@ function App({ side = 0, initialSession = null }) {
     if (kind === "files" && guardFileEdits(() => closePaneTile(kind, sessionId), { sessionId })) return;
     const entry = tileStore.getSession(sessionId);
     if (!entry?.tileLayout) return;
+    if (entry.toolTabs?.includes(kind) && !tileIds(baseTileLayout(entry)).has(kind)) {
+      tileStore.setSession(sessionId, closeToolTab(entry, kind));
+      return;
+    }
     const next = removeTile(baseTileLayout(entry), kind);
     const remaining = [...tileIds(next)].filter((id) => id !== CHAT_TILE_ID);
-    tileStore.setSession(sessionId, { tileLayout: remaining.length ? next : null, baseLayout: null, expandedTile: null, ...(kind === "tasks" ? {taskViews:[]} : {}), ...(kind === "preview" ? { unifiedNewTabHidden: true } : {}) });
+    tileStore.setSession(sessionId, { ...(kind === "files" ? { toolTabs: [], activeTool: null } : {}), tileLayout: remaining.length ? next : null, baseLayout: null, expandedTile: null, ...(kind === "tasks" ? {taskViews:[]} : {}), ...(kind === "preview" ? { unifiedNewTabHidden: true } : {}) });
     if (kind === "session" && !poppedOut) void btwControllerRef.current?.onPaneClosed(sessionId, entry.btwSessionId);
     if (kind === "tasks") { const saved = agentOpeners.current.get(sessionId); const savedEl = saved?.elementRef?.deref?.(); const opener = savedEl?.isConnected ? savedEl : saved?.childId ? scope().querySelector(`.source-chat-tile-content [data-agent-thread-id="${CSS.escape(saved.childId)}"] .sag-trigger`) : null; opener?.focus({preventScroll:true}); agentOpeners.current.delete(sessionId); }
   }, []);
@@ -2035,7 +2051,7 @@ function App({ side = 0, initialSession = null }) {
     const id = tileOwnerRef.current;
     if (tileStore.getSession(id)?.tileLayout) tileStore.setSession(id, { tileLayout: null, baseLayout: null, expandedTile: null });
   }, [openPaneTile]);
-  const togglePaneTile = (kind) => (openPanes.has(kind) ? closePaneTile(kind) : openPaneTile(kind));
+  const togglePaneTile = (kind) => (openPanes.has(kind) && !(tabbed && activeTool !== kind && (kind === "files" || tileEntry?.toolTabs?.includes(kind))) ? closePaneTile(kind) : openPaneTile(kind));
   // Built-in terminal pane (source-terminal-pane.jsx): ⌃` / ⌘J, View › Show/Hide Terminal and the titlebar button, in
   // the chat section of a session or of the New session page (its folder). Opening moves focus into the shell; hiding
   // it from inside hands focus back to the composer. A tab the agent opens (run_in_terminal) shows its session's pane.
@@ -2108,7 +2124,7 @@ function App({ side = 0, initialSession = null }) {
   const canReopenPreview = previewAvailable && previewSnapshot?.canReopenTab && (openPanes.has('preview') || previewSnapshot.lastTabClosed);
   const toggleTerminalPane = () => {
     if (!effectiveTerminalAvailable) return;
-    if (!openPanes.has("terminal")) { openPaneTile("terminal"); setTerminalFocus(nextTerminalFocusRequest()); return; }
+    if (!openPanes.has("terminal") || (tabbed && tileEntry?.toolTabs?.includes("terminal") && activeTool !== "terminal")) { openPaneTile("terminal"); setTerminalFocus(nextTerminalFocusRequest()); return; }
     const inside = !!document.activeElement?.closest?.(TERMINAL_FOCUS_SELECTOR);
     closePaneTile("terminal");
     // This side's composer (split view: never the other side's).
@@ -2874,7 +2890,7 @@ function App({ side = 0, initialSession = null }) {
     // Official cc70f2bdf ui: the diff-stats query refetches on window focus and
     // every 10s while the Code session is responding (30s while unfocused; paused
     // while hidden). Pane windows and Chat sessions skip workspace-git-status.
-    if (PANE_WINDOW || mode === "chat" || !current || !workdir) return undefined;
+    if (PANE_WINDOW || mode === "chat" || (!current && !openPanes.has("changes")) || !workdir) return undefined;
     let live = true, inFlight = false, timer = null, missedWhileHidden = false;
     // A menu Refresh re-reads the diff after the fresh status lands, in the same
     // update as any change-key move, so the diff effect runs exactly once.
@@ -2930,7 +2946,7 @@ function App({ side = 0, initialSession = null }) {
       document.removeEventListener?.("visibilitychange", onVisibility);
       window.removeEventListener?.("blur", onBlur);
     };
-  }, [current, workdir, mode, running, gitRefresh]);
+  }, [current, workdir, mode, running, gitRefresh, openPanes.has("changes")]);
   // B08 (cd5a31703 Gde/afe, notes 'cached on the git-status poll'): look the branch's PR up when the checkout or branch
   // changes, on window focus (gitRefresh) and, bypassing main's 30s cache, when a turn ends (the agent may have just
   // opened or merged it). The previous answer for the same key stays while a refresh runs.
@@ -8790,7 +8806,7 @@ function App({ side = 0, initialSession = null }) {
     if (cloudViewActive) return;
     // B39: Preview also works on the New session page (its folder's browser; previewAvailable says when).
     // R2-topbar TT-02: Files too, where the New session page's titlebar offers it (filesAvailable).
-    if (settings || actionDialog || rename || whatsNew || (!session && kind !== "preview" && !(kind === "files" && filesAvailable)) || section !== "new") return;
+    if (settings || actionDialog || rename || whatsNew || (!session && kind !== "preview" && !(kind === "changes" && mode === "code" && workdir) && !(kind === "files" && filesAvailable)) || section !== "new") return;
     // ⌘⇧Y toggleDiffFileList (pane-shortcuts.mjs fileListRoute; c936fcd42 ei/$r,
     // code-workspace.js:2230-2241): the focused (or only) Files pane's tree
     // (fileTreeToggleRef), else the open Changes pane's file list (diffTreeToggleRef,
@@ -10856,7 +10872,7 @@ function App({ side = 0, initialSession = null }) {
         <PaneWindowContext.Provider value={!!paneWindowPopout}>
         <SourceTileLayout layout={displayLayout} onLayoutChange={PANE_WINDOW ? () => {} : changeTileLayout} tiles={tileDefs} hasPane={hasPane} onTileTearOff={PANE_WINDOW ? () => false : tearOffTile} restoreKey={tileOwner} onRestoreLayout={restoreTileLayout} tileHosts={tileStore}
           config={paneWindowPopout ? PANE_WINDOW_TILE_CONFIG : undefined}
-          renderTile={(tileId, tileApi) => tileId === "session" ? (
+          renderTile={function renderTile(tileId, tileApi) { return tileId === "session" ? (
             // TR3: a /btw popout shows its parent's child only (as the Terminal and Tasks pane windows do).
             PANE_WINDOW && current !== PANE_WINDOW.sessionId ? null :
             btwSessionId && <SourceBtwPane key={current} density={themeDensity(boot?.config)} sessionId={btwSessionId} meta={sessionMetadata[btwSessionId]}
@@ -10979,13 +10995,14 @@ function App({ side = 0, initialSession = null }) {
                 </CodeTranscriptBoundary>;
               } : null} />
           ) : tileId !== CHAT_TILE_ID ? (
+            <>
             <FilePanel
               cwd={workdir}
               sessionId={current ?? null}
               searchPane="main"
               tab={tileId}
               // w12c-wiring (w12b-changes-files cf-02; cb61be3a2 ut `noRepo:On`): Changes' empty state for a non-git folder.
-              diffNoRepo={!!current && gitStatus?.isRepo === false}
+              diffNoRepo={gitStatus?.isRepo === false}
               // R3-files FT-14 (files-10, cccc2cf0a zx): the folder a worktree session was started from.
               worktreeOrigin={tileId === "files" && current ? sessionMetadata[current]?.originCwd ?? null : null}
               nuxAllowed={nuxAllowed}
@@ -11022,7 +11039,8 @@ function App({ side = 0, initialSession = null }) {
               onMoveToEdge={tileId === "files" ? (edge) => moveTileEdge(tileId, edge) : null}
               onPopOut={tileId === "files" && api && !popoutKeys.has(`${current}:${tileId}`) ? () => popoutTile(tileId) : null}
               unifiedTabBar={tileId === "files" && !PANE_WINDOW ? {
-                openPanes,
+                openPanes: tabbed ? tileEntry?.toolTabs ?? [] : openPanes,
+                tabbed, activeTool, includeNewTab: !tabbed,
                 customOrder: tileEntry?.unifiedTabOrder ?? [],
                 onOrderChange: (unifiedTabOrder) => changeTileView({ unifiedTabOrder }),
                 onSelectPane: (kind) => openPaneTile(kind),
@@ -11039,6 +11057,11 @@ function App({ side = 0, initialSession = null }) {
                 onPopOut={api && !popoutKeys.has(`${current}:${tileId}`) ? () => popoutTile(tileId) : undefined}
                 onClose={() => closePaneTile(tileId)} />}
             />
+            {tileId === "files" && tabbed && tileEntry?.toolTabs?.map(kind =>
+              <div key={kind} className="duet-tab-content" hidden={activeTool !== kind}>
+                {renderTile(kind, {dragHandle: null})}
+              </div>)}
+            </>
           ) : (
           // R4i-graph GR3: the session pane's root is YI (`p(YI, {onDropped: jn, appDrag: Mn, disabled: me || !Bt, …})`):
           // a drop anywhere over the Code pane goes to the composer; inert (filesElsewhere) on Chat / Cowork.
@@ -11667,7 +11690,7 @@ function App({ side = 0, initialSession = null }) {
             </div>
             {showTools && <ToolSidebar onClose={() => setToolsOpen(false)}
               unavailable={{
-                changes: !session && "Start a session to review changes.",
+                changes: !workdir && "Choose a folder to review changes.",
                 preview: !previewAvailable && "Choose a project folder to open Browser.",
                 files: !filesAvailable && "Choose a project folder to browse files.",
                 terminal: !effectiveTerminalAvailable && "Choose a local project folder to use Terminal.",
@@ -11675,13 +11698,16 @@ function App({ side = 0, initialSession = null }) {
               }}
               onPick={kind => {
                 setToolsOpen(false);
-                if (kind === "terminal") toggleTerminalPane();
-                else if (kind === "sideChat") setSideChat({ open: true, pending: null });
-                else openPaneTile(kind);
+                if (kind === "sideChat") setSideChat({ open: true, pending: null });
+                else {
+                  openPaneTile("files");
+                  if (kind !== "files") openPaneTile(kind);
+                  if (kind === "terminal") setTerminalFocus(nextTerminalFocusRequest());
+                }
               }} />}
           </div>
           </SourcePaneDropZone>
-          )} />
+          ); }} />
         </PaneWindowContext.Provider>
         )}
         </WebLinkContext.Provider>

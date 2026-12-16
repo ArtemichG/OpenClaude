@@ -4,6 +4,16 @@
 // save/restore, :3886-3960 persist partialize). Storage is localStorage-like.
 import { CHAT_TILE_ID, PANE_KINDS, sanitizeLayout, tileIds } from "./tile-layout-model.mjs";
 
+export const isToolTab = kind => ["terminal", "preview", "changes", "tasks", "plan"].includes(kind);
+export function selectToolTab(entry, kind) {
+  if (!isToolTab(kind)) return {activeTool: null};
+  return {activeTool: kind, toolTabs: [...new Set([...(entry.toolTabs ?? []), kind])]};
+}
+export function closeToolTab(entry, kind) {
+  const remaining = entry.toolTabs.filter(tab => tab !== kind);
+  return {toolTabs: remaining, activeTool: entry.activeTool === kind ? remaining.at(-1) ?? null : entry.activeTool};
+}
+
 export const TILE_STORE_KEY = "code-desktop-tiles";
 export const TILE_STORE_VERSION = 1;
 export const LEGACY_RATIO_KEY = "code-desktop-pane-ratios";
@@ -60,6 +70,9 @@ export function sanitizeSessionEntry(value) {
   entry.activePath = typeof value.activePath === "string" && entry.fileTabs.some((tab) => tab.path === value.activePath) ? value.activePath : null;
   entry.treeShown = value.treeShown === true;
   entry.treeHiddenWhileEmpty = value.treeHiddenWhileEmpty === true;
+  entry.toolTabs = [...new Set((Array.isArray(value.toolTabs) ? value.toolTabs : []).filter(isToolTab))];
+  entry.activeTool = entry.toolTabs.includes(value.activeTool) ? value.activeTool : null;
+  entry.unifiedTabOrder = Array.isArray(value.unifiedTabOrder) ? value.unifiedTabOrder.filter(id => typeof id === "string") : [];
   entry.unifiedNewTabHidden = value.unifiedNewTabHidden === true;
   entry.expandedPaths = Array.isArray(value.expandedPaths) ? [...new Set(value.expandedPaths.filter((path) => typeof path === "string"))].slice(0, 500) : [];
   entry.treeScrollTop = Number.isFinite(value.treeScrollTop) && value.treeScrollTop >= 0 ? value.treeScrollTop : 0;

@@ -2459,6 +2459,7 @@ function FilePane({
   return (
     <aside
       ref={pane}
+      data-tool-background={tab === "files" && unifiedTabBar?.activeTool ? "" : undefined}
       className="source-file-panel detail-panel"
       data-pane-kind={
         tab === "changes" ? "diff" : tab === "files" ? "file" : tab
@@ -2488,6 +2489,7 @@ function FilePane({
           unifiedTabBar.onDismissNewTab?.();
         };
         const closeUnifiedItem = (item) => {
+          if (item.closable === false) return;
           const action = unifiedTabCloseAction(item);
           if (!action) return;
           if (action.kind === "file") closeFile(action.path);
@@ -2505,7 +2507,8 @@ function FilePane({
           previewTabs: fileViewSettings.previewTabs,
           includeNewTab,
         });
-        const activeUnifiedId = activePath ? fileTabId(activePath) : (unifiedTabs[0]?.id ?? null);
+        if (unifiedTabBar.tabbed) unifiedTabs.unshift({ id: "pane:files", kind: "files", pane: "files", label: t("Files"), icon: "Folder", closable: false });
+        const activeUnifiedId = unifiedTabBar.activeTool ? "pane:" + unifiedTabBar.activeTool : activePath ? fileTabId(activePath) : (unifiedTabs[0]?.id ?? null);
         const treeLead = cwd ? (
           <PaneListToggle label={treeVisible ? t("Hide file tree") : t("Show file tree")} shortcut={treeToggleRef ? TREE_TOGGLE_SHORTCUT : undefined}
             pressed={treeVisible} className="shrink-0 rounded text-secondary" onClick={() => setVisibleTree(!treeVisible)} />
@@ -2521,9 +2524,11 @@ function FilePane({
             leading={treeLead}
             onActivate={(item) => {
               if (item.kind === "file") {
+                if (unifiedTabBar.tabbed) unifiedTabBar.onSelectPane("files");
                 selectFile(item.path);
                 setFileFocusRequest({ path: item.path, seq: opened.current.seq });
               } else {
+                if (item.pane === "files") { selectFile(null); setVisibleTree(true); }
                 unifiedTabBar.onSelectPane?.(item.pane);
               }
             }}
@@ -2563,7 +2568,7 @@ function FilePane({
               else unifiedTabBar.onPopOutPane?.(item?.pane);
             }}
             onCreateTab={(kind) => {
-              if (kind === "files") focusFilesFilter("filter");
+              if (kind === "files") { if (unifiedTabBar.tabbed) unifiedTabBar.onSelectPane("files"); focusFilesFilter("filter"); }
               else unifiedTabBar.onCreateTab?.(kind);
             }}
             onToggleExpand={unifiedTabBar.onToggleExpand}

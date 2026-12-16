@@ -150,3 +150,23 @@
   flex-shrink: 0;
   margin-inline-start: auto;
 }
+
+/* Keep the editor mounted while another tool owns the area below its strip. */
+.source-side-tile .detail-panel[data-tool-background] {
+  height: 44px !important;
+  min-height: 44px !important;
+  flex: 0 0 44px !important;
+}
+.detail-panel[data-tool-background] > :not(.sut-bar) { display: none; }
+.duet-tab-content:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  inset: 44px 0 0;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.duet-tab-content[hidden] { display: none; }
