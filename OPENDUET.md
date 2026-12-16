@@ -5,7 +5,7 @@
 
 ## Запуск
 
-Из рабочего каталога с Node 26 и npm выполните один раз `npm ci`.
+Из рабочего каталога с Node 26 и npm выполните `npm ci --prefix ../harness`, затем `npm ci`.
 Если npm пропустил установку бинарника Electron, выполните `node node_modules/electron/install.js`.
 
 - `npm run dev` запускает Vite на http://127.0.0.1:4319.
