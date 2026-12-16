@@ -1,3 +1,4 @@
+import { DesktopIcon } from "./duet/DesktopIcon.jsx";
 import {startFileContextDrag} from "./file-context-drag.mjs";
 import {dispatchTerminalFind} from "./terminal-find-model.mjs";
 import { guardFileEdits } from "./file-edit-store.mjs";
@@ -1571,11 +1572,11 @@ function App({ side = 0, initialSession = null }) {
   useEffect(() => {
     if (side !== 0) return;
     if (session) {
-      document.title = `${session.name || session.preview || t("Untitled session")} — OpenClaude Desktop`;
+      document.title = `${session.name || session.preview || t("Untitled session")} — OpenDuet Desktop`;
     } else if (cloudViewActive) {
-      document.title = `${activeCloudTitle} — OpenClaude Desktop`;
+      document.title = `${activeCloudTitle} — OpenDuet Desktop`;
     } else {
-      document.title = SESSION_POPOUT ? t("Code") : "OpenClaude Desktop";
+      document.title = SESSION_POPOUT ? t("Code") : "OpenDuet Desktop";
     }
   }, [current, session?.name, session?.preview, cloudViewActive, activeCloudTitle]);
   // A core whose sessions can run as one of its own primary agents (capabilities.primaryAgents: OpenCode/MiMo's
@@ -12055,7 +12056,7 @@ function PopoutApp({ sessionId, pane, cwd }) {
   const dock = () => { if (guardFileEdits(dock, { sessionId })) return; return call("popout-dock", { sessionId, pane }).catch((reason) => setError(reason.message)); };
   const toggleAlwaysOnTop = () => call("popout-always-on-top", { value: !alwaysOnTop })
     .then((value) => setAlwaysOnTop(value === true)).catch((reason) => setError(reason.message));
-  useEffect(() => { document.title = `${PANE_NAMES[pane] ?? t("Pane")} — OpenClaude Desktop`; }, [pane]);
+  useEffect(() => { document.title = `${PANE_NAMES[pane] ?? t("Pane")} — OpenDuet Desktop`; }, [pane]);
   // W14-code r4 r4pa-c03 (cd377abb5 lr): this Files / Changes / Plan window's popout props (macOS; the window has no zoom
   // state of its own, so --df-popout-zoom-out stays 1).
   const popoutFrame = popoutFrameProps({ trafficLights: isMacPlatform() });
@@ -12239,7 +12240,7 @@ createRoot(document.getElementById("root")).render(
   // shared-92 ib (sv), which reads html[data-cds-fizzy-lake] ("color panels type" in index.html, as in ion-dist/index.html);
   // theme and automaticDelayedBusy stay unset (no theme store; U() is growthbook gate __gb__3526081406, off without a client).
   // Root (shared-frame xo) unions those parts into rr (cr) and, with panels set, resolves its density to comfortable.
-  <RootErrorBoundary><CdsLocaleContext.Provider value={getLocale()}><CdsLabelsContext.Provider value={cdsLabels}><CdsCoreRoot className="contents" labels={cdsLabels} locale={getLocale()} pageBackground="surface-1" platform="desktop" experimental={cdsWindowExperimental}><SourceToastProvider><SourceFileEditGuard /><PierreWorkerPoolProvider>{popoutSession && !PANE_WINDOW && PANE_KINDS.includes(popoutQuery.get("pane"))
+  <RootErrorBoundary><DesktopIcon /><CdsLocaleContext.Provider value={getLocale()}><CdsLabelsContext.Provider value={cdsLabels}><CdsCoreRoot className="contents" labels={cdsLabels} locale={getLocale()} pageBackground="surface-1" platform="desktop" experimental={cdsWindowExperimental}><SourceToastProvider><SourceFileEditGuard /><PierreWorkerPoolProvider>{popoutSession && !PANE_WINDOW && PANE_KINDS.includes(popoutQuery.get("pane"))
     ? <PopoutApp sessionId={popoutSession} pane={popoutQuery.get("pane")} cwd={popoutQuery.get("cwd") || ""} />
     : <SessionRailShownScope popout={SESSION_POPOUT}><SourceSplitRoot renderSide={(side, secondary) => <App side={side} initialSession={secondary?.sessionId ?? null} />} /></SessionRailShownScope>}</PierreWorkerPoolProvider></SourceToastProvider></CdsCoreRoot></CdsLabelsContext.Provider></CdsLocaleContext.Provider></RootErrorBoundary>,
 );

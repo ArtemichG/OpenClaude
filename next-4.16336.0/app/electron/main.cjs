@@ -198,7 +198,7 @@ app.setName("OpenClaude Desktop");
 if (process.env.CODE_DESKTOP_DATA)
   app.setPath("userData", process.env.CODE_DESKTOP_DATA);
 else if (app.isPackaged)
-  app.setPath("userData", path.join(app.getPath("appData"), "OpenClaude Desktop v0.3"));
+  app.setPath("userData", path.join(app.getPath("appData"), "OpenDuet Desktop"));
 // One instance per userData folder (the lock lives in userData, so isolated CODE_DESKTOP_DATA test runs and a dev
 // run beside the installed app each keep their own). On macOS, replacing the .app on disk while an older instance is
 // still running changes the bundle inode so LaunchServices can launch a second copy instead of activating the running

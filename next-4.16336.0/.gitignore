@@ -5,8 +5,6 @@ tools/node_modules/
 __pycache__/
 app/node_modules/
 app/dist/
-app/public/assets/
-app/public/ui-provenance.json
 app/build/
 releases/
 harness/node_modules/

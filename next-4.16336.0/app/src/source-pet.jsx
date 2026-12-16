@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import animationData from "../public/reference/clawd-laptop.json";
+import animationData from "./frozen-reference/clawd-laptop.json";
 import { clawdClassName } from "./generated/code-start-v4/start.mjs";
 import { clawdReplayButtonClassName } from "./generated/code-start-v4/clawd-replay.mjs";
 import "./source-composer.css";
 
 let playerPromise;
-const loadPlayer = () => playerPromise ??= import("../public/reference/lottie-player.js").then((module) => module.default);
+const loadPlayer = () => playerPromise ??= import("./frozen-reference/lottie-player.js").then((module) => module.default);
 
 // The host's ClawdLaptopInner (4.16336.0 cc13f8cc7-COuBECEu.js u, exported ClawdLaptopInner): the start card's g_e (cc43287c9)
 // renders it through NW as `{animationUrl: h_e.get(flag), replayToken, listeningLoop, className: m_e, replayOnClick: true}`
@@ -14,7 +14,7 @@ const loadPlayer = () => playerPromise ??= import("../public/reference/lottie-pl
 //     `${className ?? ""}` + the original replay classes (generated/code-start-v4/clawd-replay.mjs), around the animation
 //     drawn `w-full h-full`; a click replays it while motion is allowed.
 //   - otherwise the animation itself takes className.
-// The animation is the official default (c838f53ee-DqwARLA7.json, byte-identical public/reference/clawd-laptop.json, what
+// The animation is the official default (c838f53ee-DqwARLA7.json, byte-identical src/frozen-reference/clawd-laptop.json, what
 // `h === void 0 ? c : h` picks while h_e holds no entry); an explicit animationUrl loads that URL through the player instead.
 // The lottie player, reduced motion (prefers-reduced-motion or the local motion setting) and the replay token stay the host's.
 //
