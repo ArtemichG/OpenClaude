@@ -4693,6 +4693,7 @@ app.whenReady().then(async () => {
           addKnowledgeText: async (projectId, entry) => (await import('./project-knowledge.mjs')).addKnowledgeText(app.getPath('userData'), projectId, entry) });
       }
       case "local-routines": return localRoutines.request(p);
+      case "duet-projects": return require("./duet-projects.cjs")(app, p);
       case "local-projects": {
         const { localProjects } = await import('./local-projects.mjs');
         // w13-chatfn-projects: knowledge-add copies only files picked in main's own dialog; assign/unassign set a Chat or Cowork session's project.

@@ -8,7 +8,7 @@ const target = '/Applications/OpenDuet Desktop.app';
 const stage = path.resolve('../releases/local/OpenDuet Desktop-darwin-arm64/OpenDuet Desktop.app');
 const backup = path.resolve('../releases/previous-desktop.app');
 const stamp = '../releases/installed.sha256';
-const roots = ['src','public','electron','native','scripts','extensions','mobile','third-party','index.html','vite.config.js','package.json','package-lock.json',
+const roots = ['../duet-agent','src','public','electron','native','scripts','extensions','mobile','third-party','index.html','vite.config.js','package.json','package-lock.json',
   ...['bin','packages','profile','package.json','package-lock.json'].map(x=>'../harness/'+x)];
 const log = message => console.log(new Date().toISOString(), message);
 function snapshot() {

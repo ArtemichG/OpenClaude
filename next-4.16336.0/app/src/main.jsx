@@ -1,3 +1,4 @@
+import {Projects as DuetProjects} from "./duet/Projects.jsx";
 import { selectToolTab, closeToolTab, isToolTab } from "./tile-layout-store.mjs";
 import { ToolSidebar } from "./duet/ToolSidebar.jsx";
 import { DesktopIcon } from "./duet/DesktopIcon.jsx";
@@ -1887,7 +1888,7 @@ function App({ side = 0, initialSession = null }) {
   const tileOwnerRef = useRef(tileOwner);
   tileOwnerRef.current = tileOwner;
   const tileEntry = tileState.sessions[tileOwner] ?? null;
-  const storedLayout = tileEntry?.tileLayout ?? null;
+  const storedLayout = section === "duet-projects" ? null : tileEntry?.tileLayout ?? null;
   // A pane window (B27) shows its one pane whatever the session's saved layout (the side chat window has no tiles).
   const displayLayout = useMemo(() => PANE_WINDOW && PANE_WINDOW.pane !== "side-chat" ? fromSpec({ direction: "row", children: [PANE_WINDOW.pane] }) : storedLayout ?? chatOnlyLayout(), [storedLayout]);
   const layoutPanes = useMemo(() => tileIds(displayLayout), [displayLayout]);
@@ -10652,6 +10653,7 @@ function App({ side = 0, initialSession = null }) {
     supportedFeatures: hostSupportedFeaturesV4(boot?.core || engine),
     // U-NAV-IMPORT: the Code nav's Import history row (frame-sidebar-nav-import-row.jsx) opens the Import history dialog
     // (source-import-history.jsx): other agents' conversations on this Mac, picked one by one, into the running core.
+    openDuetProjects: () => { closePeek(); setMenu(null); setSection("duet-projects"); },
     openImport: mode === "code" && boot?.connected
       ? () => { closePeek(); setMenu(null); setActionDialog({ kind: "import-history" }); }
       : undefined,
@@ -11126,7 +11128,7 @@ function App({ side = 0, initialSession = null }) {
             {!artifactPreviewOpen && !(incognitoShell && !current) && <SourceTitlebar onShowTools={toolsAvailable && !hasPane && !showTools ? () => setToolsOpen(true) : undefined} toolsOpen={showTools || tabbed} surface={mode} activityOpen={activityShown}
               onToggleActivity={toggleActivity} activityShortcut={activityKeyBound} onExitIncognito={incognitoActive && !incognitoShell ? () => incognitoKey.current?.() : undefined /* w13-close-chat-surface (E77): in the shell, Iy sits in the Fy row */} onStartIncognito={isIncognitoSurface(mode) && !current && section === "new" && !incognitoActive && !cloudViewActive ? startIncognito : undefined} collapsed={effectiveCollapsed && !SESSION_POPOUT} onExpand={expandSidebar} section={section}
               topLeft={side === 0 && !SESSION_POPOUT}
-              sectionLabel={mode !== 'code' && section === 'routines' ? t('Scheduled')
+              sectionLabel={section === "duet-projects" ? "" : mode !== 'code' && section === 'routines' ? t('Scheduled')
                 // shell-37: the Chat / Cowork tasks page names itself in the top bar as its page title does (6.28899.6
                 // c623cddd3-De50QDOu.js ln "Tasks"; chats only: shared-33 conversationsTab kind "chats"), not "Sessions".
                 : mode !== 'code' && section === 'sessions' ? (coworkSurfaceListed() ? t('Tasks') : t('Chats'))
@@ -11154,7 +11156,7 @@ function App({ side = 0, initialSession = null }) {
               cowork-r4-09: Chat and Cowork are the same new page (TT / shared-19 ED), so Cowork takes them too. */}
           <SourceNewPageFrame home={!current && mode !== 'code' && section === 'new'}>
           <div ref={bandEnterRef} {...(!current && mode !== 'code' && section === 'new' ? { [NEW_PAGE_SCROLL_COLUMN]: "" } : {})} className={`conversation ${!current && mode !== 'code' && section === 'new' ? homeScrollClass : codeLanding ? LANDING_SCROLL_CLASS : ''} ${sessionRail.bandClassName}`}>
-            {section === "new" ? (
+            {section === "duet-projects" ? <DuetProjects Markdown={SourceMarkdown} /> : section === "new" ? (
               cloudViewActive ? (
                 <SourceAntigravityCloudView
                   session={activeCloudSession}

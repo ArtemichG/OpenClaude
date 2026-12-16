@@ -32,10 +32,10 @@ export function findNavImportAnchor(container, host, doc = document) {
   return fallbackStyle ? { mode: "append", target: container, styleSource: fallbackStyle } : null;
 }
 
-export function NavImportRow({ onOpen, onOpenCore }) {
+export function NavImportRow({ onProjects, onOpen, onOpenCore }) {
   const [slot, setSlot] = useState(null);
   const hostRef = useRef(null);
-  const enabled = typeof onOpen === "function" || typeof onOpenCore === "function";
+  const enabled = !!onProjects || typeof onOpen === "function" || typeof onOpenCore === "function";
   useEffect(() => {
     if (!enabled || typeof document === "undefined") return undefined;
     const host = hostRef.current ??= document.createElement("div");
@@ -75,6 +75,7 @@ export function NavImportRow({ onOpen, onOpenCore }) {
   );
   return createPortal(
     <>
+      {onProjects && row("duet-projects", "Projects", String.fromCodePoint(0xe072), onProjects)}
       {typeof onOpen === "function" && row("import", t("Import Chats"), IMPORT_GLYPH, onOpen)}
       {typeof onOpenCore === "function" && row("import-core", t("Import Core"), CORE_GLYPH, onOpenCore)}
     </>,
