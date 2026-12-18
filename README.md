@@ -1,6 +1,6 @@
-# OpenDuet Desktop — единый репозиторий OpenClaude
+# OpenClaude — единый репозиторий OpenClaude
 
-Единственный источник, из которого билдится приложение OpenDuet Desktop
+Единственный источник, из которого билдится приложение OpenClaude
 (Electron + замороженный UI OpenClaude Desktop).
 
 - Корень репозитория = приложение (`src/`, `electron/`, `public/`, `index.html`).
@@ -19,12 +19,12 @@ npm ci --prefix duet-agent
 npm ci
 node node_modules/electron/install.js   # если бинарник Electron не скачался сам
 npm run build && npm run build:native && node scripts/prepare-cowork-resource.mjs
-OPENDUET_STAGE="$PWD/releases/local/OpenDuet Desktop-darwin-arm64/OpenDuet Desktop.app" \
+OPENCLAUDE_STAGE="$PWD/releases/local/OpenClaude-darwin-arm64/OpenClaude.app" \
 OPENCLAUDE_SIGN_IDENTITY=- npm run package:local
 ```
 
-Готовое приложение: `releases/local/OpenDuet Desktop-darwin-arm64/OpenDuet Desktop.app`
-(bundle id `local.openduet.desktop`). Локальные бинарники `build/icon.icns` и
+Готовое приложение: `releases/local/OpenClaude-darwin-arm64/OpenClaude.app`
+(bundle id `local.openclaude`). Локальные бинарники `build/icon.icns` и
 `build/cowork/smol-bin.arm64.img` не коммитятся; `prepare-cowork-resource.mjs`
 копирует smol-bin из установленного приложения.
 
@@ -36,5 +36,5 @@ Dev: `npm run dev` (Vite :4319) + во втором терминале `npm run 
 Extract — upstream-генераторы уже произвели `src/generated/`; Freeze —
 код зафиксирован как исходники (включая вендор `src/vendor/shell-description.js`);
 Evolve — правки напрямую в `src/generated`, новое — в `src/duet`.
-Детали и история: `OPENDUET.md`. Основано на `oleyyu/OpenClaudeDesktop@openduet/freeze`
+Детали и история: `OPENCLAUDE.md`. Основано на `oleyyu/OpenClaudeDesktop (openduet/freeze)`
 (next-4.16336.0); старые UI (`old-*`, `new-*`) и extract-снапшоты здесь не живут.

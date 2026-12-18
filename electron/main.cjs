@@ -192,13 +192,13 @@ function githubIssues() {
 const { recordActivity, readableLedger, ledgerStats, statsShape, statsCoreKey, keptCodeStats } = require("./activity.cjs");
 const { workspaceGitStatus, workspaceGitDiff, workspaceGitComparison, workspaceGitCommits, workspaceGitBranches, workspaceGitImage, workspaceGitFilePatch, workspaceGitFileText } = require("./git-status.cjs");
 const { porcelainEntries, wouldBranchSwitchConflict } = require("./branch-switch.cjs");
-app.setName("OpenDuet Desktop");
+app.setName("OpenClaude");
 // The installed 0.3 keeps its own data folder beside 0.2's "OpenClaude Desktop", so going back to an installed 0.2 finds
 // its sessions as it left them (the two UIs store some things differently).
 if (process.env.CODE_DESKTOP_DATA)
   app.setPath("userData", process.env.CODE_DESKTOP_DATA);
 else if (app.isPackaged)
-  app.setPath("userData", path.join(app.getPath("appData"), "OpenDuet Desktop"));
+  app.setPath("userData", path.join(app.getPath("appData"), "OpenClaude"));
 // One instance per userData folder (the lock lives in userData, so isolated CODE_DESKTOP_DATA test runs and a dev
 // run beside the installed app each keep their own). On macOS, replacing the .app on disk while an older instance is
 // still running changes the bundle inode so LaunchServices can launch a second copy instead of activating the running
@@ -2605,7 +2605,7 @@ async function openPopout({ sessionId, pane, position, bounds: requestedBounds =
     minHeight: minimum.height,
     x: Math.round(restored ? restored.x : wantsPosition ? position.x : parentBounds.x + (parentBounds.width - size.width) / 2),
     y: Math.round(restored ? restored.y : wantsPosition ? position.y : parentBounds.y + (parentBounds.height - size.height) / 2),
-    title: "OpenClaude Desktop",
+    title: "OpenClaude",
     titleBarStyle: "hiddenInset",
     // A new pane window opens at the main window's zoom (CNr gives every
     // window the same level), so its lights start scaled.
@@ -2782,7 +2782,7 @@ function createMainWindow({ key = MAIN_WINDOW_KEY, layout = null, from = null, p
     ...(deferShow ? { show: false } : {}),
     minWidth: 600,
     minHeight: 400,
-    title: "OpenClaude Desktop",
+    title: "OpenClaude",
     titleBarStyle: "hidden",
     // SBn(): the lights start where the remembered zoom puts them; the page takes that zoom when its first load
     // commits (below). A window opened beside a live main window takes that window's zoom instead (CNr: every
@@ -2938,7 +2938,7 @@ async function openSessionPopout({ sessionId = null, from = win, position = null
     show: false,
     minWidth: POPOUT_MIN_SIZE.width,
     minHeight: POPOUT_MIN_SIZE.height,
-    title: "OpenClaude Desktop",
+    title: "OpenClaude",
     titleBarStyle: "hidden",
     trafficLightPosition: trafficLightPosition(1),
     backgroundColor: windowBackground(nativeTheme.shouldUseDarkColors),

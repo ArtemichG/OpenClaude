@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 cd "$(dirname "$0")/.."
-label=local.openduet.desktop.update
+label=local.openclaude.update
 plist="$HOME/Library/LaunchAgents/$label.plist"
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 cat >"$plist" <<PLIST

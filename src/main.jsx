@@ -1587,11 +1587,11 @@ function App({ side = 0, initialSession = null }) {
   useEffect(() => {
     if (side !== 0) return;
     if (session) {
-      document.title = `${session.name || session.preview || t("Untitled session")} — OpenDuet Desktop`;
+      document.title = `${session.name || session.preview || t("Untitled session")} — OpenClaude`;
     } else if (cloudViewActive) {
-      document.title = `${activeCloudTitle} — OpenDuet Desktop`;
+      document.title = `${activeCloudTitle} — OpenClaude`;
     } else {
-      document.title = SESSION_POPOUT ? t("Code") : "OpenDuet Desktop";
+      document.title = SESSION_POPOUT ? t("Code") : "OpenClaude";
     }
   }, [current, session?.name, session?.preview, cloudViewActive, activeCloudTitle]);
   // A core whose sessions can run as one of its own primary agents (capabilities.primaryAgents: OpenCode/MiMo's
@@ -12206,7 +12206,7 @@ function PopoutApp({ sessionId, pane, cwd }) {
   const dock = () => { if (guardFileEdits(dock, { sessionId })) return; return call("popout-dock", { sessionId, pane }).catch((reason) => setError(reason.message)); };
   const toggleAlwaysOnTop = () => call("popout-always-on-top", { value: !alwaysOnTop })
     .then((value) => setAlwaysOnTop(value === true)).catch((reason) => setError(reason.message));
-  useEffect(() => { document.title = `${PANE_NAMES[pane] ?? t("Pane")} — OpenDuet Desktop`; }, [pane]);
+  useEffect(() => { document.title = `${PANE_NAMES[pane] ?? t("Pane")} — OpenClaude`; }, [pane]);
   // W14-code r4 r4pa-c03 (cd377abb5 lr): this Files / Changes / Plan window's popout props (macOS; the window has no zoom
   // state of its own, so --df-popout-zoom-out stays 1).
   const popoutFrame = popoutFrameProps({ trafficLights: isMacPlatform() });

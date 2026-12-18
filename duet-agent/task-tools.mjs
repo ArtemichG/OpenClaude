@@ -10,7 +10,7 @@ export function taskTools({j,channel,channels,input,thread,tools,actions,text,ok
   const resolve = id => tasks.find(t=>address(t)===id)
   const fail = msg => ({...ok(msg),isError:true})
   const uuid = () => randomUUID().toUpperCase()
-  const row = t => ({task_id:address(t),task_link:"openduet://task/"+address(t).split("/").map(encodeURIComponent).join("/"),title:t.title,thread_id:t.threadID,status:t.status})
+  const row = t => ({task_id:address(t),task_link:"openclaude://task/"+address(t).split("/").map(encodeURIComponent).join("/"),title:t.title,thread_id:t.threadID,status:t.status})
   const task_ids = z.array(z.string()).optional()
   for (const name of thread ? ['reply','post_message'] : ['reply','post_message','post_widget']) {
     const widget = name==='post_widget'

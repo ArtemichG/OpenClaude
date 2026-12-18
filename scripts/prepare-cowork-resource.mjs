@@ -9,7 +9,7 @@ const dest = path.join(root, 'build/cowork/smol-bin.arm64.img');
 if (fs.existsSync(dest)) { console.log('Cowork disk already present:', dest); process.exit(0); }
 const candidates = [
   '/Applications/OpenClaude Desktop.app/Contents/Resources/smol-bin.arm64.img',
-  '/Applications/OpenDuet Desktop.app/Contents/Resources/smol-bin.arm64.img',
+  '/Applications/OpenClaude.app/Contents/Resources/smol-bin.arm64.img',
   path.join(process.env.HOME, 'Developer/OpenClaudeWorkspace/reference/openclaude-original/extracted/runtime-resources/smol-bin.arm64.img'),
 ];
 const source = candidates.find((candidate) => fs.existsSync(candidate));

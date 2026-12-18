@@ -4,8 +4,8 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 
 process.chdir(path.resolve(import.meta.dirname, '..'));
-const target = '/Applications/OpenDuet Desktop.app';
-const stage = path.resolve('releases/local/OpenDuet Desktop-darwin-arm64/OpenDuet Desktop.app');
+const target = '/Applications/OpenClaude.app';
+const stage = path.resolve('releases/local/OpenClaude-darwin-arm64/OpenClaude.app');
 const backup = path.resolve('releases/previous-desktop.app');
 const stamp = 'releases/installed.sha256';
 const roots = ['duet-agent','src','public','electron','native','scripts','extensions','mobile','third-party','index.html','vite.config.js','package.json','package-lock.json',
@@ -40,14 +40,14 @@ function update() {
   const revision = snapshot();
   if (fs.existsSync(target) && fs.existsSync(stamp) && fs.readFileSync(stamp,'utf8') === revision) return;
   log('Building '+revision.slice(0,12));
-  const run = (cmd,...args) => execFileSync(cmd,args,{stdio:'inherit',env:{...process.env,OPENDUET_STAGE:stage,OPENCLAUDE_SIGN_IDENTITY:'-'}});
+  const run = (cmd,...args) => execFileSync(cmd,args,{stdio:'inherit',env:{...process.env,OPENCLAUDE_STAGE:stage,OPENCLAUDE_SIGN_IDENTITY:'-'}});
   run('npm','run','build');
   run('npm','run','build:native');
   const zipDir=cachedElectron();
-  if(zipDir)process.env.OPENDUET_ELECTRON_ZIP=zipDir;
+  if(zipDir)process.env.OPENCLAUDE_ELECTRON_ZIP=zipDir;
   run('npm','run','package:local');
   const id = app => execFileSync('plutil',['-extract','CFBundleIdentifier','raw',app+'/Contents/Info.plist'],{encoding:'utf8'}).trim();
-  if (id(stage)!=='local.openduet.desktop' || (fs.existsSync(target) && id(target)!==id(stage))) throw Error('Unexpected bundle ID');
+  if (id(stage)!=='local.openclaude' || (fs.existsSync(target) && id(target)!==id(stage))) throw Error('Unexpected bundle ID');
   if (snapshot() !== revision) { log('Sources changed during build'); return; }
   if (fs.existsSync(target)) {
     if (fs.existsSync(backup)) {

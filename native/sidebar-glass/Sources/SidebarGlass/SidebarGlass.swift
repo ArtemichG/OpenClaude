@@ -12,10 +12,10 @@ import AppKit
 import QuartzCore
 import os
 
-private let log = Logger(subsystem: "local.code-desktop", category: "sidebar-glass")
+private let log = Logger(subsystem: "local.openclaude", category: "sidebar-glass")
 // SwiftLogger.debugEnabled stands in: the official debug reports (reportOrder 0x11d7ec) are built only when debug
 // logging is on.
-private let debugLog = OSLog(subsystem: "local.code-desktop", category: "sidebar-glass")
+private let debugLog = OSLog(subsystem: "local.openclaude", category: "sidebar-glass")
 
 /// _TtC11ClaudeSwift18UnderSiblingsLayer: the holder's backing layer. Its zPosition stays -1000 whatever is written
 /// (setter 0x11cb5c); a written value is reported once (debug, at most 20 distinct values), then ignored.

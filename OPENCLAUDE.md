@@ -1,4 +1,4 @@
-# OpenDuet Desktop
+# OpenClaude
 
 Единый репозиторий OpenClaude (fork `ArtemichG/OpenClaudeDesktop`, ветка `main`).
 Корень = бывшая `next-4.16336.0/app`; рядом `harness/` и `duet-agent/`.
@@ -20,9 +20,9 @@
 
 См. `README.md`. Коротко: `npm ci --prefix harness && npm ci`, dev — `npm run dev`
 + `npm run dev:electron`, прод — `npm run build` + `npm run package:local`
-с `OPENDUET_STAGE` на local-стейдж (bundle/sign скрипты ждут именно его).
+с `OPENCLAUDE_STAGE` на local-стейдж (bundle/sign скрипты ждут именно его).
 
-Профиль Electron: `~/Library/Application Support/OpenDuet Desktop`.
+Профиль Electron: `~/Library/Application Support/OpenClaude`.
 Автообновление на этом Mac: `bash scripts/enable-updates.sh` (LaunchAgent
-`local.openduet.desktop.update`, каждые 30 секунд собирает при изменениях в
+`local.openclaude.update`, каждые 30 секунд собирает при изменениях в
 `releases/local`, бэкап — `releases/previous-desktop.app`).

@@ -2,13 +2,19 @@
 // <app>/Contents/Resources/harness first, so a copy of this checkout's harness (its installed node_modules
 // included, relative symlinks kept) makes the app work on a Mac without the repository. Runs after
 // electron-packager and before sign-local.mjs, so the signature covers the copied files.
+// electron-packager copies harness/ (minus node_modules) into app.asar; remove that duplicate
+// from Resources/app so the only copy is the bundled one under Resources/harness.
 import fs from 'node:fs';
 import path from 'node:path';
 const source = path.resolve(import.meta.dirname, '../harness');
-const app = process.env.OPENDUET_STAGE ?? path.resolve(import.meta.dirname, '../releases/OpenClaude Desktop-darwin-arm64/OpenClaude Desktop.app');
+const app = process.env.OPENCLAUDE_STAGE ?? path.resolve(import.meta.dirname, '../releases/OpenClaude-darwin-arm64/OpenClaude.app');
 const target = path.join(app, 'Contents/Resources/harness');
 if (!fs.existsSync(path.join(source, 'node_modules'))) throw new Error('Run npm install in harness/ first: the bundled core needs its node_modules.');
 if (!fs.existsSync(app)) throw new Error(`Package the app first: ${app} is missing.`);
+// Prune the packager's harness/ copy from the extracted app dir (it lands in app.asar,
+// which is regenerated only on the next packager run; the duplicate on disk is removed
+// so no second core ships). app.asar itself is rebuilt by electron-packager from the
+// filter each run -- see package scripts.
 fs.rmSync(target, { recursive: true, force: true });
 fs.mkdirSync(target, { recursive: true });
 // What the core reads at runtime: bin/codex-app-server.mjs, its package.json, the bridge packages, the profile
