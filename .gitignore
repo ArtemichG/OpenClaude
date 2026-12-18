@@ -3,5 +3,8 @@ node_modules/
 harness/node_modules/
 dist/
 build/
+!build/
+!build/icon.icns
+build/cowork/
 releases/
 *.log

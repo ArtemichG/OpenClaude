@@ -43,7 +43,7 @@ const defaultBrowserName = require("./default-browser-name.cjs").createDefaultBr
 // Sessions with a running turn or workflow (quit-guard.cjs), fed from receive() and emit().
 const liveWork = createLiveWork({ getConfig: () => config });
 // The running core's own saved-workflow folders (descriptor workflowFolders: Qwen's .qwen/workflows), read and written
-// beside .claude/workflows by OpenClaude Desktop's workflow engine, so a script saved by either engine is found by both.
+// beside .claude/workflows by OpenClaude's workflow engine, so a script saved by either engine is found by both.
 const coreWorkflowFolders = () => { const folders = coreForEngine(client?.serverInfo?.engine).workflowFolders; return Array.isArray(folders) ? [...folders] : []; };
 // Sessions whose core goal is working (thread/goal/updated status active), so quitting can pause them first.
 const activeGoals = new Set();
@@ -193,7 +193,7 @@ const { recordActivity, readableLedger, ledgerStats, statsShape, statsCoreKey, k
 const { workspaceGitStatus, workspaceGitDiff, workspaceGitComparison, workspaceGitCommits, workspaceGitBranches, workspaceGitImage, workspaceGitFilePatch, workspaceGitFileText } = require("./git-status.cjs");
 const { porcelainEntries, wouldBranchSwitchConflict } = require("./branch-switch.cjs");
 app.setName("OpenClaude");
-// The installed 0.3 keeps its own data folder beside 0.2's "OpenClaude Desktop", so going back to an installed 0.2 finds
+// The installed 0.3 keeps its own data folder beside 0.2's "OpenClaude", so going back to an installed 0.2 finds
 // its sessions as it left them (the two UIs store some things differently).
 if (process.env.CODE_DESKTOP_DATA)
   app.setPath("userData", process.env.CODE_DESKTOP_DATA);
@@ -202,7 +202,7 @@ else if (app.isPackaged)
 // One instance per userData folder (the lock lives in userData, so isolated CODE_DESKTOP_DATA test runs and a dev
 // run beside the installed app each keep their own). On macOS, replacing the .app on disk while an older instance is
 // still running changes the bundle inode so LaunchServices can launch a second copy instead of activating the running
-// one; exiting immediately here prevents duplicate OpenClaude Desktop instances and Dock icons.
+// one; exiting immediately here prevents duplicate OpenClaude instances and Dock icons.
 if (!app.requestSingleInstanceLock()) {
   app.dock?.hide();
   app.exit(0);
@@ -263,7 +263,7 @@ async function clearCacheAndRestart(window) {
   if (clearingCache) return clearingCache;
   clearingCache = (async () => {
     const t = (source, values) => i18n ? i18n.t(source, values) : source;
-    const options = { type: "question", message: t("Clear cached web content and restart OpenClaude Desktop?"),
+    const options = { type: "question", message: t("Clear cached web content and restart OpenClaude?"),
       detail: t("You stay signed in. Open conversations and tasks are kept; the app closes and reopens."),
       buttons: [t("Cancel"), t("Clear and restart")], defaultId: 0, cancelId: 0, noLink: true };
     const { response } = window && !window.isDestroyed() ? await dialog.showMessageBox(window, options) : await dialog.showMessageBox(options);
@@ -346,7 +346,7 @@ const {resolveWorkflowSettings,workflowRunnerEnv,workflowEngineFor}=require("./p
 let workflowToolService;
 // Managed settings (an administrator's hard limits): {disableWorkflows: true} turns Dynamic workflows off for good
 // (Claude Code's managed disableWorkflows). CODE_DESKTOP_MANAGED_SETTINGS names another file (tests).
-const MANAGED_SETTINGS = process.env.CODE_DESKTOP_MANAGED_SETTINGS || (process.platform === "darwin" ? "/Library/Application Support/OpenClaude Desktop/managed-settings.json" : process.platform === "win32" ? path.join(process.env.ProgramData || "C:\\ProgramData", "OpenClaude Desktop", "managed-settings.json") : "/etc/code-desktop/managed-settings.json");
+const MANAGED_SETTINGS = process.env.CODE_DESKTOP_MANAGED_SETTINGS || (process.platform === "darwin" ? "/Library/Application Support/OpenClaude/managed-settings.json" : process.platform === "win32" ? path.join(process.env.ProgramData || "C:\\ProgramData", "OpenClaude", "managed-settings.json") : "/etc/code-desktop/managed-settings.json");
 let managedCache = { at: 0, value: {} };
 function managedSettings() {
   if (Date.now() - managedCache.at < 5000) return managedCache.value;
@@ -365,7 +365,7 @@ const workflowSettings = () => {
   return resolveWorkflowSettings({ config: config || {}, env: process.env, managed: managedSettings(), parallelism: os.availableParallelism?.() ?? os.cpus().length, coreId, models });
 };
 /**
- * How OpenClaude Desktop's runner gets an agent's structured result from the running core: undefined — Codex's StructuredOutput
+ * How OpenClaude's runner gets an agent's structured result from the running core: undefined — Codex's StructuredOutput
  * dynamic tool (a native core); "outputSchema" — turn/start outputSchema only (the DeepSeek Harness, OpenCode/MiMo: no
  * dynamic tools); false — no structured output (ZCode, the ACP agents). Both of the latter ask for JSON in the prompt.
  */
@@ -482,7 +482,7 @@ const {createInstructionsService} = require("./instructions-service.cjs");
 const { createPersonaImage } = require("./persona-image.cjs");
 const { createModelSettings } = require("./model-settings.cjs");
 const { createCustomCommands } = require("./custom-commands.cjs");
-// OpenClaude Desktop's own MCP server for every core (agent-tools-host.cjs: tool modules in ./agent-tools, a private socket)
+// OpenClaude's own MCP server for every core (agent-tools-host.cjs: tool modules in ./agent-tools, a private socket)
 // and the Preview pane's browser and dev servers (preview-service.cjs). The tools act on the calling session only.
 const { createAgentToolsHost } = require("./agent-tools-host.cjs");
 const { createAgentToolApproval } = require("./agent-tool-approval.cjs");
@@ -514,7 +514,7 @@ const agentToolApproval = createAgentToolApproval({ dialog, t: (source, values) 
     return { title, folder, shown: window ? windowRegistry.windowsShowing(session?.id).includes(window) : null };
   } });
 // Settings › Code › Preview: "Let DeepSeek use the preview" (unset reads as on).
-// Code › Dynamic workflows: the Workflow tool only while workflows are on and the running core uses OpenClaude Desktop's engine.
+// Code › Dynamic workflows: the Workflow tool only while workflows are on and the running core uses OpenClaude's engine.
 // R4g-mcp MA-2: the built-in visualize tools (agent-tools/visualize.mjs, official GrowthBook 3444158716) are on by D35 (unset reads as on).
 // computer-use: Settings › System › Computer use (config.agentComputerUse; W14-code r4 shell r4-shared-11, E95: unset reads
 // as off, as c71860c77 Zt `v = g && (t.chicagoEnabled ?? !1)`; a saved true / false is kept).
@@ -896,7 +896,7 @@ async function agentToolCard(session, request = {}, { signal, call } = {}) {
 }
 /**
  * Whether the running core's agents keep working after the turn that started them ends (background sub-agents and
- * workflow agents: DeepSeek, Kimi, Qwen, OpenCode, …) and make their OpenClaude Desktop tool calls as the session without
+ * workflow agents: DeepSeek, Kimi, Qwen, OpenCode, …) and make their OpenClaude tool calls as the session without
  * naming their own thread: capabilities.backgroundAgents, else every core but a native one. Codex names the calling
  * thread on every call instead (agent-tools-host.cjs cancelThread).
  */
@@ -905,7 +905,7 @@ function coreKeepsBackgroundAgents(owner = client) {
   try { reported = coreCapabilities(owner?.serverInfo ?? null).backgroundAgents; kind = coreForEngine(owner?.serverInfo?.engine).kind; } catch { reported = undefined; }
   return typeof reported === "boolean" ? reported : kind !== "native";
 }
-/** An OpenClaude Desktop tool call whose approval card must not expire with the session's turn: a sub-agent's, or any call
+/** An OpenClaude tool call whose approval card must not expire with the session's turn: a sub-agent's, or any call
  * on a core whose background agents outlive the turn (their calls are cancelled when the work they belong to stops). */
 function agentToolCallOutlivesTurn(call, owner = client) {
   return call?.subAgent === true || coreKeepsBackgroundAgents(owner);
@@ -932,7 +932,7 @@ function agentToolServedToCore(tool, owner = client, session = null) {
   if (tool.native === "WebFetch" && codexWebSearchOn(owner, session)) return false;
   return !(Array.isArray(native) && native.includes(tool.native));
 }
-// The web_search each Codex session runs with, by the identity its OpenClaude Desktop server names (a start token, then the
+// The web_search each Codex session runs with, by the identity its OpenClaude server names (a start token, then the
 // thread id too): Settings › Code › Web search's thread override, else config.toml's (config/read), recorded when the
 // thread/start|resume request is decorated, before Codex starts the thread's server and lists its tools.
 const codexWebSearchModes = new Map();
@@ -959,7 +959,7 @@ const agentTools = createAgentToolsHost({
   // Codex never reads the list again after a session starts (it ignores tools/list_changed, and config/mcpServer/reload
   // doesn't re-list either): it is offered every group that could apply, so turning Dynamic workflows or the preview
   // on reaches its open sessions; a call while one is off is refused with the setting's name. Its Workflow tool is
-  // listed only while OpenClaude Desktop's engine runs its workflows (always, for Codex). The bridges whose agents ignore
+  // listed only while OpenClaude's engine runs its workflows (always, for Codex). The bridges whose agents ignore
   // the notice reopen their sessions instead (codeDesktop/appTools/changed, sent below).
   isGroupListed: (group) => {
     let native = false;
@@ -978,7 +978,7 @@ const agentTools = createAgentToolsHost({
   prefersSharedTool: (tool, server) => tool.group === "computer-use" && computerUseServesDisplayTools(server?.session ?? null),
   requestApproval: (session, request, options) => agentToolAsk(session, request, options),
   // Codex's /review delegate keeps the session's MCP servers (codex-rs core/src/tasks/review.rs clones the config with
-  // approvals off and a read-only sandbox, which OpenClaude Desktop's own tools aren't under): while a session is reviewing,
+  // approvals off and a read-only sandbox, which OpenClaude's own tools aren't under): while a session is reviewing,
   // only the tools that read pass, and nothing asks (the Review dialog promises a read-only review without prompts).
   refuseCall: (session, tool) => sessionOperations.isReviewing(session?.id) && !REVIEW_APP_TOOLS.has(tool)
     ? `${tool} isn’t available during a review: a review only reads. Finish the review; the user can ask for changes afterwards.` : null,
@@ -1173,7 +1173,7 @@ function runAgentLayoutCommand(sessionId, command) {
 }
 agentTools.provide("layout", (session) => ({ run: (command) => runAgentLayoutCommand(session.id, command) }));
 // Computer use (agent-tools/computer-use.mjs): the session's grants and windows live in `computerUse` above;
-// The Claude in Chrome equivalent (agent-tools/browser.mjs): the OpenClaude Desktop Bridge extension in the user's
+// The Claude in Chrome equivalent (agent-tools/browser.mjs): the OpenClaude Bridge extension in the user's
 // Chrome, reached through its native host (electron/browser/). One connection for every session; each session allows
 // sites one at a time on its approval card (the "chrome-site" kind; Bypass permissions allows them without asking), and
 // each chrome_javascript_tool write: true on the "chrome-script" kind.
@@ -1923,7 +1923,7 @@ function sharedConfig() {
   return shared;
 }
 // Quick Entry's global shortcut (official eF(ZP.QUICK_ENTRY, accelerator) over globalShortcut.register). The saved
-// preference has the original's shape — "off", or { accelerator }. OpenDuet registers no global shortcut by
+// preference has the original's shape — "off", or { accelerator }. OpenClaude registers no global shortcut by
 // default (the original's web Quick Entry accelerator, oUe = "Alt+Space" / Option+Space, stays off so it cannot
 // hijack Option+Space system-wide); an explicit { accelerator } preference still registers. Its macOS default
 // "double-tap-option" needs the native key monitor of @ant/claude-swift, which this build does not have, so that
@@ -1974,7 +1974,7 @@ const knownSavedWorkflowPaths = new Set();
 // Codex sends them at initialize, often before the window listens, so init/reconnect hand them to the renderer too.
 let connectionNotices = [];
 // /btw on a native core (native-side-chat.cjs): Codex's own ephemeral side-conversation fork.
-// The fork's OpenClaude Desktop server works for the parent session with that session's own credential (so it can name no
+// The fork's OpenClaude server works for the parent session with that session's own credential (so it can name no
 // other), and offers only the tools that read the session's terminal and preview: a side question never runs a
 // command, opens a card in the main thread or changes the session (Codex /side: non-mutating inspection only).
 // A review (Codex review/start) reads too: the side chat's tools, plus the session list and ReportFindings.
@@ -1988,7 +1988,7 @@ const nativeSideChat = createNativeSideChat({ getClient: () => client, emit: (ev
       [`mcp_servers.${agentTools.SERVER_NAME}.enabled_tools`]: SIDE_CHAT_APP_TOOLS } };
   } });
 // Codex's automatic session titles (native-thread-title.cjs): a hidden ephemeral thread per title, every MCP server
-// off (OpenClaude Desktop's own too: the launch flag adds it).
+// off (OpenClaude's own too: the launch flag adds it).
 const nativeThreadTitles = createNativeThreadTitles({ getClient: () => client,
   ownServers: (owner) => agentTools.socketPath && coreForEngine(owner?.serverInfo?.engine).kind === "native" && coreTakesAgentTools(owner) ? [agentTools.SERVER_NAME] : [],
   context: () => ({ chatgpt: accountOperations?.accountSnapshot?.()?.account?.type === "chatgpt", models: initial?.models || [], model: config?.model ?? null }) });
@@ -2081,7 +2081,7 @@ function receive(e) {
   workflowToolService?.observe(e);
   turnPlanTools?.observe(e, { isSession: (id) => config.threadIds.includes(id) }).catch?.(() => {}); // turn-plan
   localRoutines?.observe(e);
-  // A turn that ended, however it ended, cancels the OpenClaude Desktop tool calls it left waiting (Codex tells its MCP
+  // A turn that ended, however it ended, cancels the OpenClaude tool calls it left waiting (Codex tells its MCP
   // servers neither about a stop nor about its own tool_timeout_sec giving up on a call): their approval cards close,
   // and Allow / Run can no longer start anything for a turn that is over and was told the call failed. Only the calls
   // of the thread whose turn it was: a Codex sub-agent (spawn_agent) names its own thread on its calls, and its own
@@ -3065,7 +3065,7 @@ app.whenReady().then(async () => {
   } catch {
     config = {};
   }
-  const workspace = path.join(app.getPath("documents"), "OpenClaude Desktop");
+  const workspace = path.join(app.getPath("documents"), "OpenClaude");
   fs.mkdirSync(workspace, { recursive: true });
   config = {
     cwd: workspace,
@@ -3127,7 +3127,7 @@ app.whenReady().then(async () => {
   if (coreModels) config.coreModels = coreModels; else delete config.coreModels;
   // Imported cores, then the chosen core (config.core), before the first spawn; the menus name its assistant.
   extensionPacks.load();
-  // A bundled pack added from an older OpenClaude Desktop is replaced by this app's newer copy (its pinned agent release).
+  // A bundled pack added from an older OpenClaude is replaced by this app's newer copy (its pinned agent release).
   await extensionPacks.upgradeBundled().catch((error) => console.warn("Bundled pack update failed:", error?.message ?? error));
   // Codex became a bundled Extension Pack: a choice of it made before (or of any bundled pack not added yet) adds that
   // pack now, so the choice holds instead of falling back to DeepSeek.
@@ -3258,11 +3258,11 @@ app.whenReady().then(async () => {
     ownsSession:(threadId,coreId)=>sessionBelongsToCore(threadId,coreId??activeCoreId()),
     updateConfig:patch=>{config={...config,...patch};save();emitConfig();},
     requestApproval:(session,request,options)=>agentToolAsk(session,request,options),
-    // A session's ultracode/size reminder state, kept with OpenClaude Desktop's own session metadata so a relaunch still sends
+    // A session's ultracode/size reminder state, kept with OpenClaude's own session metadata so a relaunch still sends
     // "Ultracode is off" when the core's history says it was on (thread metadata is replaced by the core's).
     reminderStore:{get:id=>config?.sessionMetadata?.[id]?.workflowReminders,set:(id,state)=>{if(!config?.threadIds?.includes(id))return;config.sessionMetadata??={};if(JSON.stringify(config.sessionMetadata[id]?.workflowReminders)===JSON.stringify(state))return;config.sessionMetadata[id]={...(config.sessionMetadata[id]??{}),workflowReminders:state};scheduleSave();}},
     core:()=>({structuredOutput:runnerStructuredOutput(),workflowFolders:coreWorkflowFolders()}),
-    // The ultracode reminders name the tool that runs this session's workflows: OpenClaude Desktop's Workflow tool, or on the
+    // The ultracode reminders name the tool that runs this session's workflows: OpenClaude's Workflow tool, or on the
     // core's own engine its own tool (descriptor workflowTool, e.g. ZCode's CreateWorkflow after its skill).
     workflowTool:()=>{if(currentWorkflowEngine()!=="native")return {engine:"codeDesktop",...(agentToolsDeferred().includes("workflow")?{deferred:true}:{})};const tool=coreForEngine(client?.serverInfo?.engine).workflowTool;return {engine:"native",...(tool&&typeof tool==="object"?{name:tool.name,skill:tool.skill}:{})};},
     validateAccess:async()=>{const owner=client;const {validateBypassRequest}=await import("./permission-policy.mjs");await validateBypassRequest({sandbox:"danger-full-access"},()=>config,()=>owner.request("configRequirements/read",{}));},
@@ -3646,7 +3646,7 @@ app.whenReady().then(async () => {
         if (["thread/start", "thread/resume", "turn/start", "codeDesktop/thread/permissions", "codeDesktop/commands/execute"].includes(p.method) && params.codeDesktop && typeof params.codeDesktop === "object") {
           // Settings › Code › Dynamic workflows › Workflow engine: the core's own workflow tool only while its own engine is chosen.
           const workflowsOn = workflowSettings().enabled;
-          // dynamicWorkflows false: the bridge withholds its own workflow tool (off, or OpenClaude Desktop's engine chosen).
+          // dynamicWorkflows false: the bridge withholds its own workflow tool (off, or OpenClaude's engine chosen).
           params.codeDesktop = { ...params.codeDesktop, dynamicWorkflows: workflowsOn && currentWorkflowEngine() === "native" };
         }
         // Settings › Prompt suggestions off: a core that predicts the next prompt itself (MiMo's /predict) stops asking for it.
@@ -4620,7 +4620,7 @@ app.whenReady().then(async () => {
           return coworkSessions.request('turn/interrupt', p);
         }
         const sent = interruptTurn(client, p);
-        // Stop closes the session's waiting OpenClaude Desktop tool sheets at once (the core's turn/completed follows): the
+        // Stop closes the session's waiting OpenClaude tool sheets at once (the core's turn/completed follows): the
         // calls of the turn it stops (a Codex sub-agent's go on, as Codex keeps the sub-agent running).
         if (typeof p?.threadId === "string" && config.threadIds.includes(p.threadId)) agentTools.cancelThread(p.threadId);
         return sent;
