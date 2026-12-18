@@ -1,0 +1,1421 @@
+{
+  "source": "Local Claude Desktop 2.2553.1 installation; design-system CSS, fonts and icon map from 6.28899.6; earlier-region sheets from 4.16336.0 and 3.6556.2; host restatement of 4.16336.0 entry-sheet rules (official-4.16-restated.json)",
+  "designVersion": "6.28899.6",
+  "designSnapshot": "snapshots/claude-6.28899.6-20261130",
+  "designEntryStylesheets": [
+    "shared-frame-kvmio2lb.css",
+    "shared-styles-DyIGYKNa.css",
+    "c6a992d55-8S23x7Br.css"
+  ],
+  "designComponentStylesheets": {
+    "c8e31bf58-BnVQtMtN.css": {
+      "owners": [
+        "c04a1223c-DVf1fCeh.js"
+      ],
+      "role": "ckv viewer",
+      "shipped": true,
+      "note": "loaded with its owning official module; not linked from index.html"
+    },
+    "c3fde7009-jzmGlzHV.css": {
+      "owners": [
+        "c10f0af0c-B93qzubL.js",
+        "c3cbaca16-Yr4fr9bQ.js",
+        "c57eefbba-D67ZJg13.js",
+        "c6f39a0e2-bsQGJUEO.js",
+        "cb125b1c5-PHmBYXVG.js",
+        "cc43287c9-BsXlqBzT.js",
+        "cd2efac6e-BIqVm1f2.js",
+        "cd377abb5-QKc6zVsA.js",
+        "index-BGZ9T-YP.js"
+      ],
+      "role": "epitaxy documents",
+      "global": [
+        "src/source-file-viewer.jsx (generated/code-current csv-view, document-frame: epitaxy-document-*)",
+        "src/source-code-transcript.jsx (generated/code-transcript c19e90103-BQFzF8EA: epitaxy-document-anchor/alert/table/zoomable/image-chip)"
+      ],
+      "shipped": true,
+      "note": "loaded with its owning official module; not linked from index.html"
+    },
+    "c8688ed97-D0HNmte4.css": {
+      "owners": [
+        "cbe01ec1b-BLu66eOP.js",
+        "cd377abb5-QKc6zVsA.js",
+        "c04a1223c-DVf1fCeh.js",
+        "index-BGZ9T-YP.js",
+        "shared-18-D9aEQHpt.js"
+      ],
+      "role": "chat title row lift, plugin pane seats",
+      "global": [
+        "src/source-transcript.jsx (chat-column-body / data-autoscroll-container / chat-column title-row-lifted rules)"
+      ],
+      "shipped": true,
+      "note": "loaded with its owning official module; not linked from index.html"
+    },
+    "c6d95df57-DXZzEwLm.css": {
+      "owners": [
+        "cbe01ec1b-BLu66eOP.js",
+        "cd377abb5-QKc6zVsA.js",
+        "c04a1223c-DVf1fCeh.js",
+        "cc1aae219-DxWzxIKS.js",
+        "index-BGZ9T-YP.js",
+        "shared-18-D9aEQHpt.js",
+        "shared-20-7JdJhhS_.js"
+      ],
+      "role": "file row card",
+      "shipped": true,
+      "note": "loaded with its owning official module; not linked from index.html"
+    }
+  },
+  "designGlobalStylesheets": [
+    "c3fde7009-jzmGlzHV.css",
+    "c8688ed97-D0HNmte4.css"
+  ],
+  "legacyDebt": [
+    {
+      "stylesheet": "c05b96c7f-B2fCCOZ2.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c09a4f97e-B2fCCOZ2.css (identical bytes)",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "lazy: vitePreload resolves against document.baseURI"
+    },
+    {
+      "stylesheet": "c19e90103-CUD1JNzE.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c19e90103-CPQZNKnc.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "lazy: vitePreload resolves against document.baseURI"
+    },
+    {
+      "stylesheet": "c19e90103-CuNz46ca.css",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card",
+        "transcript-rows"
+      ],
+      "replacedBy": "c19e90103-CPQZNKnc.css",
+      "loading": "lazy (vitePreload); host link (CODE_TRANSCRIPT_SHEETS)",
+      "packagedLoad": "host link (CODE_TRANSCRIPT_SHEETS)"
+    },
+    {
+      "stylesheet": "c3fde7009-BszyXGym.css",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card"
+      ],
+      "replacedBy": "c3fde7009-jzmGlzHV.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "superseded: vitePreload resolves to the index.html link c3fde7009-jzmGlzHV.css"
+    },
+    {
+      "stylesheet": "c3fde7009-Dl-p803_.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c3fde7009-jzmGlzHV.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "superseded: vitePreload resolves to the index.html link c3fde7009-jzmGlzHV.css"
+    },
+    {
+      "stylesheet": "c403c4b83-yqAXiELG.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav"
+      ],
+      "replacedBy": "c403c4b83-BPcFIhTy.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "lazy: vitePreload resolves against document.baseURI"
+    },
+    {
+      "stylesheet": "c427176b2-BQn2Bm7I.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c537d322c-CNuNtCht.css (same selectors)",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "lazy: vitePreload resolves against document.baseURI"
+    },
+    {
+      "stylesheet": "c49d37e5f-BoLaj3Gr.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav"
+      ],
+      "replacedBy": "c49d37e5f-D7Q-rQGc.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "lazy: vitePreload resolves against document.baseURI"
+    },
+    {
+      "stylesheet": "c4a9ee384-Br-fzuOs.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c2a04b80d-Br-fzuOs.css (identical bytes)",
+      "loading": "lazy (vitePreload); host link (CODE_TRANSCRIPT_SHEETS)",
+      "packagedLoad": "host link (CODE_TRANSCRIPT_SHEETS)"
+    },
+    {
+      "stylesheet": "c6a73f447-LaXKuzWp.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "cds-core",
+        "code-transcript",
+        "frame-sidebar-nav",
+        "home-chat-cowork",
+        "mcp-app-card"
+      ],
+      "replacedBy": "c495924da-LaXKuzWp.css (identical bytes)",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "lazy: vitePreload resolves against document.baseURI"
+    },
+    {
+      "stylesheet": "cc1aae219-B4eLIhHR.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "ce7014033-B4eLIhHR.css (identical bytes)",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "lazy: vitePreload resolves against document.baseURI"
+    },
+    {
+      "stylesheet": "cd5136de8-DQmKjkcG.css",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card"
+      ],
+      "replacedBy": "shared-styles-DyIGYKNa.css (chat-image-preview rules)",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "superseded: vitePreload resolves to the index.html link shared-styles-DyIGYKNa.css"
+    },
+    {
+      "stylesheet": "shared-frame-BRemtw6F.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "cds-core",
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "shared-frame-kvmio2lb.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "superseded: vitePreload resolves to the index.html link shared-frame-kvmio2lb.css"
+    },
+    {
+      "stylesheet": "shared-frame-CegduNQ2.css",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card",
+        "transcript-rows"
+      ],
+      "replacedBy": "shared-frame-kvmio2lb.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "superseded: vitePreload resolves to the index.html link shared-frame-kvmio2lb.css"
+    },
+    {
+      "stylesheet": "shared-styles-C9nbzN1z.css",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "cds-core",
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "shared-styles-DyIGYKNa.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "superseded: vitePreload resolves to the index.html link shared-styles-DyIGYKNa.css"
+    },
+    {
+      "stylesheet": "shared-styles-D_GJawPO.css",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card",
+        "transcript-rows"
+      ],
+      "replacedBy": "shared-styles-DyIGYKNa.css",
+      "loading": "lazy (vitePreload)",
+      "packagedLoad": "superseded: vitePreload resolves to the index.html link shared-styles-DyIGYKNa.css"
+    }
+  ],
+  "compatibilityStylesheet": "style-compatibility.json",
+  "restatement": "official-4.16-restated.json",
+  "purpose": "Private local UI study; original assets retain their ownership",
+  "cssModification": "Only asset URL paths made relative",
+  "files": [
+    {
+      "source": "shared-frame-DeSSgTpM.js",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "referenceVersion": "6.28899.6",
+      "sourceSha256": "06941f82fd070c6dd5f9435f8b15770f8fe5af75a7db25daf87ccd7e4bd66565",
+      "output": "src/generated/icons.json",
+      "outputSha256": "72672181d4249e679e432add3bd2b80feccd4317a042e58d269f587b6ab0f289",
+      "transform": "Numeric gs.icons map extracted from the static AST without executing source",
+      "count": 470,
+      "secondaryCount": 9
+    },
+    {
+      "source": "c838f53ee-DqwARLA7.json",
+      "output": "src/frozen-reference/clawd-laptop.json",
+      "sourceSha256": "c3ff42ac936dd60a37b187745bbc8fe66370c81fe9053b22c3fcd9cd7e0684a2",
+      "outputSha256": "c3ff42ac936dd60a37b187745bbc8fe66370c81fe9053b22c3fcd9cd7e0684a2"
+    },
+    {
+      "source": "cf27cae7f-IGfSpeOJ.js",
+      "output": "src/frozen-reference/lottie-player.js",
+      "sourceSha256": "1ab4e78508e2812e4fe4ddab157530d19e47992dffe6389d3aac52fba5f6bf84",
+      "outputSha256": "1ab4e78508e2812e4fe4ddab157530d19e47992dffe6389d3aac52fba5f6bf84"
+    },
+    {
+      "source": "cf2613ee5-Btwr9m9F.js",
+      "sourceSha256": "8367b885f95b1a3b96b47ebec92e66ee1477a22fadf4edd71bf5575a2de7572a",
+      "output": "src/generated/spark-thinking.json",
+      "outputSha256": "550464d884856b1979fa9402aadd14e529eeb477e568132d2df05df91a42f65e",
+      "transform": "thinking strip extracted without executing source",
+      "otherStates": [
+        {
+          "name": "writing",
+          "viewBox": "0 0 100 800",
+          "width": 100,
+          "height": 100,
+          "frameCount": 8,
+          "speed": 90
+        },
+        {
+          "name": "waiting",
+          "viewBox": "0 0 100 1600",
+          "width": 100,
+          "height": 100,
+          "frameCount": 16,
+          "speed": 600
+        },
+        {
+          "name": "shimmer",
+          "viewBox": "0 0 100 1500",
+          "width": 100,
+          "height": 100,
+          "frameCount": 15,
+          "speed": 100
+        },
+        {
+          "name": "entrance",
+          "viewBox": "0 0 100 601",
+          "width": 100,
+          "height": 100,
+          "frameCount": 6,
+          "speed": 70
+        },
+        {
+          "name": "exit",
+          "viewBox": "0 0 101 601",
+          "width": 100,
+          "height": 100,
+          "frameCount": 6,
+          "speed": 70
+        },
+        {
+          "name": "orbiting",
+          "viewBox": "0 0 100 1800",
+          "width": 100,
+          "height": 100,
+          "frameCount": 18,
+          "speed": 100
+        },
+        {
+          "name": "tickle",
+          "viewBox": "0 0 100 700",
+          "width": 100,
+          "height": 100,
+          "frameCount": 7,
+          "speed": 40
+        }
+      ]
+    },
+    {
+      "source": "c71860c77-CCdfSDER.js",
+      "sourceSha256": "c2860fe7ee9860bc75c8fa76cef74ad57c0f069a33b57e47b2e60016409fa6de",
+      "output": "src/generated/mcp-empty.json",
+      "outputSha256": "ed5f1ad70a59d3eb1928dad5c0cc035cdffa40e015b3fc46d14bfc11e94cd4f3",
+      "transform": "Four static SVG paths and theme colors extracted without executing source"
+    },
+    {
+      "source": "c25011d97-Dg-b7-mk.png",
+      "output": "public/assets/v1/c25011d97-Dg-b7-mk.png",
+      "sourceSha256": "788766e752c0f9b956bad98241ea02a6d793d23cad2b91bc0eafe1343b574826",
+      "outputSha256": "788766e752c0f9b956bad98241ea02a6d793d23cad2b91bc0eafe1343b574826"
+    },
+    {
+      "source": "c05229fc6-D3jyHLR7.webp",
+      "sourceDir": "src/generated/working-line/public-assets",
+      "output": "public/assets/v1/c05229fc6-D3jyHLR7.webp",
+      "sourceSha256": "ba5e8a3c16f351305059d600f1eb64373ad39cf6eb4d866a9f9861fde6a62cbe",
+      "outputSha256": "ba5e8a3c16f351305059d600f1eb64373ad39cf6eb4d866a9f9861fde6a62cbe"
+    },
+    {
+      "source": "c11f05af5-CurpPZJs.webp",
+      "sourceDir": "src/generated/working-line/public-assets",
+      "output": "public/assets/v1/c11f05af5-CurpPZJs.webp",
+      "sourceSha256": "b696a8fef1599e111042c23f8286c87104cda53535cd9f71d0626503190f681e",
+      "outputSha256": "b696a8fef1599e111042c23f8286c87104cda53535cd9f71d0626503190f681e"
+    },
+    {
+      "source": "c5f27f6a0-KmDE0JK5.webp",
+      "sourceDir": "src/generated/working-line/public-assets",
+      "output": "public/assets/v1/c5f27f6a0-KmDE0JK5.webp",
+      "sourceSha256": "69c89d3af6aed31019f31f04adc6637f69cab954cbf12c933bc2cc3db0f403f2",
+      "outputSha256": "69c89d3af6aed31019f31f04adc6637f69cab954cbf12c933bc2cc3db0f403f2"
+    },
+    {
+      "source": "cad72d2a3-BdO1sGSE.webp",
+      "sourceDir": "src/generated/working-line/public-assets",
+      "output": "public/assets/v1/cad72d2a3-BdO1sGSE.webp",
+      "sourceSha256": "dce848fd75896d54642cc870e6d780276ffaa1caaca2cc65519af2dc963cca12",
+      "outputSha256": "dce848fd75896d54642cc870e6d780276ffaa1caaca2cc65519af2dc963cca12"
+    },
+    {
+      "source": "cb88c22d9-Czafuwqo.webp",
+      "sourceDir": "src/generated/working-line/public-assets",
+      "output": "public/assets/v1/cb88c22d9-Czafuwqo.webp",
+      "sourceSha256": "777f26fa09cd585064f36c6b283c1235340efc5b4c27d31ba6b15c9f9f2c9e16",
+      "outputSha256": "777f26fa09cd585064f36c6b283c1235340efc5b4c27d31ba6b15c9f9f2c9e16"
+    },
+    {
+      "source": "cfdbc338b-DzLBZ8y5.webp",
+      "sourceDir": "src/generated/working-line/public-assets",
+      "output": "public/assets/v1/cfdbc338b-DzLBZ8y5.webp",
+      "sourceSha256": "e9a0f9a301f0f1a6d2ec09153984db168ccf9c25aa467e0816459a039b58822b",
+      "outputSha256": "e9a0f9a301f0f1a6d2ec09153984db168ccf9c25aa467e0816459a039b58822b"
+    },
+    {
+      "source": "c0f671921-CogtjR24.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c0f671921-CogtjR24.woff2",
+      "sourceSha256": "e62d48d537daabdca5fefa014e9dcb30f25e45fb4b1a444a8a8b02422b064331",
+      "outputSha256": "e62d48d537daabdca5fefa014e9dcb30f25e45fb4b1a444a8a8b02422b064331",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "shared-frame-kvmio2lb.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/shared-frame-kvmio2lb.css",
+      "sourceSha256": "1b9f37a74234069ce6819f9eb18ba535fbabde6d0a925d58b8202a6b3e1304c7",
+      "outputSha256": "f0fc98b67429eb8c09a20f34732ecc4cc95142e69cc2e99fecdf98b676ebc953",
+      "referenceVersion": "6.28899.6",
+      "loading": "entry (index.html)"
+    },
+    {
+      "source": "shared-styles-DyIGYKNa.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/shared-styles-DyIGYKNa.css",
+      "sourceSha256": "7e9c21d882e0d9f02636b4c8fe93c6650693d7d6ee2900cb4f5f1b421ed6167d",
+      "outputSha256": "7e9c21d882e0d9f02636b4c8fe93c6650693d7d6ee2900cb4f5f1b421ed6167d",
+      "referenceVersion": "6.28899.6",
+      "loading": "entry (index.html)"
+    },
+    {
+      "source": "cf5d8819d-D7oQwCA_.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cf5d8819d-D7oQwCA_.woff2",
+      "sourceSha256": "62d33e454bf88411c83fd3712b048ee2ec5cb5fa820374604f6e4c94110564f4",
+      "outputSha256": "62d33e454bf88411c83fd3712b048ee2ec5cb5fa820374604f6e4c94110564f4",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ce6cfa480-T9ivnrk-.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ce6cfa480-T9ivnrk-.woff2",
+      "sourceSha256": "4106ddc30aa63ad6c89a4618f5979401d66f18c1be7569f4f5885b1623457215",
+      "outputSha256": "4106ddc30aa63ad6c89a4618f5979401d66f18c1be7569f4f5885b1623457215",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c59d6eb1d-lZojiKrH.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c59d6eb1d-lZojiKrH.woff2",
+      "sourceSha256": "7ab61099c070c8ece3cca48072286dbc8e5f5d4673abb6abe33c9a7c87f68e76",
+      "outputSha256": "7ab61099c070c8ece3cca48072286dbc8e5f5d4673abb6abe33c9a7c87f68e76",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ce4f31d76-ChjKfT4W.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ce4f31d76-ChjKfT4W.woff2",
+      "sourceSha256": "55bebddcc6adebdd25f1b10c2398ae98684da17686c5e86052e4c7e822d2142e",
+      "outputSha256": "55bebddcc6adebdd25f1b10c2398ae98684da17686c5e86052e4c7e822d2142e",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c99400209-BuyVa9gS.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c99400209-BuyVa9gS.woff2",
+      "sourceSha256": "378aea0f5c1d179f4e0b5382c06bfc87571b98cfcc4fd1352bc979e2e2259c54",
+      "outputSha256": "378aea0f5c1d179f4e0b5382c06bfc87571b98cfcc4fd1352bc979e2e2259c54",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c73cc6b20-DV_iHO0x.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c73cc6b20-DV_iHO0x.woff2",
+      "sourceSha256": "97f9cffe4912f3ceaa41583dca26ae4874b4847243a826c87203071d8ad601ad",
+      "outputSha256": "97f9cffe4912f3ceaa41583dca26ae4874b4847243a826c87203071d8ad601ad",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c28cfec68-DYV7mfZR.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c28cfec68-DYV7mfZR.woff2",
+      "sourceSha256": "bfc725eb446c7f1fb5671e42ee95f2ca7380e81edefcbf0ae725f9287c96613b",
+      "outputSha256": "bfc725eb446c7f1fb5671e42ee95f2ca7380e81edefcbf0ae725f9287c96613b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c7a30a803-MwLqaKOs.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c7a30a803-MwLqaKOs.woff2",
+      "sourceSha256": "7db00dccf865d7d09b85bd117d4b970c160610da87fa11a8c71034f14eefe3f0",
+      "outputSha256": "7db00dccf865d7d09b85bd117d4b970c160610da87fa11a8c71034f14eefe3f0",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cf31ed6d8-BBLU1dOL.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cf31ed6d8-BBLU1dOL.woff2",
+      "sourceSha256": "4ab00275cc496a478fce7baafe89ed44af875acf57655dfd1183ff22bd23829a",
+      "outputSha256": "4ab00275cc496a478fce7baafe89ed44af875acf57655dfd1183ff22bd23829a",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c8e28c223-DuikJnEq.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c8e28c223-DuikJnEq.woff2",
+      "sourceSha256": "2521a831827b75281c6619f3f3472b4ecee9b5a9fddf8aa40d475c64524641cf",
+      "outputSha256": "2521a831827b75281c6619f3f3472b4ecee9b5a9fddf8aa40d475c64524641cf",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cf44730eb-BbzhsdCM.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cf44730eb-BbzhsdCM.woff2",
+      "sourceSha256": "dda449f0f556a595cffd0a9ce479bb1210beba286cb4c2f5aeca6975f9c85a3b",
+      "outputSha256": "dda449f0f556a595cffd0a9ce479bb1210beba286cb4c2f5aeca6975f9c85a3b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c82997890-14J8GVxA.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c82997890-14J8GVxA.woff2",
+      "sourceSha256": "d73949a5c24b5f91e64185034ea0af96902f27ce84b3b413aab30be5d0cb371e",
+      "outputSha256": "d73949a5c24b5f91e64185034ea0af96902f27ce84b3b413aab30be5d0cb371e",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cad2ddc9f-CgTlxqEg.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cad2ddc9f-CgTlxqEg.woff2",
+      "sourceSha256": "ab836225f64b351ce96293956a30ebb757b528e7e32cdff5f2f7f1a493787071",
+      "outputSha256": "ab836225f64b351ce96293956a30ebb757b528e7e32cdff5f2f7f1a493787071",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c03e914a7-Cbkh73en.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c03e914a7-Cbkh73en.woff2",
+      "sourceSha256": "ef7fb763ae86e24df9e56e0190eb5d0a5b71af11cda60df4557a3c4bec1ab03b",
+      "outputSha256": "ef7fb763ae86e24df9e56e0190eb5d0a5b71af11cda60df4557a3c4bec1ab03b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cc27851ad-DDVos-BJ.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cc27851ad-DDVos-BJ.woff2",
+      "sourceSha256": "542f0e8bf7a27f2300f4cfb4b8ad168bc4cf7dc1eeeb8471cac66802f58e137c",
+      "outputSha256": "542f0e8bf7a27f2300f4cfb4b8ad168bc4cf7dc1eeeb8471cac66802f58e137c",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c9d3a3a49-CJtkx3-S.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c9d3a3a49-CJtkx3-S.woff2",
+      "sourceSha256": "ad89863fd0eb36e001166ea2a51e5102d18ffbbe4a0b321291a94d3739a5696b",
+      "outputSha256": "ad89863fd0eb36e001166ea2a51e5102d18ffbbe4a0b321291a94d3739a5696b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c6064a516-Mpj_akWA.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c6064a516-Mpj_akWA.woff2",
+      "sourceSha256": "bfa14fc43574cc1d1ea68a150111cd2d67738e6cc874896665c1cd9e9d64a479",
+      "outputSha256": "bfa14fc43574cc1d1ea68a150111cd2d67738e6cc874896665c1cd9e9d64a479",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c66fc489e-2VcCjn5t.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c66fc489e-2VcCjn5t.woff2",
+      "sourceSha256": "ac9c19c70558c5152b92119f83ca37dded627b524d75552a26fcda015d4106be",
+      "outputSha256": "ac9c19c70558c5152b92119f83ca37dded627b524d75552a26fcda015d4106be",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cc410af59-Dcb-9NUS.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cc410af59-Dcb-9NUS.woff2",
+      "sourceSha256": "d2fd488ae565a92da356c44e13cb3a5f7080f4ce1bfdd9ad11a30f0dcc3e6ba8",
+      "outputSha256": "d2fd488ae565a92da356c44e13cb3a5f7080f4ce1bfdd9ad11a30f0dcc3e6ba8",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c5dbe0935-CQcSkHaI.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c5dbe0935-CQcSkHaI.woff2",
+      "sourceSha256": "42665616155d0d21b2db5e75cf59378ff509e543e10d24d39cbfcf99a3b1949e",
+      "outputSha256": "42665616155d0d21b2db5e75cf59378ff509e543e10d24d39cbfcf99a3b1949e",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c2f08283e-CZqJpOsc.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c2f08283e-CZqJpOsc.woff2",
+      "sourceSha256": "965eff8c95f7c0d9c22d70fbebbfbcf3ccd4d8a78347bca9c77d44c0f511dd5b",
+      "outputSha256": "965eff8c95f7c0d9c22d70fbebbfbcf3ccd4d8a78347bca9c77d44c0f511dd5b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c6a992d55-8S23x7Br.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c6a992d55-8S23x7Br.css",
+      "sourceSha256": "e897afaa5438bbfb9175772d90c1d56b67fc26eccbfdaf773ce0e760c082f987",
+      "outputSha256": "967030fa93cce4dc36eb41a076337e69aa669ed1dbc60924c793ca1e6b3aa599",
+      "referenceVersion": "6.28899.6",
+      "loading": "entry (index.html)"
+    },
+    {
+      "source": "c8e31bf58-BnVQtMtN.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c8e31bf58-BnVQtMtN.css",
+      "sourceSha256": "8c58947bb93cc18765e44384617e69e88af8f4afca1678b228f2dab4d855d179",
+      "outputSha256": "8c58947bb93cc18765e44384617e69e88af8f4afca1678b228f2dab4d855d179",
+      "referenceVersion": "6.28899.6",
+      "loading": "on demand (no consumer names it yet)"
+    },
+    {
+      "source": "c3fde7009-jzmGlzHV.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3fde7009-jzmGlzHV.css",
+      "sourceSha256": "8b3598e19b69a999714d97316c7c6f442f7f7e50822e65bc07d02a9709eee33e",
+      "outputSha256": "8b3598e19b69a999714d97316c7c6f442f7f7e50822e65bc07d02a9709eee33e",
+      "referenceVersion": "6.28899.6",
+      "loading": "global (index.html)"
+    },
+    {
+      "source": "c8688ed97-D0HNmte4.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c8688ed97-D0HNmte4.css",
+      "sourceSha256": "b095f56b5117b7e91948ee299db2c0b800ac9f78e8c0dd7ad759370d326aa354",
+      "outputSha256": "b095f56b5117b7e91948ee299db2c0b800ac9f78e8c0dd7ad759370d326aa354",
+      "referenceVersion": "6.28899.6",
+      "loading": "global (index.html)"
+    },
+    {
+      "source": "c6d95df57-DXZzEwLm.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c6d95df57-DXZzEwLm.css",
+      "sourceSha256": "1200fc2dc08c17cf14d56df610d49f20e026041a38071cb3f36ff0a4bd23ca94",
+      "outputSha256": "1200fc2dc08c17cf14d56df610d49f20e026041a38071cb3f36ff0a4bd23ca94",
+      "referenceVersion": "6.28899.6",
+      "loading": "on demand (no consumer names it yet)"
+    },
+    {
+      "source": "c05b96c7f-B2fCCOZ2.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c05b96c7f-B2fCCOZ2.css",
+      "sourceSha256": "1efd973355346c65b6f7b456c81174db909ee6259b3f25de49321d290754980b",
+      "outputSha256": "1efd973355346c65b6f7b456c81174db909ee6259b3f25de49321d290754980b",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c09a4f97e-B2fCCOZ2.css (identical bytes)",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c06b83fb1-B8XBMJv5.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c06b83fb1-B8XBMJv5.css",
+      "sourceSha256": "9a3106a1bdd7d806a6ce2e1763cc0ee1978f541361c062fd67be83dcf1b3ec9a",
+      "outputSha256": "9a3106a1bdd7d806a6ce2e1763cc0ee1978f541361c062fd67be83dcf1b3ec9a",
+      "referenceVersion": "6.28899.6",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c19e90103-CUD1JNzE.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c19e90103-CUD1JNzE.css",
+      "sourceSha256": "de83e715f72a9b9e26a25ca24f6cdd6a4df85e5e6a6af1ff967801e86d849721",
+      "outputSha256": "de83e715f72a9b9e26a25ca24f6cdd6a4df85e5e6a6af1ff967801e86d849721",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c19e90103-CPQZNKnc.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c19e90103-CuNz46ca.css",
+      "sourceDir": "../reference/snapshots/claude-3.6556.2-20261025-192807/ion-dist/assets/v1",
+      "output": "public/assets/v1/c19e90103-CuNz46ca.css",
+      "sourceSha256": "0909f93b4d15f34ed8951a627ef9a04d0dca95481b784cf7b13642c3259bd4f2",
+      "outputSha256": "0909f93b4d15f34ed8951a627ef9a04d0dca95481b784cf7b13642c3259bd4f2",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card",
+        "transcript-rows"
+      ],
+      "replacedBy": "c19e90103-CPQZNKnc.css",
+      "hostLinks": [
+        "src/source-code-transcript.jsx CODE_TRANSCRIPT_SHEETS (code-transcript renderer)"
+      ],
+      "loading": "lazy (vitePreload); host link (CODE_TRANSCRIPT_SHEETS)"
+    },
+    {
+      "source": "c3fde7009-BszyXGym.css",
+      "sourceDir": "../reference/snapshots/claude-3.6556.2-20261025-192807/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3fde7009-BszyXGym.css",
+      "sourceSha256": "94f128c5576ace1d44d8699473204bbdfbe2d7d299ffcebbd79947b70e7e95f9",
+      "outputSha256": "94f128c5576ace1d44d8699473204bbdfbe2d7d299ffcebbd79947b70e7e95f9",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card"
+      ],
+      "replacedBy": "c3fde7009-jzmGlzHV.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c3fde7009-Dl-p803_.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3fde7009-Dl-p803_.css",
+      "sourceSha256": "21cdbbc308f823fbac5ab23a5addbdcf2dc6e88c6793dc0edb4dafd37b26d689",
+      "outputSha256": "21cdbbc308f823fbac5ab23a5addbdcf2dc6e88c6793dc0edb4dafd37b26d689",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c3fde7009-jzmGlzHV.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c403c4b83-yqAXiELG.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c403c4b83-yqAXiELG.css",
+      "sourceSha256": "b7d08f51e8a7082ddad036014897afc0d020e62a800b1b6347312a0afffa89ba",
+      "outputSha256": "b7d08f51e8a7082ddad036014897afc0d020e62a800b1b6347312a0afffa89ba",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav"
+      ],
+      "replacedBy": "c403c4b83-BPcFIhTy.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c427176b2-BQn2Bm7I.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c427176b2-BQn2Bm7I.css",
+      "sourceSha256": "2e0d24a61b3d17b9a87b2c4994dd6c4bd0ac8e32be5fa1c78d17559dfc4abdbc",
+      "outputSha256": "2e0d24a61b3d17b9a87b2c4994dd6c4bd0ac8e32be5fa1c78d17559dfc4abdbc",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c537d322c-CNuNtCht.css (same selectors)",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c49d37e5f-BoLaj3Gr.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c49d37e5f-BoLaj3Gr.css",
+      "sourceSha256": "ac41416cb708209a3d0474cf55c48862b09deb5a224e6f66247c14732b4449e9",
+      "outputSha256": "ac41416cb708209a3d0474cf55c48862b09deb5a224e6f66247c14732b4449e9",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav"
+      ],
+      "replacedBy": "c49d37e5f-D7Q-rQGc.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c4a9ee384-Br-fzuOs.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c4a9ee384-Br-fzuOs.css",
+      "sourceSha256": "07780e8b57c4e886b8193b3356db0d96329871431ed36b1ebffca5dd9285b3dd",
+      "outputSha256": "07780e8b57c4e886b8193b3356db0d96329871431ed36b1ebffca5dd9285b3dd",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "c2a04b80d-Br-fzuOs.css (identical bytes)",
+      "hostLinks": [
+        "src/source-code-transcript.jsx CODE_TRANSCRIPT_SHEETS (code-transcript renderer)"
+      ],
+      "loading": "lazy (vitePreload); host link (CODE_TRANSCRIPT_SHEETS)"
+    },
+    {
+      "source": "c4b7ce3b5-BMzG8Bd0.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c4b7ce3b5-BMzG8Bd0.css",
+      "sourceSha256": "fff9165359c2c30ef363c740570e9597809df606a3eee38658db03d44099bdb9",
+      "outputSha256": "fff9165359c2c30ef363c740570e9597809df606a3eee38658db03d44099bdb9",
+      "referenceVersion": "6.28899.6",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c6a73f447-LaXKuzWp.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c6a73f447-LaXKuzWp.css",
+      "sourceSha256": "907138704b6adab867c94a82108f291595d33a71dfeda9a4e60ffc9c9a913e19",
+      "outputSha256": "907138704b6adab867c94a82108f291595d33a71dfeda9a4e60ffc9c9a913e19",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "cds-core",
+        "code-transcript",
+        "frame-sidebar-nav",
+        "home-chat-cowork",
+        "mcp-app-card"
+      ],
+      "replacedBy": "c495924da-LaXKuzWp.css (identical bytes)",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "cc1aae219-B4eLIhHR.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/cc1aae219-B4eLIhHR.css",
+      "sourceSha256": "f46d12e0e6092f01d65a28d2fc679b8b7ae25c49a776274c71da51998372604f",
+      "outputSha256": "f46d12e0e6092f01d65a28d2fc679b8b7ae25c49a776274c71da51998372604f",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "ce7014033-B4eLIhHR.css (identical bytes)",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "cd5136de8-DQmKjkcG.css",
+      "sourceDir": "../reference/snapshots/claude-3.6556.2-20261025-192807/ion-dist/assets/v1",
+      "output": "public/assets/v1/cd5136de8-DQmKjkcG.css",
+      "sourceSha256": "c786f2e379892afe366de950ff853c9fdaf50c42d5bf85bd64baef5a054877d8",
+      "outputSha256": "c786f2e379892afe366de950ff853c9fdaf50c42d5bf85bd64baef5a054877d8",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card"
+      ],
+      "replacedBy": "shared-styles-DyIGYKNa.css (chat-image-preview rules)",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "cfc8d24e7-BQhdFMY1.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cfc8d24e7-BQhdFMY1.woff2",
+      "sourceSha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+      "outputSha256": "0cdd387c9590a1a9f9794560022dbb59654a7d86f187aa0c81495ad42d3a7308",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cfc8d24e7-DMm9YOAa.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cfc8d24e7-DMm9YOAa.woff",
+      "sourceSha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251",
+      "outputSha256": "30da91e84c893f875e252689faebdc590b2871145e8adc7f9a9d4dbd8ce0b251",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cfc8d24e7-DRggAlZN.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cfc8d24e7-DRggAlZN.ttf",
+      "sourceSha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+      "outputSha256": "68534840bcfdd2bffb6f0e8deb48684dd01e7f04ea2813267577afb906de1d13",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c7b6f821f-Dq_IR9rO.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c7b6f821f-Dq_IR9rO.woff2",
+      "sourceSha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+      "outputSha256": "de7701e42cf1f4cf0b766c03fb27977207eee2f4fd5d76fa82188406da43ea4c",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c7b6f821f-BEiXGLvX.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c7b6f821f-BEiXGLvX.woff",
+      "sourceSha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed",
+      "outputSha256": "1ae6bd7475590e97e7f145a89e09ccde322f7a6bc0b91607b1c8b8ee28290fed",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c7b6f821f-ATXxdsX0.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c7b6f821f-ATXxdsX0.ttf",
+      "sourceSha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268",
+      "outputSha256": "07d8e303ce4fc12b4bb54f1004170dd190a1f3db45d400fe68060df3e0897268",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c928badb7-Di6jR-x-.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c928badb7-Di6jR-x-.woff2",
+      "sourceSha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+      "outputSha256": "5d53e70ad607c2352162dec9e0923fb54ecdafaccbf604cd8dcf7d00facb989b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c928badb7-CTRA-rTL.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c928badb7-CTRA-rTL.woff",
+      "sourceSha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c",
+      "outputSha256": "3398dd02302557a793f2863f88e02d96ce10df2abffa07c8e9fa90775116e65c",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c928badb7-wX97UBjC.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c928badb7-wX97UBjC.ttf",
+      "sourceSha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7",
+      "outputSha256": "ed0b74372feefcbb9c0666b2e210da37b7e49fa7fbbf3eeb11db5f693dacfbb7",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c9beb4a6c-CL6g_b3V.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c9beb4a6c-CL6g_b3V.woff2",
+      "sourceSha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+      "outputSha256": "74444efd593c005e3f4573b44524704c0af0a937fe911cca9e94068d0d140d3f",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c9beb4a6c-BsDP51OF.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c9beb4a6c-BsDP51OF.woff",
+      "sourceSha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb",
+      "outputSha256": "9be7ceb88004ab8ad124082246fbfcca4091e36385d4ec6ed1df67375dad50fb",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c9beb4a6c-BdnERNNW.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c9beb4a6c-BdnERNNW.ttf",
+      "sourceSha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1",
+      "outputSha256": "9163df9c7122432e6495b4229fa9071cf9ae86a758ae5efc4924ec2e1a6dbce1",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c649816ca-CTYiF6lA.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c649816ca-CTYiF6lA.woff2",
+      "sourceSha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+      "outputSha256": "51814d270d06ff0255dba0799994fa4d8c84d11f09951d47595f4abb1f3602dc",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c649816ca-Dxdc4cR9.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c649816ca-Dxdc4cR9.woff",
+      "sourceSha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463",
+      "outputSha256": "5e28753be717dac97f559f49bc10be9cf3c124ddcabda6659d11cb68febc6463",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c649816ca-CB_wures.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c649816ca-CB_wures.ttf",
+      "sourceSha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3",
+      "outputSha256": "1e6f9579e90e2cac37f8f60a597c436e075c114385652b7cbeb0dec0421291b3",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c37c7c0f1-Cx986IdX.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c37c7c0f1-Cx986IdX.woff2",
+      "sourceSha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+      "outputSha256": "0f60d1b897938ec918c8ce073092411baf9438f6739465693ff18b0f9d20b021",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c37c7c0f1-Jm3AIy58.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c37c7c0f1-Jm3AIy58.woff",
+      "sourceSha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822",
+      "outputSha256": "c76c5d696297d51b9cb1639c7da4334f0e7dec81b42b11213b5e25ef671bb822",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c37c7c0f1-waoOVXN0.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c37c7c0f1-waoOVXN0.ttf",
+      "sourceSha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8",
+      "outputSha256": "138ac28d1663b3037e9c5f52371fa5c63d8324f4a38d22cd573e6ea3a3fd0cf8",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cf1705f86-DxDJ3AOS.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cf1705f86-DxDJ3AOS.woff2",
+      "sourceSha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+      "outputSha256": "99cd42a3c072d918f2f44984a807cf7aa16e13545fd0875fc07c6c65f99e715b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cf1705f86-SpSLRI95.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cf1705f86-SpSLRI95.woff",
+      "sourceSha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c",
+      "outputSha256": "a6f7ec0d846ac7ad975adb8959c37ed49b94acbc4ae436db9ce9e20287e4a64c",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cf1705f86-DzxPMmG6.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cf1705f86-DzxPMmG6.ttf",
+      "sourceSha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f",
+      "outputSha256": "70ee1f64a20f2048c21940ef46d0144fd215baa953ca69afd1e31e98544f708f",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c3a5c82a2-NWA7e6Wa.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3a5c82a2-NWA7e6Wa.woff2",
+      "sourceSha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+      "outputSha256": "97479ca6cce906abc961ecac96faa5f9ca2e61b8e7670d475826bcdee9a7c267",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c3a5c82a2-BMLOBm91.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3a5c82a2-BMLOBm91.woff",
+      "sourceSha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf",
+      "outputSha256": "f1d6ef86f3b11a528bd5185199bd2443ecb2b0dead96d88674b5a2c12be24bdf",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c3a5c82a2-3WenGoN9.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3a5c82a2-3WenGoN9.ttf",
+      "sourceSha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "outputSha256": "0d85ae7cc30f23790a7f1a58c4a112fdca8aae769b6ba11429af1d98b1b6cb3a",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c928f7039-B22Nviop.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c928f7039-B22Nviop.woff2",
+      "sourceSha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+      "outputSha256": "c2342cd8b869e01752a9321dc17213fc40d4d04c79688c1d43f2cf316abd7866",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c928f7039-Dr94JaBh.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c928f7039-Dr94JaBh.woff",
+      "sourceSha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc",
+      "outputSha256": "c6368d87e8a1a3a5d337623d83d8dc4b868f242a9ad476237d6f8d1e0f168cdc",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c928f7039-ypZvNtVU.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c928f7039-ypZvNtVU.ttf",
+      "sourceSha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "outputSha256": "d0332f52868370fd83ae7fa46470f90c8f2eab2fcf12bc4f88080b340c95a830",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cbfcbf131-CZnvNsCZ.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cbfcbf131-CZnvNsCZ.woff2",
+      "sourceSha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+      "outputSha256": "dc47344dbb6cb5b655c8460d561f4df5f501b90c804ad3c6cec65fe322351ab1",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cbfcbf131-iY-2wyZ7.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cbfcbf131-iY-2wyZ7.woff",
+      "sourceSha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e",
+      "outputSha256": "850c0af5c2238497febaf5e461d880bf458c341f42f4f330f1b1ab5698b1998e",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cbfcbf131-B3XSjfu4.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cbfcbf131-B3XSjfu4.ttf",
+      "sourceSha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5",
+      "outputSha256": "f9377ab0271cda59af24bcffbd46a4d0c8a3572ffafdbb38de2ad5ea7b0d5ee5",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c59577b40-t53AETM-.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c59577b40-t53AETM-.woff2",
+      "sourceSha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+      "outputSha256": "7af58c5ec8f132a2ddde9027c6d7814decce4d3b822a11192a42a20e2e973264",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c59577b40-DA0__PXp.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c59577b40-DA0__PXp.woff",
+      "sourceSha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571",
+      "outputSha256": "8a8d244581371912b8f3f5a23e2437cb2a59cd9bcaebb0346e722c05737a2571",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c59577b40-flOr_0UB.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c59577b40-flOr_0UB.ttf",
+      "sourceSha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "outputSha256": "08ce98e51b04d58945a301e639e02b6998af29fdfd61a7b8afdd07bbfc479d4a",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ca380e5bf-D1sUS0GD.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ca380e5bf-D1sUS0GD.woff2",
+      "sourceSha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+      "outputSha256": "e99ae51144bf1232efcc1bfe5add36262c6866b0faab24fa75740e1b98577a62",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ca380e5bf-DbIhKOiC.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ca380e5bf-DbIhKOiC.woff",
+      "sourceSha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba",
+      "outputSha256": "ece03cfd83e22c212cdef66feb8442d25a083beb988db3f1883f3f9738d750ba",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ca380e5bf-CFMepnvq.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ca380e5bf-CFMepnvq.ttf",
+      "sourceSha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0",
+      "outputSha256": "1ece03f79f95277d57dc7f6b435a74e1379b0d46104a8530286b60ff49369ea0",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cd710415c-C3H0VqGB.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cd710415c-C3H0VqGB.woff2",
+      "sourceSha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+      "outputSha256": "00b26ac825e2095056396e0553b8ac26d3f8ad158c3826e28b4c45b385c4714a",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cd710415c-DN2j7dab.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cd710415c-DN2j7dab.woff",
+      "sourceSha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2",
+      "outputSha256": "91ee67500cc0129aa0ace3ac5c61ff1692102f0f31d02b69347fba35dcb75bf2",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cd710415c-YYjJ1zSn.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cd710415c-YYjJ1zSn.ttf",
+      "sourceSha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083",
+      "outputSha256": "3931dd81faed86ba021bb2bbdc36f5bed9a38d6b4f4077aca59b265aa1b02083",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ccd43810d-DDBCnlJ7.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ccd43810d-DDBCnlJ7.woff2",
+      "sourceSha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+      "outputSha256": "68e8c73ef42afd3ccec58bf0fba302cce448938e7fc020a5e31f8a952eee1342",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ccd43810d-CS6fqUqJ.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ccd43810d-CS6fqUqJ.woff",
+      "sourceSha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605",
+      "outputSha256": "11e4dc8a6471ff6d6ee561d53d10fde8f7489e798257ff449c5d37c197435605",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "ccd43810d-BNo7hRIc.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/ccd43810d-BNo7hRIc.ttf",
+      "sourceSha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad",
+      "outputSha256": "f36ea897e19f4a2e571d1e900e4e3710e438deb05a842486045ba0a3e616a4ad",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c0346f996-D3wIWfF6.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c0346f996-D3wIWfF6.woff2",
+      "sourceSha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+      "outputSha256": "036d4e95149b69ff9bcc0cd55771efeb25ffa3947293e69acd78d5ac328c684b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c0346f996-D5yQViql.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c0346f996-D5yQViql.woff",
+      "sourceSha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a",
+      "outputSha256": "d96cdf2b3bdd4d64a8fd5f74a4c467f123a8a73931cd435889f08ffaf9bf947a",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c0346f996-C5JkGWo-.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c0346f996-C5JkGWo-.ttf",
+      "sourceSha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67",
+      "outputSha256": "1c67f068fea8bb09bf099c088b1cf64bd27516a6e07f4684344873564bb66a67",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cb43dfac5-mCD8mA8B.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cb43dfac5-mCD8mA8B.woff2",
+      "sourceSha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+      "outputSha256": "6b47c40166b6dbe21a5dfca7718413f2147fd2399be1ba605d8ad39cedf25dfe",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cb43dfac5-C195tn64.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cb43dfac5-C195tn64.woff",
+      "sourceSha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9",
+      "outputSha256": "c943cc986384f59e86bea5fd7dc50a9c4dfe567a7c05eb40d6790720dead97c9",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cb43dfac5-Dbsnue_I.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cb43dfac5-Dbsnue_I.ttf",
+      "sourceSha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b",
+      "outputSha256": "95b6d2f1a50173bfedb8c63e1d1c99b10427d0a4df4201cb44513b226951a22b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c41a3c357-Dy4dx90m.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c41a3c357-Dy4dx90m.woff2",
+      "sourceSha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+      "outputSha256": "d04c54219f9eaec6d4d4fd42dfb28785975a4794d6b2fc71e566b9cd6db842dd",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c41a3c357-oD1tc_U0.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c41a3c357-oD1tc_U0.woff",
+      "sourceSha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d",
+      "outputSha256": "2014c523c3210bcc166648c4d4cc57f05b747df07a24277bf71c51e67dc79e3d",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c41a3c357-B7gKUWhC.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c41a3c357-B7gKUWhC.ttf",
+      "sourceSha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b",
+      "outputSha256": "a6b2099fb555c60e3a0db3a08842ebf1d732c6eb4e4bf44913613bed4fc4e39b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c7d00c3dd-gV2CO0n9.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c7d00c3dd-gV2CO0n9.woff2",
+      "sourceSha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
+      "outputSha256": "73d591271b1604960cb10bb90fee021670af7297017e0e98480b332d11f51995",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c7d00c3dd-CTq5MqoE.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c7d00c3dd-CTq5MqoE.woff",
+      "sourceSha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949",
+      "outputSha256": "6ab6b62e9b62dae2c00dd90f791bd10950be0ecc3490d7d6045f51c2e8fe0949",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c7d00c3dd-DgpXs0kz.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c7d00c3dd-DgpXs0kz.ttf",
+      "sourceSha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082",
+      "outputSha256": "500e04d54f0d51666332c9d2089aa803be22aa878eca539e59fa53c6e522b082",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c3dd54df2-Dl5lxZxV.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3dd54df2-Dl5lxZxV.woff2",
+      "sourceSha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+      "outputSha256": "a4af7d414440a1c1790825cfb700cf9cf43b0f2c4b04f0ebc523011ad9853ec0",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c3dd54df2-BF-4gkZK.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3dd54df2-BF-4gkZK.woff",
+      "sourceSha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58",
+      "outputSha256": "99f9c6750b489c9462bf04900bd3f939df9b829339daaaaa99ef5495cdddea58",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c3dd54df2-DWFBv043.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c3dd54df2-DWFBv043.ttf",
+      "sourceSha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877",
+      "outputSha256": "c647367d1dd4e162468717d020e1fc0f1dc5c26ebfdffbe55261713bf88c5877",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c57377647-CO6r4hn1.woff2",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c57377647-CO6r4hn1.woff2",
+      "sourceSha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+      "outputSha256": "71d517d67827787cfabdf186914cc3358eda539e37931941f2b2fd4a21f68c0b",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c57377647-C0xS9mPB.woff",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c57377647-C0xS9mPB.woff",
+      "sourceSha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7",
+      "outputSha256": "e14fed02b1aba7ce9f5afd5844b5d0321b22351febc720e0de8b8723527609f7",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "c57377647-D3Ib7_Hf.ttf",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/c57377647-D3Ib7_Hf.ttf",
+      "sourceSha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa",
+      "outputSha256": "f01f3e87d9c6a61c0c081ceb577abd864eb00a612f7ac1620dd6915fad2ef5aa",
+      "referenceVersion": "6.28899.6"
+    },
+    {
+      "source": "cf1a02a1a-Bzv8x2Cs.css",
+      "sourceDir": "../reference/snapshots/claude-6.28899.6-20261130/ion-dist/assets/v1",
+      "output": "public/assets/v1/cf1a02a1a-Bzv8x2Cs.css",
+      "sourceSha256": "20321b63a4ddf6a7a62684d1d05350fe687020c09738f8c13fda17bbda016e6b",
+      "outputSha256": "e7c7f6e4845727a3ba2371501633ab3301c52023314d7c1329993ab7ff5aba5f",
+      "referenceVersion": "6.28899.6",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c0f671921-DhLyA8zC.woff2",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/c0f671921-DhLyA8zC.woff2",
+      "sourceSha256": "55c9ccee646ea8c61258d1b92d8c9d0e81621f0855c325fc78b29165e9dfe185",
+      "outputSha256": "55c9ccee646ea8c61258d1b92d8c9d0e81621f0855c325fc78b29165e9dfe185",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "cds-core",
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "referencedBy": "shared-frame-BRemtw6F.css"
+    },
+    {
+      "source": "shared-frame-BRemtw6F.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/shared-frame-BRemtw6F.css",
+      "sourceSha256": "b2e2c88a748ea2603199b40a2ab58124ed843750ef36a1f8b57c2631760259a0",
+      "outputSha256": "6d5fbaef38347bcfce691051c6ad45888b4431b5ccc2f452b80dff7b479b2050",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "cds-core",
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "shared-frame-kvmio2lb.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "c0f671921-cvFTkbeX.woff2",
+      "sourceDir": "../reference/snapshots/claude-3.6556.2-20261025-192807/ion-dist/assets/v1",
+      "output": "public/assets/v1/c0f671921-cvFTkbeX.woff2",
+      "sourceSha256": "35ad223d8dd4a8d4e9c2b8503ae9aca977f93bb52a5bd64c365cb9110d24e2cf",
+      "outputSha256": "35ad223d8dd4a8d4e9c2b8503ae9aca977f93bb52a5bd64c365cb9110d24e2cf",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card",
+        "transcript-rows"
+      ],
+      "referencedBy": "shared-frame-CegduNQ2.css"
+    },
+    {
+      "source": "shared-frame-CegduNQ2.css",
+      "sourceDir": "../reference/snapshots/claude-3.6556.2-20261025-192807/ion-dist/assets/v1",
+      "output": "public/assets/v1/shared-frame-CegduNQ2.css",
+      "sourceSha256": "154b1334a8300f602d552a3dc040bb6f9e006a36531537491f25fe1ae35c2b80",
+      "outputSha256": "aee4d07abeb1fa188a2332978fd7624ab01c1c353585ecb66a5d91dcedfec3aa",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card",
+        "transcript-rows"
+      ],
+      "replacedBy": "shared-frame-kvmio2lb.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "shared-styles-C9nbzN1z.css",
+      "sourceDir": "../reference/snapshots/claude-4.16336.0-20261104/ion-dist/assets/v1",
+      "output": "public/assets/v1/shared-styles-C9nbzN1z.css",
+      "sourceSha256": "97e65601ccfc00a8fbea1fb7c1aab3658e79b100a6346746eb3dd5f57ae96687",
+      "outputSha256": "97e65601ccfc00a8fbea1fb7c1aab3658e79b100a6346746eb3dd5f57ae96687",
+      "referenceVersion": "4.16336.0",
+      "legacyRegion": [
+        "cds-core",
+        "frame-sidebar-nav",
+        "home-chat-cowork"
+      ],
+      "replacedBy": "shared-styles-DyIGYKNa.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "shared-styles-D_GJawPO.css",
+      "sourceDir": "../reference/snapshots/claude-3.6556.2-20261025-192807/ion-dist/assets/v1",
+      "output": "public/assets/v1/shared-styles-D_GJawPO.css",
+      "sourceSha256": "fee96d715272484dcb09a32a2320728606a9bc8f43aa9cd61cdab42a7fa045ab",
+      "outputSha256": "fee96d715272484dcb09a32a2320728606a9bc8f43aa9cd61cdab42a7fa045ab",
+      "referenceVersion": "3.6556.2",
+      "legacyRegion": [
+        "code-transcript",
+        "mcp-app-card",
+        "transcript-rows"
+      ],
+      "replacedBy": "shared-styles-DyIGYKNa.css",
+      "loading": "lazy (vitePreload)"
+    },
+    {
+      "source": "shared-7-DsClUbcz.js",
+      "sourceSha256": "9d784d083b991481107de8aa498450a614e1e028977d51943ec214f90ac53830",
+      "output": "public/assets/v1/claude-spark.svg",
+      "outputSha256": "c523e0e561c49b574ff09073577a18d57ba98d30a12e7cd39f19764929125a4a",
+      "transform": "Original mf spark path wrapped in SVG"
+    }
+  ]
+}

@@ -1,0 +1,2109 @@
+{
+  "referenceVersion": "4.16336.0",
+  "referenceSnapshot": "snapshots/claude-4.16336.0-20261104",
+  "generator": "scripts/extract-chat-composer.mjs",
+  "hostModule": "src/source-chat-composer.jsx",
+  "roots": {
+    "XI": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "gI",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "c356dc21d9947c6d7b7aa74c577875e707a69eb6f0aa76482f0a5805e8a16771",
+      "features": [
+        "replyToClaude: { defaultMessage: \"Reply to Claude\\u2026\", id: \"ZA4ifEIe2U\" }",
+        "loadEarlierMessages: { defaultMessage: \"Load earlier messages\", id: \"/V89Z1BeEm\" }"
+      ]
+    },
+    "lD": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "QD",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "ecec820e344de205048fe75b4f49e2eb335e1e686f4d53abf426ff3c0771d2cf",
+      "features": [
+        "defaultMessage: \"How can I help you today?\", id: \"ye34lid+ov\"",
+        "defaultMessage: \"Type / for skills\", id: \"uSmGqlwE3c\""
+      ]
+    },
+    "kH": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "CU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "b9ffc279e9f7629be5cd0d0ff15c0d0e19947a29788b60a055cdca479894204c",
+      "features": [
+        "n = t.findIndex((e) => /^\\d+(\\.\\d+)?$/.test(e))",
+        "base: t.slice(0, n + 1).join(\" \"), tail: t.slice(n + 1).join(\" \")",
+        "base: e, tail: \"\""
+      ]
+    },
+    "ZH": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "GU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "830b6952e73b98373cf6cae3095b88de4f301ec1eade37d64ea4d4ce0e6943d8",
+      "features": [
+        "\"max-w-[min(26rem,var(--available-width))]\""
+      ]
+    },
+    "QH": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "KU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "48daf3b7990fae8571f31cdac84d6021fb55d284eb7dacbdebd771d8ddfcb511",
+      "features": [
+        "\"max-h-[min(50vh,var(--available-height))]\""
+      ]
+    },
+    "$H": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "qU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "9bd260c3b8caa849560d199fd431671d545e321cb0efbd9af230b955f4a5ef5e",
+      "features": [
+        "\"data-testid\": \"model-selector-dropdown\"",
+        "id: \"S8zsaQvAaA\"",
+        "id: \"0ZMx/tNv6m\"",
+        "id: \"D90Mq4jCm6\"",
+        "id: \"bV+YmcFCEb\""
+      ]
+    },
+    "NH": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "DU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "967c5bd4e2fae47293c49cd3be2b0441da9c6a385a018dfe9e70a7f3a7cb33e0",
+      "features": [
+        "\"data-testid\": \"model-label-qualifier\"",
+        "\"model-label-thinking-warning\""
+      ]
+    },
+    "OU": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "OU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "638a8cbef00bf97a4928219b2a4102cb543179a4ea73a7ed133bead87e74120c",
+      "features": [
+        "\"bdi\"",
+        "t > 0 && \" \\u00B7 \""
+      ]
+    },
+    "KH": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "BU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "ecdd40876b2bc008c0cfe98f384ef0f0ef5b3273787865c8772bda2d8785a2fc",
+      "features": [
+        "\"data-testid\": \"model-selector-more-models\"",
+        "id: \"4mzlmbbRYe\"",
+        "id: \"96GJ5wSQam\""
+      ]
+    },
+    "dn": {
+      "source": "c6eb5f8cf-DNzkXANb.js",
+      "local": "_n",
+      "sourceSha256": "08a93deb2db92a1cbcc63cd01e729122a9c7a770b8ac37c551bbeea7a15d48b2",
+      "sha256": "04b13f561ac0caa8e03bb78624abbd2f3fc05a1184b809b6132dfd62490352b7",
+      "features": [
+        "placement: \"compact\"",
+        "compact: !0",
+        "isNewConversation: !0",
+        "triggerClassName: \"!rounded-lg\"",
+        "\"yukon_silver_thinking\""
+      ]
+    },
+    "oD": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "YD",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "7ff8e1e5495b5c840187de16eac8ebbdbcda1fb9380ad776aa499294e80eba1c",
+      "features": [
+        "fade: 5e3",
+        "typewriter: 3500"
+      ]
+    },
+    "dD": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "eO",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "bea303263d53b62ed62bd3a4413f807e6c405b0df5da8ee811c9d6029e568374",
+      "features": [
+        "animation: n,",
+        "\"animate-placeholder-fade-out motion-reduce:hidden\"",
+        "\"animate-placeholder-fade-in motion-reduce:animate-none\""
+      ]
+    },
+    "WH": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "RU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "274b62a4c3ea101bac55ed92d0689312cb26f69781ecea98a17e74d862d257f0",
+      "features": [
+        "\"data-testid\": \"model-selector-option\"",
+        "checkedRole: \"radio\"",
+        "\"model-config-badge\""
+      ]
+    },
+    "jH": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "TU",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "377d2bcb5694927e06790308d525d6e74ad6703087c1478966767005a5574e65",
+      "features": [
+        "if (e.label_override) return e.label_override;",
+        "mutedSuffix"
+      ]
+    },
+    "wE": {
+      "source": "shared-33-DtdykY0y.js",
+      "local": "rS",
+      "sourceSha256": "1fcaa039b040c657e69517217d0defa2cf5c92cb4485911ea9b3d3698dcaa7a9",
+      "sha256": "9ac46dda4f16b720a353ea642718e6298d1416f5313c6c72f31fee7098be908b",
+      "features": [
+        "\"data-testid\": \"effort-menu-trigger\"",
+        "id: \"VKZ/U8vAsk\"",
+        "id: \"Fb3qrhlDSI\""
+      ]
+    },
+    "TE": {
+      "source": "shared-33-DtdykY0y.js",
+      "local": "iS",
+      "sourceSha256": "1fcaa039b040c657e69517217d0defa2cf5c92cb4485911ea9b3d3698dcaa7a9",
+      "sha256": "d1e177fdcb9e86c8e3c3ae98154898eaf8cb8cad9d7068efba21df893abd6667",
+      "features": [
+        "effort-option-",
+        "id: \"7Aqe2/LqFL\"",
+        "\"effort-option-info-icon\""
+      ]
+    },
+    "hE": {
+      "source": "shared-33-DtdykY0y.js",
+      "local": "Jx",
+      "sourceSha256": "1fcaa039b040c657e69517217d0defa2cf5c92cb4485911ea9b3d3698dcaa7a9",
+      "sha256": "1338b40f9a67be4e3835fe6f59bcfcd9dc6381fdfcfcff4c892cee2b7b2aa21d",
+      "features": [
+        "\"data-testid\": \"thinking-mode-toggle\"",
+        "keepOpen: !0",
+        "onCheckedChange: "
+      ]
+    },
+    "FQ": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "FQ",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "9a57067561d11353874025c31760e6d3441c830535ba2591bfaa68a9a2a979e7",
+      "features": [
+        "\"group/chin-end ms-auto flex min-w-0 items-center\"",
+        "showChevron: !1",
+        "textSize: \"inherit\""
+      ]
+    },
+    "AK": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "AK",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "438d5c7503e886341e70f7833c1d7194fd523caec90c787c18c2741703589ce6",
+      "features": [
+        "\"!rounded !min-w-0 !shrink\"",
+        "isPrimaryComposer",
+        "wrapperClassName"
+      ]
+    },
+    "chinEnd": {
+      "source": "shared-19-UalAfDtn.js",
+      "local": "kw",
+      "sourceSha256": "17a7839fb39b22485dcb90f549bcdc92f115afbefa43e73d08d98e7bea4220f1",
+      "sha256": "8db2ed863bfbefc0b868c885ddd3ddc6bbb7bba2dc97afd3318afbcd3b8fda32",
+      "features": [
+        "placement: \"onpage\", beforeRing: H, noLeadingControls: e === null"
+      ]
+    },
+    "Aw": {
+      "source": "shared-19-UalAfDtn.js",
+      "local": "Aw",
+      "sourceSha256": "17a7839fb39b22485dcb90f549bcdc92f115afbefa43e73d08d98e7bea4220f1",
+      "sha256": "4ecb77fa028087545f86ca917bfcabda9d3daf945d86198c6dc852e307d7aa68",
+      "features": [
+        "pickerWords: r,",
+        "renderProjectSlot: i,",
+        "permissionSlot: a }",
+        "\"-ms-1 min-w-0 flex-1 self-stretch\"",
+        "\"data-chorus-chin-open\": \"\""
+      ]
+    },
+    "jw": {
+      "source": "shared-19-UalAfDtn.js",
+      "local": "jw",
+      "sourceSha256": "17a7839fb39b22485dcb90f549bcdc92f115afbefa43e73d08d98e7bea4220f1",
+      "sha256": "6991cc566290b11c243d179a3f587afe59c6b1601fc1894f9050a226caa09103",
+      "features": [
+        "projectsOnlyLabel: i,",
+        "chipsShown: a }",
+        "\"data-home-project-slot\": !0",
+        "projectsOnly: o === \"projects\""
+      ]
+    },
+    "cw": {
+      "source": "shared-19-UalAfDtn.js",
+      "local": "cw",
+      "sourceSha256": "17a7839fb39b22485dcb90f549bcdc92f115afbefa43e73d08d98e7bea4220f1",
+      "sha256": "aad88182016abc64852eddfd81b8eb45032e3b8feecae7802533b76b6477f328",
+      "features": [
+        "\"data-hub-permission-slot\": \"\"",
+        "\"invisible flex\""
+      ]
+    },
+    "aw": {
+      "source": "shared-19-UalAfDtn.js",
+      "local": "aw",
+      "sourceSha256": "17a7839fb39b22485dcb90f549bcdc92f115afbefa43e73d08d98e7bea4220f1",
+      "sha256": "c146d4e3488c43e70e96e4e04ebfc684f7d1d2a1d79a33da22893d0366cbe9c6",
+      "features": [
+        "variant: \"session\",",
+        "placement: \"chin\",",
+        "excludeBypass: !0,",
+        "sessionBinding: n,"
+      ]
+    },
+    "Mw": {
+      "source": "shared-19-UalAfDtn.js",
+      "local": "Mw",
+      "sourceSha256": "17a7839fb39b22485dcb90f549bcdc92f115afbefa43e73d08d98e7bea4220f1",
+      "sha256": "2d9dd3a139e4bf0de7df726c85475889407f7a6b2e14c5213c9b272f20e2d482",
+      "features": [
+        "slotWaitStartedAt: r,",
+        "renderProjectSlot: k,",
+        "permissionSlot: E"
+      ]
+    },
+    "ow": {
+      "source": "shared-19-UalAfDtn.js",
+      "local": "ow",
+      "sourceSha256": "17a7839fb39b22485dcb90f549bcdc92f115afbefa43e73d08d98e7bea4220f1",
+      "sha256": "7018198d143cedd94293a0831d377dc067cde2b7dfdf1306c45fd7d1304d1ba5",
+      "features": [
+        "(\"cowork\", { auto: !0 })"
+      ]
+    },
+    "eq": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "eq",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "79459533ade40f8db244e1c12922d96501a2743f991251db2e29cfa90d2bdfef",
+      "features": [
+        "local: [\"default\", \"acceptEdits\", \"plan\"]",
+        "cowork: ["
+      ]
+    },
+    "tq": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "tq",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "4ce5e12d2781bd31a1ae8dc76a37d751a165c1ad2cf48e7ed6cb87c93ddba499",
+      "features": [
+        "t.autoFirst ? n.unshift(\"auto\") : n.push(\"auto\")"
+      ]
+    },
+    "nq": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "nq",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "baf9feb9e13d6bb52bf8438b09ffbbe35fe0b1a84f073b46632df98c218e6bfd",
+      "features": [
+        "t.find((e) => e !== \"auto\")",
+        "t.includes(\"acceptEdits\")"
+      ]
+    },
+    "iq": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "iq",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "7674785ed34e87b1276d45bd8dde811f840d38bb20229e7b5dc77dbcf5dcf360",
+      "features": [
+        "id: \"tyocYVS5Ma\"",
+        "id: \"jBDj0CUO5X\"",
+        "id: \"3AfgKEM6TG\""
+      ]
+    },
+    "wq": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "wq",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "3fb2e7f0a2d2527a7071eca1f76b146cc66961a29a8e7f1dc89201aa044220d1",
+      "features": [
+        "\"min-w-[200px]\"",
+        "\"max-w-[288px]\"",
+        "inlineDescriptions: "
+      ]
+    },
+    "Tq": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "Tq",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "5f4d8d31b5d8dd441cf51c00b0ad6dd7def83e039719e6ad5bd9ecea477a76b3",
+      "features": [
+        "id: \"gOtSUIHPxN\"",
+        "captioned: u",
+        "checkedRole: \"radio\""
+      ]
+    },
+    "kJ": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "kJ",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "c604b2b59d4a9f2424bbd755aa969a9ab4462205b8196ca5b7647d60c380f52a",
+      "features": [
+        "sessionBinding: l",
+        "excludeBypass: u",
+        "\"hub\" : \"cowork\""
+      ]
+    },
+    "Hm": {
+      "source": "shared-5-u8kha2eH.js",
+      "local": "Hm",
+      "sourceSha256": "7e36ddc101d5b0a8b4427f9b882472b1f01636a60aa22fbb6062f45292f4e7e7",
+      "sha256": "60f00d4995fc737fb1f55465516f1e714361457f8409f2b4e8906a21b631d9e8",
+      "features": [
+        "{ resolved: t } = e,",
+        "if (!t.rotating) return t.text;",
+        "mode: \"wait\", initial: !1"
+      ]
+    },
+    "gO": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "gO",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "7e269dae1285aa6c45ede2a9ccc80fe2189b606066eb5bd5cdb86ea783584945",
+      "features": [
+        "\"data-composer-card-holder\": \"\"",
+        "\"relative in-data-cds-dock-masked:bg-page\"",
+        "twoLineNew: cn"
+      ]
+    },
+    "fO": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "fO",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "ca9fa1524ba78ce8be139a9add1998597b0617720a6c734e7ab889b3a4e4ba64",
+      "features": [
+        "className: \"px-2 md:px-0\"",
+        "\"[--cmp-font-size:var(--cds-font-size-heading)]\"",
+        "twoLineNew: be",
+        "Se = vf()"
+      ]
+    },
+    "gD": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "gD",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "ee5c92000ebe180de912cd90cfda9d3b6e58db322f0af661505ed7634b6e316e",
+      "features": [
+        "dropScope: C, cardClassName: w, className: T, rootRef: E, rootProps: D",
+        "editorMinLines: R, editorMaxHeight: ne"
+      ]
+    },
+    "BD": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "BD",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "f73caee52809dfba1666b3a061a5fe0b96d7a7e1f69687f07737192a85635c0d",
+      "features": [
+        "role: \"textbox\"",
+        "\"aria-required\": \"false\"",
+        "id: \"uxkiTeN6WU\"",
+        "\"aria-describedby\": \"claude-code-nudge-body\""
+      ]
+    },
+    "av": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "av",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "0fcad61b14b4258dacfeef49d042faadc30ce58e35b9ab34f9dc9857f48e49a4",
+      "features": [
+        "\"aria-placeholder\"",
+        "extraEditorAttributes: L",
+        "\"aria-required\": \"false\""
+      ]
+    },
+    "Ov": {
+      "source": "shared-2-CsjIBQD8.js",
+      "local": "Ov",
+      "sourceSha256": "afd4bee5585cd387fdb8dc97eac37ef14c3a5cf5edc473f52739ca7c7cc9165f",
+      "sha256": "af8461af5a8905d8812ad53ead97b76721108355a09440c2ec263cf88aa3f94e",
+      "features": [
+        "return e.hubShaped === !0 ? \"hub\" : \"legacy\";"
+      ]
+    },
+    "Bp": {
+      "source": "shared-3-IQTrO7Gx.js",
+      "local": "Bp",
+      "sourceSha256": "8e08befdcac208adfcd30309fcc4e292a698b253f7accc2c79bdf44fa202b919",
+      "sha256": "dddff131b352b029dada70eac6820f14fe07aff545aa997d8052f8d34e100587",
+      "features": [
+        "p(\"fieldset\", { ref: r, ...n, ...i, className: a })",
+        "Xt(\"composer\")"
+      ]
+    },
+    "dO": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "dO",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "aac51e0ed56c20ab7ba19b23f000f8b22dff94719a99919bc9e01c4c07048a72",
+      "features": [
+        "keptTextLandedOverCap: i",
+        "primePhotoDownscale: o",
+        "className: \"flex w-full min-w-0 flex-col\""
+      ]
+    },
+    "Bm": {
+      "source": "shared-5-u8kha2eH.js",
+      "local": "Bm",
+      "sourceSha256": "7e36ddc101d5b0a8b4427f9b882472b1f01636a60aa22fbb6062f45292f4e7e7",
+      "sha256": "086a113d3f60703b6f40bd6b859469cb7b5b74605ca0e46dee0a3ca402c5a84a",
+      "features": [
+        "r = n?.phrases?.filter(",
+        "i = n?.intervalMs ?? 5e3",
+        "l = s && a === 0",
+        "rotating: !0"
+      ]
+    },
+    "VR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "VR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "fbe513e6905b6e8e7a3d585116a05983433c0a5c0106d801cc5179dfcbbc876e",
+      "features": [
+        "inCdsComposer: k",
+        "replySendLook: A",
+        "\"claude.cowork.task.stop_button\""
+      ]
+    },
+    "GR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "GR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "7e6cbb4b54df8c287fd5f53d8e0f491013088c92b9d1afe1902407e52c1bada5",
+      "features": [
+        "{ frozen: t, skipEnter: n, children: r } = e"
+      ]
+    },
+    "WR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "WR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "e4d35721c411df7721c19c110300e00643d225050d0115b9319193e8b964f8d8",
+      "features": [
+        "{ shown: t, sendDisabled: n, children: r } = e"
+      ]
+    },
+    "tz": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "tz",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "91d5f03af6b8313dd8c290a5cb88879e65da43c5dc6e8e0e45b8de76050c9ae8",
+      "features": [
+        "id: \"Xx0WZVz8QS\"",
+        "\"aria-keyshortcuts\": ",
+        "secondaryHint: "
+      ]
+    },
+    "JR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "JR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "01343a0544ba1c10cdab34990f2ca323d7714402744d093793b051de32652cc8",
+      "features": [
+        "\"CdsPrimaryActionCluster\"",
+        "id: \"9PawskFnw4\"",
+        "sendSecondaryHint: "
+      ]
+    },
+    "$R": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "$R",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "290983e761eb233c2e6627c38e97d8e249d7c314e4c5384620fc97a820d99a95",
+      "features": [
+        "{ ghost: t, isLoading: n, tooltip: r, escapeHint: i, onClick: a } = e",
+        "icon: \"StopFilled\""
+      ]
+    },
+    "OR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "OR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "a8d2c06979defd8ca51bc9711d100b70d9c63cc96d2965ff36ee49577dc2ddfc",
+      "features": [
+        "\"animate-primary-action-in\""
+      ]
+    },
+    "MR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "MR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "7e4ebfbd70f8ec421ea7f7b3e34fdc843d0a4d9614d7b7e0c1df66e8fa0d849c",
+      "features": [
+        "\"relative flex items-center justify-end\""
+      ]
+    },
+    "NR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "NR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "fd81fb405af4d74b88363666042bc509870653cb95c8916b05a6d7cf08216a0f",
+      "features": [
+        "\"flex items-center opacity-100 motion-safe:[transition:opacity_120ms_ease-out_80ms,visibility_0s_linear_80ms]\""
+      ]
+    },
+    "PR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "PR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "27cec0ebc0fa96d7f9897f46b8c1f06d74afb374a61a821c670cdef80510a661",
+      "features": [
+        "\"flex items-center absolute inset-y-0 end-0 invisible pointer-events-none opacity-0 motion-safe:[transition:opacity_80ms_ease-out,visibility_0s_linear_80ms]\""
+      ]
+    },
+    "kR": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "kR",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "aa1a44155ddeb37dc8a9a68718187514defb0ac6abc1e02565275c9491a5ab9a",
+      "features": [
+        "exit: { opacity: 0, transition: { duration: 0.08 } }"
+      ]
+    },
+    "GQ": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "GQ",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "2caa2b56567b44fc39a592e635344b07eece668c0920fdbc2927d62bf2913409",
+      "features": [
+        "handoffLayoutId: r,",
+        "withoutModePicker: a,",
+        "modePickerHeld: o,",
+        "modePickerHoldable: s"
+      ]
+    },
+    "KQ": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "KQ",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "ac7b19fa2ca214a6dfd1293f3a4b7542f06bb5566615727ead381b1856a75ccc",
+      "features": [
+        "\"group/chin-trail flex min-w-0 items-center text-muted-as-secondary\"",
+        "modelControlsInChin: r,",
+        "designSystemChip: o,"
+      ]
+    },
+    "HQ": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "HQ",
+      "sourceSha256": "d9aa7c7f690b43147e921fbef5473f2311a1474e316c44e6db5ef07e9fede5bc",
+      "sha256": "3914d0eff5ff62ae0b17ae730ad2b47768ce6b304aa859b5158d7d5cf2bf88a7",
+      "features": [
+        "\"animate-marlin-chin-fade motion-reduce:animate-none\""
+      ]
+    },
+    "lC": {
+      "source": "shared-36-fqRFYwOb.js",
+      "local": "lC",
+      "sourceSha256": "46b37c8c361e9b83b9e10257008f0ace79f91e1ec68a8d20b136de35644b7719",
+      "sha256": "5ae8ef225e6ea22b5daf3f265c682bd77420e55a5d8c33da83d9744fdc14eefa",
+      "features": [
+        "isLocalAgentRoute: e }",
+        "return !e && t;"
+      ]
+    },
+    "mC": {
+      "source": "shared-36-fqRFYwOb.js",
+      "local": "mC",
+      "sourceSha256": "46b37c8c361e9b83b9e10257008f0ace79f91e1ec68a8d20b136de35644b7719",
+      "sha256": "ce09a4c8b91c638906cd292954a4e3eed7a4a668ddb3fc2ad08c8c0b3422b426",
+      "features": [
+        "\"pointer-events-none absolute inset-x-0 flex h-control items-center justify-center\"",
+        "\"whitespace-nowrap text-muted-as-secondary\"",
+        "[data-cds=\"ChatComposerChin\"]"
+      ]
+    },
+    "PT": {
+      "source": "shared-36-fqRFYwOb.js",
+      "local": "PT",
+      "sourceSha256": "46b37c8c361e9b83b9e10257008f0ace79f91e1ec68a8d20b136de35644b7719",
+      "sha256": "15922c1ed1c0f81e13dc5eeb4dc9ade5e9cefab2b3ad8c6fd81df8f31731056c",
+      "features": [
+        "id: \"9HU8vwHwVV\"",
+        "id: \"CI9xffp7fP\"",
+        "isExternalConversation: a = !1"
+      ]
+    },
+    "tO": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "tO",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "9a7599a2d0e2d6e39ddf6116ac83c1a4c5b2f88af861a0145a208bd37c55d40e",
+      "features": [
+        "hubChinControls: t,",
+        "relocateControlsToChin: _, chinControlsInCard: g",
+        "f = d && i && a && o && !s && c && !u,"
+      ]
+    },
+    "t_": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "t_",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "404dba9d6f4cca729fcc5124d3dadda492d81c84eb62e240176c49cdd2fcc999",
+      "features": [
+        "stableDictationAvailable: n, stableVoiceAvailable: r",
+        "return t && (n || r);"
+      ]
+    },
+    "n_": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "n_",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "a9fea19c1d4609bac93377ced3c1d6fb90311b80f8105895f21504f32dfefeaa",
+      "features": [
+        "\"data-testid\": \"chin-mic\"",
+        "holdSecondControlWidth: !0"
+      ]
+    },
+    "k_": {
+      "source": "shared-9-BgdM6Y1f.js",
+      "local": "k_",
+      "sourceSha256": "216efe74f323608b469149c24d4168c15d82711d93a9b5ba7fcdb3dca94931d7",
+      "sha256": "efbfd7be3f3df89e60a8dfa7d2dd7de5a1d30214691d2ee5bc0e17504f5704b8",
+      "features": [
+        "\"flex items-center [&_button]:!rounded\"",
+        "split: !0",
+        "holdSecondControlWidth: o,"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "target": "card.mjs",
+      "sources": [
+        "shared-9-BgdM6Y1f.js",
+        "shared-2-CsjIBQD8.js",
+        "shared-3-IQTrO7Gx.js",
+        "shared-3-IQTrO7Gx.js",
+        "shared-1-D1bGaTaN.js",
+        "shared-26-B-POtn5S.js",
+        "shared-0-CnnWnVrT.js"
+      ],
+      "sha256": "475d72cecec05fadbf2e8e53ce6842eefd3b343b1766e5ee204c5ca6b0c8d4d2",
+      "exports": [
+        "chatComposerCard",
+        "chatComposerRootChain",
+        "chatComposerEditor",
+        "chatComposerMarlinEditor",
+        "chatComposerEditorImpl"
+      ]
+    },
+    {
+      "target": "chin.mjs",
+      "sources": [
+        "shared-8-BqfCbkJd.js",
+        "shared-36-fqRFYwOb.js",
+        "shared-9-BgdM6Y1f.js"
+      ],
+      "sha256": "87199b1b2af7a03a22cb4f630b7a3074f170b91658a4bb7ba216d7b5be5ce32d",
+      "exports": [
+        "chatComposerChin",
+        "chatComposerChinMessages",
+        "chatHubPermissionModes",
+        "chatHubPermission",
+        "chatHubPermissionMessages"
+      ]
+    },
+    {
+      "target": "messages.mjs",
+      "sources": [
+        "shared-8-BqfCbkJd.js",
+        "shared-9-BgdM6Y1f.js",
+        "shared-5-u8kha2eH.js"
+      ],
+      "sha256": "c323450428060d9f03aff852063d137ed7a5a8b235eaf835b91a74f84c8b93f3",
+      "exports": [
+        "chatComposerMessages",
+        "chatPlaceholderRotation",
+        "chatPlaceholderPhrases"
+      ]
+    },
+    {
+      "target": "model-selector.mjs",
+      "sources": [
+        "shared-8-BqfCbkJd.js",
+        "c6eb5f8cf-DNzkXANb.js",
+        "shared-33-DtdykY0y.js",
+        "shared-19-UalAfDtn.js"
+      ],
+      "sha256": "40c0ea6f3c8fec5c96ce5ef356c15c8330fdd1a6d019bdb463acba9a474325da",
+      "sliced": [
+        "kH",
+        "ZH",
+        "QH"
+      ],
+      "exports": [
+        "splitModelName",
+        "modelSelectorPopupClass",
+        "modelSelectorSubmenuPopupClass",
+        "modelSelectorMessages",
+        "modelSelector",
+        "effortMenuMessages"
+      ]
+    },
+    {
+      "target": "send-action.mjs",
+      "sources": [
+        "shared-8-BqfCbkJd.js",
+        "shared-1-D1bGaTaN.js",
+        "shared-36-fqRFYwOb.js"
+      ],
+      "sha256": "004d90adaa4b786edf2b9d899a7e6f9c3a9f6c64712160437f33fee15a4e7eef",
+      "exports": [
+        "chatSendAction",
+        "chatSendMessages"
+      ]
+    }
+  ],
+  "resolved": {
+    "labelRtlBaseAlign": {
+      "source": "shared-33-DtdykY0y.js",
+      "export": "ni",
+      "local": "pI",
+      "sourceSha256": "1fcaa039b040c657e69517217d0defa2cf5c92cb4485911ea9b3d3698dcaa7a9",
+      "value": "[text-align:-webkit-match-parent] supports-[text-align:match-parent]:[text-align:match-parent]"
+    },
+    "labelRtlPartBidi": {
+      "source": "shared-183-B2N6Zy4J.js",
+      "export": "P",
+      "local": "d0",
+      "sourceSha256": "ef19933e2d466d6f2024d69a025682fee0a0ce82c175d4afd30b1109920e4001",
+      "value": "[&:where(:root[dir=rtl]_*)]:[direction:inherit] [&:where(:root[dir=rtl]_*)]:[unicode-bidi:plaintext]"
+    },
+    "cardActionsGap": {
+      "source": "shared-3-IQTrO7Gx.js",
+      "export": "Fc",
+      "local": "Lp",
+      "sourceSha256": "8e08befdcac208adfcd30309fcc4e292a698b253f7accc2c79bdf44fa202b919",
+      "value": "tight"
+    },
+    "editorTestId": {
+      "source": "shared-1-D1bGaTaN.js",
+      "export": "Mb",
+      "local": "mp",
+      "sourceSha256": "bc66aa8473c6bb2c7f6c179732a63f6cb9b8b69572abc2ebaf7c1e31d5eeb0ea",
+      "value": "chat-input"
+    },
+    "editorKindAttribute": {
+      "source": "shared-1-D1bGaTaN.js",
+      "export": "Pb",
+      "local": "yp",
+      "sourceSha256": "bc66aa8473c6bb2c7f6c179732a63f6cb9b8b69572abc2ebaf7c1e31d5eeb0ea",
+      "value": "data-composer-editor"
+    },
+    "editorHostShapeAttribute": {
+      "source": "shared-1-D1bGaTaN.js",
+      "export": "Db",
+      "local": "bp",
+      "sourceSha256": "bc66aa8473c6bb2c7f6c179732a63f6cb9b8b69572abc2ebaf7c1e31d5eeb0ea",
+      "value": "data-chat-host-shape"
+    },
+    "editorDraftPersistedAttribute": {
+      "source": "shared-1-D1bGaTaN.js",
+      "export": "Nb",
+      "local": "xp",
+      "sourceSha256": "bc66aa8473c6bb2c7f6c179732a63f6cb9b8b69572abc2ebaf7c1e31d5eeb0ea",
+      "value": "data-draft-persisted"
+    },
+    "stopTestId": {
+      "source": "shared-1-D1bGaTaN.js",
+      "export": "jb",
+      "local": "gp",
+      "sourceSha256": "bc66aa8473c6bb2c7f6c179732a63f6cb9b8b69572abc2ebaf7c1e31d5eeb0ea",
+      "value": "chat-input-stop"
+    },
+    "sendMotionStyle": {
+      "source": "shared-36-fqRFYwOb.js",
+      "export": "_r",
+      "local": "MT",
+      "sourceSha256": "46b37c8c361e9b83b9e10257008f0ace79f91e1ec68a8d20b136de35644b7719"
+    },
+    "sendTestId": {
+      "source": "shared-1-D1bGaTaN.js",
+      "export": "Ab",
+      "local": "hp",
+      "sourceSha256": "bc66aa8473c6bb2c7f6c179732a63f6cb9b8b69572abc2ebaf7c1e31d5eeb0ea",
+      "value": "chat-input-send"
+    },
+    "composerDockGroupAttribute": {
+      "source": "shared-26-B-POtn5S.js",
+      "export": "yy",
+      "local": "am",
+      "sourceSha256": "c908911d08e9fa275c39f71e0f1f35c1ac65961c285bdd1a233b9745f3b6f5ed",
+      "value": "data-cds-dock-group"
+    },
+    "composerRegionAttribute": {
+      "source": "shared-0-CnnWnVrT.js",
+      "export": "yb",
+      "local": "e_",
+      "sourceSha256": "eb5fb89d8b47627c28969bd1df41f25a49a3e1d6ed91c5af2d980d5847d78ae1",
+      "value": "data-perf-region"
+    },
+    "composerRootDockGroupAttribute": {
+      "source": "shared-26-B-POtn5S.js",
+      "export": "yy",
+      "local": "am",
+      "sourceSha256": "c908911d08e9fa275c39f71e0f1f35c1ac65961c285bdd1a233b9745f3b6f5ed",
+      "value": "data-cds-dock-group"
+    },
+    "marlinBandGap": {
+      "source": "shared-36-fqRFYwOb.js",
+      "local": "pC",
+      "value": 12
+    },
+    "hubPermissionBase": {
+      "source": "shared-8-BqfCbkJd.js",
+      "local": "$K",
+      "value": "default"
+    }
+  },
+  "picks": [
+    {
+      "name": "messages.replyToClaude",
+      "root": "XI",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b6b89751b61315fcb9840661f3b4a7d7037f3353481b4618a3fef76e59a34bb7"
+    },
+    {
+      "name": "messages.howCanIHelpYouToday",
+      "root": "lD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "cefc1bfced53724ab854d875dbfacab9a917874acca7eb8d56f2e50dc52833df"
+    },
+    {
+      "name": "trigger",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "044a1a1d8ac922f847cb86f06ce5930609de698680a43923fd6eea38fd66959d"
+    },
+    {
+      "name": "caret",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "618bdea61ae35f1dbd54233a0839fdb2fee9391d4f7d9014dc88731b2098695c"
+    },
+    {
+      "name": "tooltipWrapperClass",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "0cdaa7d1aa47de441eae6950a4cdb49e5bc781b93c5fa61eca340fbf86cf1988"
+    },
+    {
+      "name": "baseClass",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "4df08cf179681a51d3e21272e79fe3fdcbca893858526254bbecaa93b853d6c0"
+    },
+    {
+      "name": "typeClass",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "87cd641479c7201e7f38c534b2c63622d4740eda3e0965328b380e967d4b09f5"
+    },
+    {
+      "name": "compactClass",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "7a6f30b68dd47340c4e8ad562bc0ad5ae17a8eb89edd0c6c173f28eaf75fae4e"
+    },
+    {
+      "name": "loading",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "3a877fa74b73f5615230023e24eea69243ea5aa3c1824dd67aa8402881e764e9"
+    },
+    {
+      "name": "popupSide",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "ddac3ad1ba253052a07a861e334a0e881be939f0264fa1576f64251fd47acbad"
+    },
+    {
+      "name": "popup",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "e5c3e5f0deb155e6caab69f7a95720b620f3be0300af8207a3f54608e32c4e30"
+    },
+    {
+      "name": "popupCollision",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c5ff308b62203fddc9b00eb73cf65f1f13e3c7297d75a6e77b28c11331d3b06d"
+    },
+    {
+      "name": "popupCollisionTop",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "8de3627d0422bd47430f8733a3caac6d68cb623c4bee1ff0b3b924c4e312cfc7"
+    },
+    {
+      "name": "alignDefault",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "2f1836f1e77e12400fc96b653eccc65a540f65233b61861a93efdb75f67cac2b"
+    },
+    {
+      "name": "emptyClass",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "315c1d333a0583f82c90e103427cb378c2c4baaf99a260e41b058ec476cca1e6"
+    },
+    {
+      "name": "caller",
+      "root": "dn",
+      "source": "c6eb5f8cf-DNzkXANb.js",
+      "sha256": "dfe6be68445aaa8b89b2fdc059da449d22ce8c62217262929126c1665cd823d0"
+    },
+    {
+      "name": "messages.loadingModels",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "9a69ba0b0a2bf4230073792c1d7ddcde48ff5a412e5b33fc0ffbbdfb47481970"
+    },
+    {
+      "name": "messages.defaultModel",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "39f56f48f45e493b7be04ca379580a29e86beffca27b771095e8032fbc0fe565"
+    },
+    {
+      "name": "messages.modelName",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c6a67680bcb7f9e05b3c0a689731fa4fd01b5fa013395d92cffffa5b0a1353eb"
+    },
+    {
+      "name": "messages.selectModel",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b91faa452380b6dd31fc5444a432dad5ed3176a164fc00a143cde2417f857d96"
+    },
+    {
+      "name": "ariaNameJoin",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "ea9169e41d73671359a54ba0d1d78855ee8cfbe8472c0d7db85961c995139200"
+    },
+    {
+      "name": "label.root",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "1593a0f0b3162926f46d112e105629bf7dcc2ceeb25cf56394978190fe519a8b"
+    },
+    {
+      "name": "label.name",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "14e3d23a1e2dbeae7fdb91230165160b1d328870d2f95d360256f30847e25203"
+    },
+    {
+      "name": "label.rtl.when",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "a486930dac4483baf0240080a6560c36f36c95e294c015377f8b47ed5b8e9e58"
+    },
+    {
+      "name": "label.rtl.wrapper",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "bd5c7461b1f7eeed17fab28e6599cc2eb6e7ed65c88d80553d0fcd85ebc39d41"
+    },
+    {
+      "name": "label.rtl.base",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "27544e48bc952e537eb5427ce18856291665a2ca897e6abb0cf7f46e22b8043d"
+    },
+    {
+      "name": "label.rtl.tail",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "088ccd60b8844bc218d6184ecff46f2e5aa189c6ae63098ffb62ebc1ae840614"
+    },
+    {
+      "name": "label.rtl.segment",
+      "root": "OU",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "569a6754d6a7c55d1244f25731bd615d0fd6aa674c630283dfb0dd21e4732764"
+    },
+    {
+      "name": "label.tail",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "ca4196341951270570d694f5c62d864275d4791859ea14651dd71231927f25ac"
+    },
+    {
+      "name": "label.join",
+      "root": "NH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "132069de0100bd6157547c6886519581ea2499322990f4f9ccf936f856217b78"
+    },
+    {
+      "name": "menu.moreModelsTestId",
+      "root": "KH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "522b1c20a5beaf46456a9140eda9f8dc2ac2f45d3fdf65a933df2290b6ed7b38"
+    },
+    {
+      "name": "menu.noMatchesClass",
+      "root": "KH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "35a271009e6449dab5a41e4a743fc230859424ec3a9b673deda51501e04bfbef"
+    },
+    {
+      "name": "messages.moreModels",
+      "root": "KH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "881d4397f898a734807d29c0894068d2a800f7defc6bcc2b054f553c9a5d4c84"
+    },
+    {
+      "name": "messages.searchModels",
+      "root": "KH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "99f12f092314bdc059d254db4e4b19105514b78d53f410cf61176b8b85fe0a93"
+    },
+    {
+      "name": "messages.noMatches",
+      "root": "KH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c1add9d71a39b45443e1ba3a06f2e67f5442b01d3768cf866924b1f56666b526"
+    },
+    {
+      "name": "messages.typeForSkills",
+      "root": "lD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "eb0e8409bab586ab81fefba6128be03ece82f12272da65cdda672d45f1c99553"
+    },
+    {
+      "name": "rotation.interval",
+      "root": "oD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "b98db3f8cee34e18695ab729b9ca754aa8e1ce57e897360680ae555a9246f752"
+    },
+    {
+      "name": "rotation.itemClass",
+      "root": "dD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "2a2da8de730e3c2887ad1156e95d3e1bcd27fcd47e1915b74c3297a395f4ef05"
+    },
+    {
+      "name": "rotation.frame",
+      "root": "dD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "f9a348678abdda999b5b3237436adf420d42c52287a377e34ab5928c667e01ba"
+    },
+    {
+      "name": "rotation.fadeOutClass",
+      "root": "dD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "20cda84ab3011549b5e0570087d50a5f1b6d00d78a69f1f1bb414bf67407e5cc"
+    },
+    {
+      "name": "rotation.fadeInClass",
+      "root": "dD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "7d0a6d734e07a52bc92602dc7e4022fdb5a1491f335f349eba6ef9dc4663cd8c"
+    },
+    {
+      "name": "rotation.bareGate",
+      "root": "dD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "e4e48add8693baeefae2cba96c4decdb9ddcae2ff7beba53bc262873a3c6ae9e"
+    },
+    {
+      "name": "rotation.inlineGate",
+      "root": "dD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "448ec8c949d83ca43065a9a10e97a2e63ea6d29b4462dc2a218218352f863e4e"
+    },
+    {
+      "name": "rotation.overlayArm",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "f824f4194141d4ec13ff10c5f9339b109ce8f9912a35cd9efc614ba4dd1e5b3d"
+    },
+    {
+      "name": "rotation.inlineLayout",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "3f0c32fa1a2cc5faa48edb011f6896ff54f2a50aff9f99fc66ca0b11b1cde15f"
+    },
+    {
+      "name": "messages.legacyModel",
+      "root": "KH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "bd22720182da8dc795d0ceeaf93f2bb2abd2edc870517a8124a19b3c71c6a2af"
+    },
+    {
+      "name": "menu.moreModelsRowClass",
+      "root": "KH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "0b9d0a6c1601c8ac4ce3e767d652df79b7fd47dd738ed24933753f2d064a27c4"
+    },
+    {
+      "name": "menu.row",
+      "root": "WH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "627b934220714784b45952eeb5e3a5cb9076e6830a07266bb46dc32d2e1ae721"
+    },
+    {
+      "name": "menu.rowNameClass",
+      "root": "WH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "4fd46ce51b1a02fcfc12f1f8507fc622579c441d66736de47847638bda5cc92f"
+    },
+    {
+      "name": "menu.badge",
+      "root": "WH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "809728c58fd7c90f86164402eec559a00cc94f457eff91a3115bc8a7f6356847"
+    },
+    {
+      "name": "menu.mutedTailClass",
+      "root": "jH",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "8de0d3001e9de9d753b6b2aeb1c4230417781e036cd6c0f165c1fdc8a5b5b58b"
+    },
+    {
+      "name": "effortMessages.effort",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "16f1848d2eed2c855ff9758e79898cde7194fd37a4513cce60550b2d31956c44"
+    },
+    {
+      "name": "effortMessages.header",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "c76cfecf7599d72880ca5595b2eb3dfd175505b0cfc3d6b42383cf4d8c0de27c"
+    },
+    {
+      "name": "effortMenu.trigger",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "0c062b852c73234b25bc83afff77af6503d84cdc117f235531d5499bcf2f24f5"
+    },
+    {
+      "name": "effortMenu.labelClass",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "cb59002964ab1afa4ed2641d3cd8127c7e0f8b8562e63acfc36d1496df279f90"
+    },
+    {
+      "name": "effortMenu.labelTextClass",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "53e037ec9483cc67b70ccdf5c2c571298c3a90d21b6bc45281b9ddf106ceb9af"
+    },
+    {
+      "name": "effortMenu.hintClass",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "7e2b3f18afa73f80203bc8b298123c1a00c294b40abeae20b72127a8b0438e32"
+    },
+    {
+      "name": "effortMenu.headerClass",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "77151accd664674db78dda36d698feae19374178ab4e0bd1d18d0c0f661b9ef0"
+    },
+    {
+      "name": "effortMenu.popupAlign",
+      "root": "wE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "8f390bd5cd8576b2c21a810fdd03f790fac0607ef665b1312471fd6ff81ca569"
+    },
+    {
+      "name": "effortMenu.optionTestIdPrefix",
+      "root": "TE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "568d5b9cd71c3294797c84ccb5f80958d7e4ab7662d6afaff08db47d13fcc04e"
+    },
+    {
+      "name": "effortMenu.optionNameClass",
+      "root": "TE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "f613aaf84c78f9560cc1f8603467d258b45e4873a493e64c509e12229f100a32"
+    },
+    {
+      "name": "effortMenu.defaultBadge",
+      "root": "TE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "16d30dc9f83850c8a7fb5a6fe6291a791c902541ec2bd669fea3e9a22404f4f8"
+    },
+    {
+      "name": "effortMessages.default",
+      "root": "TE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "3246ca8d1bd975556841b84f670a349944bd2c3235673fad0b6d2bb3a34f69b2"
+    },
+    {
+      "name": "chin.caller",
+      "root": "chinEnd",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "3107943679245a2e551eafaf497b36c3809f33251c0fac09290f472c7484bde7"
+    },
+    {
+      "name": "chin.call",
+      "root": "FQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "62921824e0ef153c395a15152c38dca45671e89241f90971347d0eb458d72ddd"
+    },
+    {
+      "name": "chin.compactPlacement",
+      "root": "AK",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "a416c0efdba9a71c8a211ed09b53d8956ef113e80d65d13cf333bc2465d3619b"
+    },
+    {
+      "name": "chin.triggerClass",
+      "root": "AK",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b0adc7c64c9bc65460b73f673fabc1a351f32ae21fafea66c2034a6400ee5eb7"
+    },
+    {
+      "name": "typeClassRule",
+      "root": "$H",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "abaea3fc98a5592bfcef21564594f394a6bd39fd1141db744a4bcb995b06bcc6"
+    },
+    {
+      "name": "thinkingRow.testId",
+      "root": "hE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "1758a88b7215aefdaf72d3888dad4212b7765b13111a31c081a705d4e058405e"
+    },
+    {
+      "name": "thinkingRow.copyClass",
+      "root": "hE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "a651cba3d2f97d3244ec02d2cfece588c98a19b82b2f77b8b63c3a5693b3c804"
+    },
+    {
+      "name": "thinkingRow.titleClass",
+      "root": "hE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "e29f03096ed501f2340234d71b02727a252e8450c9bf0979aa5908f17d93c7c4"
+    },
+    {
+      "name": "thinkingRow.descriptionClass",
+      "root": "hE",
+      "source": "shared-33-DtdykY0y.js",
+      "sha256": "a594514074d60b09b7e79b2631bec8c7e31bd5a1e5548484d98008fcf7e964a1"
+    },
+    {
+      "name": "card.holder",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "0a63ccb67edd4a76bb8c9a7135a1ceac38553462fcd2da078e9b6e2fac2c350a"
+    },
+    {
+      "name": "card.forceMultiline",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "525532abca4ff82f9ac037513d951148e9368fd27d02b2b8e81e988adf930851"
+    },
+    {
+      "name": "card.twoLineNewWhen",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "89828a353ed14965f6869d21eb2df4e8e423b4bb45bd86477df71dae752a39ed"
+    },
+    {
+      "name": "card.twoLineNewProp",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "e22dd22dc67c636258b5584cb8c39541e680d05e7a87d07249d9c6496c11ca1c"
+    },
+    {
+      "name": "card.className",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "fa8ec8680b5df854b54d6a52d240fcef3ef3b3eca26b47c6b58ffda35be6ee9c"
+    },
+    {
+      "name": "card.branches",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "db7a789df03f96d89884c98bfd04d41a6276d721f992642a03ac2a819fc99856"
+    },
+    {
+      "name": "card.cardFontClass",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "a144ba37ff2b95c4a474caa44e93524f5f632130332b829249cf284f06fc4401"
+    },
+    {
+      "name": "card.twoLineNew",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "38fcb5159c6c068386d7a3a632a818b47333dbd6eb5abe8ac3531a4056d3bf66"
+    },
+    {
+      "name": "card.minLines",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "50a52c4a96a5cd0d0c9e8b9b26b5b3fca4f247c79d210a3360e9611e7fc7cfe4"
+    },
+    {
+      "name": "card.gap",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "d77a25ce29bc2c1d43bd69a5ee6711acca6a4a155735bc38e069ce1798eca083"
+    },
+    {
+      "name": "card.passed",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "9f3d30a1850b62bb23ddec85ce23f89f49541246493b521c6581e1ba73c8efec"
+    },
+    {
+      "name": "card.passedLines",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "43a1241cd01274e4bab6a4d36c6f591d6e63f8dd5819a17f78f01d81ccde7264"
+    },
+    {
+      "name": "editor.ariaLabel",
+      "root": "BD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "9cb24b0c5a8bbaec02b20871dc8cd82376b2458c4510d7de24bff4730aadb265"
+    },
+    {
+      "name": "editor.attributes",
+      "root": "BD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "ca5d3b72653d23680e4927b970ce30cb827c99b10d2f10f126f90dd8388c7604"
+    },
+    {
+      "name": "editor.marlinAriaLabel",
+      "root": "gD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "3537046a03c6a35bb09f5e9d27082ac0a0cfe96168326fddb359b3832fb099bb"
+    },
+    {
+      "name": "editor.marlinAttributes",
+      "root": "gD",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "267c3b2e6504b519742f5ccbd2829275f2c8530e3316e361d2d29683bfd406f5"
+    },
+    {
+      "name": "editor.impl",
+      "root": "av",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "aee6f699d6425de03fea5075e15f0c0bfbf554cfeade780aac1fee89e4a698c3"
+    },
+    {
+      "name": "shell.presentation",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "6503deee019b013e34932de9b8b3c03cd5989e40b549ac784e6c79d764e14ecf"
+    },
+    {
+      "name": "placeholderSpan.attrs",
+      "root": "av",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "4ef846f99ff69122ceef4bba11c8ccb7c30c6b9c328dcf6f19106af52d889ed9"
+    },
+    {
+      "name": "placeholderMotion.enter",
+      "root": "Hm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "bce6e3a83e99b0dd041f99c3dc2eb2d16eeaa7fd52e1e1174c4bd92c6d4f67d2"
+    },
+    {
+      "name": "placeholderMotion.exit",
+      "root": "Hm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "1f7170021bf7dd64fbf535f73b776a6f0a80ccabd369973e829fc7638e6427e8"
+    },
+    {
+      "name": "placeholderMotion.duration",
+      "root": "Hm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "8bc94b504493465217bf8ce86dce8a3b7e6d67cc837cdc9a9500222971b53f16"
+    },
+    {
+      "name": "placeholderMotion.ease",
+      "root": "Hm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "1ad55ae12b860b5f8e45ee2737bcfdc4fae4d05a19655415ee88b3ce0c8be8b3"
+    },
+    {
+      "name": "placeholderMotion.presence",
+      "root": "Hm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "2a30e0a5641f70b6dc2f323a18ae100e559c8756ffce8cb7e41a9797ab6ef96b"
+    },
+    {
+      "name": "placeholderMotion.style",
+      "root": "Hm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "c05be5df96c21a97311c99e1978d508c96218e1c6aae1670e35949bd7e78947a"
+    },
+    {
+      "name": "stop.doubleClick",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "660193ac1f915c5b4a6c13d596978c1ec68d7e8c22e25c9e554135b7b30ed980"
+    },
+    {
+      "name": "stop.stopArmProps",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "6e031218e3032b7faa474feb2e844578c3d56260bb1ade7b4f2654ffbc8862d0"
+    },
+    {
+      "name": "stop.destructure",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "ffed73dde358378720e69d5e4adfc3c081611a125a1f183cb40546a771eb3a87"
+    },
+    {
+      "name": "hub.pickersClass",
+      "root": "Aw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "17be243f9db021f0598f4b2308c87b89a0debdda16c6539cede4478fda6aea60"
+    },
+    {
+      "name": "hub.spacer",
+      "root": "Aw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "d7b2905595ecc725ca1cc9e05942386dc98ad6962bf71652e9133a172eaf4f88"
+    },
+    {
+      "name": "hub.end",
+      "root": "Aw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "bfe29c1b8517723ab452f77b499f131e7709b42aea682fab67f53d5e153044ff"
+    },
+    {
+      "name": "hub.row",
+      "root": "Aw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "95ab1f556529d354c883240756ca4ca002edbbb3bf608cf135f9ddecfcd72d67"
+    },
+    {
+      "name": "hub.chin",
+      "root": "Aw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "7ac2a5f83b6d16815950f26dfb25939dfa0775f51a3c718b9fb77ed3593efed6"
+    },
+    {
+      "name": "hub.projectSlot",
+      "root": "jw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "8a745bcbeb0b7a3c6a8834d8214f6036c7fdd05be2593d7ab83071e6e3dbf789"
+    },
+    {
+      "name": "hub.permissionSlot",
+      "root": "cw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "025a1e1ba487c5a0c2fe28338ac4dd7f400ffd9ea949ac010c5f64d2f6e6c7a5"
+    },
+    {
+      "name": "hub.permissionSizer",
+      "root": "cw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "0c43b13d9a6fc5a127424c906bc94cf2dfda04fd9fdf2747f31de3d9258ed337"
+    },
+    {
+      "name": "hub.sessionTrigger",
+      "root": "aw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "98fd3b66a2b6e23943664731b0db7b59725dbdbab567edef6eb53cf4926d708a"
+    },
+    {
+      "name": "hub.coworkLeading",
+      "root": "chinEnd",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "4a27948bf4fbcd35df790e3d44cd35f42a9f1a895cc2045bef3412ac238be58e"
+    },
+    {
+      "name": "hub.messages.projectOrFolder",
+      "root": "chinEnd",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "b6fdd08bbbf7a21664019925107048b22cb4e38faaf0113c736b95ea72237c46"
+    },
+    {
+      "name": "hub.messages.project",
+      "root": "chinEnd",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "9577ad72db204db5f02c6d9d793f00323f25445627d73b4271fc3a7940043d1b"
+    },
+    {
+      "name": "perm.ow",
+      "root": "ow",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "1169ed8d23227477f03d86c1d4d27d7e4d89f8af66c904d75858910a45fd4b87"
+    },
+    {
+      "name": "perm.sizer",
+      "root": "cw",
+      "source": "shared-19-UalAfDtn.js",
+      "sha256": "e0cde80af29f939fae262c2d4c20ca23d02ff94d626bfb9234325c6825c0b7ae"
+    },
+    {
+      "name": "perm.eqCowork",
+      "root": "eq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "3c3f648fc2742d283252321fc8ff950bb1af9eba5c2e505f7d3faf25760bb2f4"
+    },
+    {
+      "name": "perm.autoRule",
+      "root": "tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "d2ec17358e22cf1e158aee00d2e753c2fddcc59d6a9efaa6acf6e39903b416fd"
+    },
+    {
+      "name": "perm.fallback",
+      "root": "nq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "06d61ec1af8ee7090203cb11fa7bacb6082d57c88aa6f0a0b903e060551ede47"
+    },
+    {
+      "name": "perm.iq.flags",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "f76a1ff1653b1168d58f2eb6a408c163a2e8982ef5f1f551051df7c6477274b2"
+    },
+    {
+      "name": "perm.iq.default",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "3b4afb591b51b2c1101946d90fba441c21c077382afe2cc35a1557d3bb8e5987"
+    },
+    {
+      "name": "perm.iq.auto",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "99dc310ae024a7ad9b70d3ee74088fd6a49fac3948f2da45cb0e30baa963c44b"
+    },
+    {
+      "name": "perm.messages.manual",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "387e74c94433d5b63508d06a2b894329187b5816a01e15eed9aa807923f26787"
+    },
+    {
+      "name": "perm.messages.auto",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "514645785cef5553651dce4a6db656cce2a6a2a6ff6cbbb23394a79a1f82f4c0"
+    },
+    {
+      "name": "perm.messages.manuallyApprove",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "9c60c8c019323b4e6834f8b73a495ff8d345939497f09e783622fdbdb7927d03"
+    },
+    {
+      "name": "perm.messages.automaticallyApprove",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "d83a41f2a27b2770b11bf4a70cc52c617ab441b21f1883884ae6d8bdb20d9d44"
+    },
+    {
+      "name": "perm.messages.manualDescription",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "102796e10d12a49b7ae1951639db8e1ac45a0bceafc42cd3de8d5562dbe8e506"
+    },
+    {
+      "name": "perm.messages.autoDescription",
+      "root": "iq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "9408ac84ec776f968fbbd5715b2a0ab814e6f29e9aae466966606d23f478c26e"
+    },
+    {
+      "name": "perm.messages.permissionMode",
+      "root": "Tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "670227390a8b3f8d4a283c4968acb5b23708aa2d5534ddc0d14981e447883343"
+    },
+    {
+      "name": "perm.kJ.sessionType",
+      "root": "kJ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c54ad935c05bad86bac1b2a25d0dde21b8a99c9a9dafa39a2422c21506eef445"
+    },
+    {
+      "name": "perm.kJ.place",
+      "root": "kJ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "d9b7809fa60c99297ff8e268004a7a6149a130cfdae4cbbb02616d6484c8c058"
+    },
+    {
+      "name": "perm.kJ.call",
+      "root": "kJ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "884228c971f2a7defacd8cfa2eea6ee80da186acf1b589009de35d515768d941"
+    },
+    {
+      "name": "perm.wq.popup",
+      "root": "wq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "d5fd766a6160409ea908c2731b619416219053a541c1f768125fcd8aceff3582"
+    },
+    {
+      "name": "perm.wq.width",
+      "root": "wq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c73b6ec5031fc2646e74c1c8aa425a8d09fa42de7f12a4a6d9490d8973a6b36c"
+    },
+    {
+      "name": "perm.wq.wrapper",
+      "root": "wq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "1912e69ddeafd970ee6fe15c0c9ecbb184bf65061ad38863fdea4d1dcbcd4631"
+    },
+    {
+      "name": "perm.wq.tooltip",
+      "root": "wq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "4b00fd9e94f0ccc5db760ce4b8c0043a604b2ea250f61d202b3e7f39f832f53e"
+    },
+    {
+      "name": "perm.wq.closedTooltip",
+      "root": "wq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "8e8ababc8730646de733d2c6da0c7b81a6fef251f1ac526eeae788fbb91ed069"
+    },
+    {
+      "name": "perm.wq.text",
+      "root": "wq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b69e8fcebbbad7a9cb064c8f7643f86f0c4243cb3d77f1b0e1e84157688d8499"
+    },
+    {
+      "name": "perm.Tq.captioned",
+      "root": "Tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "39e2b9dd2c7120f59a1cd00c2df1dbb9549822da8fa16e5c6b51b1363ea0aff3"
+    },
+    {
+      "name": "perm.Tq.configCall",
+      "root": "Tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "2132e3bd6662aeb606bf9f220d2b27d823f57c87dde1c418b392947cdd6b8ad8"
+    },
+    {
+      "name": "perm.Tq.inline",
+      "root": "Tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b43e3e6402a2118d3a9b202a11dd105270f371ae7f66ac365cb8d35a0efd709c"
+    },
+    {
+      "name": "perm.Tq.tooltip",
+      "root": "Tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "233ac1a8c5f43b6fdd342840c157df17428912d9cf457cf938d97bd190b71162"
+    },
+    {
+      "name": "perm.Tq.item",
+      "root": "Tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b4d68cf550c0306887f2160be77e08fac25e15adf4999bd32ec8794ea5e2ae62"
+    },
+    {
+      "name": "perm.Tq.group",
+      "root": "Tq",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "5462a72de9593b3bdc9a179bd896a17177514472ea645b827c61339f69803c41"
+    },
+    {
+      "name": "shell.dO",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "bba81e8b74c536049e9b28abc7f0abd1d785cde063469c45d5a9ddc1d5cd65e0"
+    },
+    {
+      "name": "shell.fieldsetTag",
+      "root": "Bp",
+      "source": "shared-3-IQTrO7Gx.js",
+      "sha256": "c307fe1c44cb910ddd05f7b269bcf9a462ad4dcdbe0832902ef8097e53a49a0e"
+    },
+    {
+      "name": "shell.fieldsetRegion",
+      "root": "Bp",
+      "source": "shared-3-IQTrO7Gx.js",
+      "sha256": "c0eb6493976358b8dbfa9cfab794000d012f1be8c4578061c8e00a0f2c2487f6"
+    },
+    {
+      "name": "shell.fieldsetClass",
+      "root": "Bp",
+      "source": "shared-3-IQTrO7Gx.js",
+      "sha256": "0bedac5bde38fdabcf101c714cda00af5d878b2ad340abcff8d7b719287a4a3e"
+    },
+    {
+      "name": "shell.fieldsetCall",
+      "root": "dO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "18349b6836cef04118cc5323beab420d2a3c1d6fa70e2e76708da6b757bdc8d3"
+    },
+    {
+      "name": "shell.groupClass",
+      "root": "dO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "d090be69e2b9f2f8df514ecc86ea99f42d7f2591e49827d610ac86ec50d1c67d"
+    },
+    {
+      "name": "shell.groupAttr",
+      "root": "dO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "f67765a8dee2e68b874abd181b7305378f53e24d159bd7b8b61e5d604623ce9b"
+    },
+    {
+      "name": "phrases.inlineArm",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "4185b3d6c17b99d357d41bd8ac3b62db62d63011b8da638ac2060881349f33f8"
+    },
+    {
+      "name": "phrases.inlinePlaceholder",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "0b2fbef5d2b8277b71a40db95726a0615ed6a1faa731f6ff3cd50f1d022208c1"
+    },
+    {
+      "name": "phrases.interval",
+      "root": "Bm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "deaddd2b53312263643223619fd96d8abab6c581784233b8d499efe1a8524b54"
+    },
+    {
+      "name": "phrases.stop",
+      "root": "Bm",
+      "source": "shared-5-u8kha2eH.js",
+      "sha256": "9399ed4278e24881af1caa6a28c77770c51d5df6d3569e0a63e39f672ad861e3"
+    },
+    {
+      "name": "editor.hostShape",
+      "root": "Ov",
+      "source": "shared-2-CsjIBQD8.js",
+      "sha256": "38c3dd43896c1a8f041d02e7deb7bcf3177b0171d4a2465643b668bfbc6df18c"
+    },
+    {
+      "name": "editor.implPlaceholder",
+      "root": "av",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "9b65e327d53ccd72c5e3729a860499d9c4454997a8b973e0f0174233b30f5479"
+    },
+    {
+      "name": "send.idleArm",
+      "root": "VR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c674d8446e6de7d7d95c0099f3b05afe987ea811b82567c81e359c91dad7ca38"
+    },
+    {
+      "name": "send.idleKey",
+      "root": "VR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "9f8ee4238d004467eee49c33e9feb708c59e81747c6262f95b33f890ad8f37b6"
+    },
+    {
+      "name": "send.stopArm",
+      "root": "VR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "0322776b89488c0de205c81d09ca5e34f04717dc59ba994ac5ab1802d4322b89"
+    },
+    {
+      "name": "send.gr",
+      "root": "GR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "365e4144b7795576f2c37e0839273cfd69a3a6478aeda5c995e4feb3b32b4bae"
+    },
+    {
+      "name": "send.wr",
+      "root": "WR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "1139e90499ff10beabc55e985e5194b2a43c22fa941939c6ad8a7d773f1c9187"
+    },
+    {
+      "name": "send.tzEnter",
+      "root": "tz",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c04db887bf36bc977fd25026cd223db124500d675ec568c9c781564597305553"
+    },
+    {
+      "name": "send.look",
+      "root": "tz",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "32c7a1e48ede57aa91666a07370517c6453c42061b6fb44c5487dbc903d9c576"
+    },
+    {
+      "name": "send.button",
+      "root": "tz",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "6d0ad176e57169cefd91b983f41d0ce64d32c19cb5dabe36f54a30dc9b6b7437"
+    },
+    {
+      "name": "send.tooltip",
+      "root": "tz",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "565812b7c4fa1253e561d7c63669622db98819714bab550adab971ebfd184b95"
+    },
+    {
+      "name": "send.messages.sendMessage",
+      "root": "tz",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "1e4b37d5fa3cbf4973a0dcdcd7d8fe25458706f81a3b9777ae9f41405ccb400c"
+    },
+    {
+      "name": "send.motionStyle",
+      "root": "kR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "e8acb4845115b3a360b1a09fe45e929da80522a45b3d2e84baf0e177acb3941c"
+    },
+    {
+      "name": "stop.messages.stopResponse",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c921d13232456c820be46e4d75988f89a919baa53201f5d76bc21bba5e967c97"
+    },
+    {
+      "name": "stop.states",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "2c645ff84d75981ebd083bdd91b32d0c48ea8ba518133eeeba9a9bc00ffe5f21"
+    },
+    {
+      "name": "stop.midTurn.replaces",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "4b0cb3d683a6afb63b6de6602a27a5af0199cfeb4961f2a03fe04cea53245b90"
+    },
+    {
+      "name": "stop.midTurn.sendArm",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b8ae498fa69c45f0f2eb07f275e76be85c7de9b41e6ee556699e0a243f43e7a3"
+    },
+    {
+      "name": "stop.midTurn.stopArm",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "94c68649393cca9617b5e3ecd0f7b66a00f898779dc790fc9df925849e26de2b"
+    },
+    {
+      "name": "stop.ghost.look",
+      "root": "$R",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "b23825a73749d96b7e8c6f02a877fc30c21f6eb6bb59f472de289bbb7d07d742"
+    },
+    {
+      "name": "stop.ghost.button",
+      "root": "$R",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "ab97e41da0b19b5c6ed162138b5c2a57c4c9caf17e2d5f65df212b244bd94ddf"
+    },
+    {
+      "name": "stop.ghost.tooltip",
+      "root": "$R",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "762b265620fd76353cd12584c24cce8f7ca0c2a08cb8c877b049ccb908662c1e"
+    },
+    {
+      "name": "stop.ghost.label",
+      "root": "$R",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "c921d13232456c820be46e4d75988f89a919baa53201f5d76bc21bba5e967c97"
+    },
+    {
+      "name": "stop.escapeHint",
+      "root": "JR",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "2de0050535952ec61d385e7b83d0bd5e7da71ebf32b7b6f437eca9759494c63a"
+    },
+    {
+      "name": "marlin.leading",
+      "root": "KQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "41c76f0f9871a70d16a1e37ee97f5d9b1b1bbebdb41fb57a99cdbfa7aaf6040e"
+    },
+    {
+      "name": "marlin.trailing",
+      "root": "KQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "066805f4533df4bd77bca4ef5fdfca0421977bf5ee5c5398f5f0830543c703ab"
+    },
+    {
+      "name": "marlin.trail",
+      "root": "KQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "88b8cbfe5effc8ce2037aedd0bda2d4479bac104bd66b185c212ad3336959ea5"
+    },
+    {
+      "name": "marlin.centredArm",
+      "root": "KQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "3d17da497b730d8a1b4e21d2d69cb24726cd955c1a7bd5f791118cde6abe1536"
+    },
+    {
+      "name": "marlin.part",
+      "root": "KQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "3c2d406b786b133ef0d11b346bc5b338b07bd43cbef595e17c3b8909fc900eb2"
+    },
+    {
+      "name": "marlin.fade",
+      "root": "HQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "7046777b0c4fc4429cf7c853e50117589a507b4adc53aaca8259977a83a72f3d"
+    },
+    {
+      "name": "marlin.centredSource",
+      "root": "GQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "4286c488fc867847fcc4410f0ba63ac8ba4d8487bfc36718c77d29824ed6b527"
+    },
+    {
+      "name": "marlin.band.frame",
+      "root": "mC",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "f7ddf27c32557d87ad6183e1573c73b78bd1c1d6caee50abe9a0d804a97e5fa2"
+    },
+    {
+      "name": "marlin.band.text",
+      "root": "mC",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "4082160b1dc139d8b813b7eaea4127aec069be299737e0d01032eed978166cdc"
+    },
+    {
+      "name": "marlin.band.gap",
+      "root": "mC",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "8d417bbb7c965fa0383401d1c49a18d8f1e25343a286949516eed39323587d03"
+    },
+    {
+      "name": "marlin.band.placement",
+      "root": "mC",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "987616befb896153af122979cfc417584150bbd2991f44c5635d92114ca70ec1"
+    },
+    {
+      "name": "marlin.end",
+      "root": "FQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "a346b3dbb47dd46d62151f5885a15b5b7a042dc25b800da0b81a4048ae05389a"
+    },
+    {
+      "name": "marlin.ring",
+      "root": "FQ",
+      "source": "shared-8-BqfCbkJd.js",
+      "sha256": "508ee64e64cc643ba10e13cb2f3dc8a783c7c612e968338a63888ee32f67f3ba"
+    },
+    {
+      "name": "marlin.relocated",
+      "root": "fO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "59c989f2f5e03cfcac785c14be13da5f6b5222ae82312f8bcaa5c44ac20d7485"
+    },
+    {
+      "name": "marlin.relocateRule",
+      "root": "tO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "af58fe581e79d4fdd61a612a2802eeb35dbd9ca006a5f1b0169465eea3a0e8a3"
+    },
+    {
+      "name": "marlin.hubSource",
+      "root": "gO",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "79324b13f8c196f36c250fa232ef1b5b0637071701a44661061043e7d3726316"
+    },
+    {
+      "name": "marlin.hubRule",
+      "root": "lC",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "eb47bdf10d00f40f0a9f0ca21d121be8d63ab930bd8d4b1075d38b3e246c5cb7"
+    },
+    {
+      "name": "marlin.placeholderGate",
+      "root": "PT",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "12924864a26132e4017bda890316726e3e80d6b1cc0b0bcc3a08a0e550fa795a"
+    },
+    {
+      "name": "marlin.messages.reply",
+      "root": "PT",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "5f5b9753c4384cd4d658dd252a6c95fea13687cc11acdf821a1e54703feeb907"
+    },
+    {
+      "name": "marlin.messages.writeMessage",
+      "root": "PT",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "5be2168dc68a6b20c7bc0214174d31a30dd26b72f4883e7c459d5fe2cfc6829f"
+    },
+    {
+      "name": "marlin.agentGate",
+      "root": "PT",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "e0f72293f702222dac51f00bb365b1da270a1881cbc7511d36c527da2f6e9d5f"
+    },
+    {
+      "name": "marlin.answeringGate",
+      "root": "PT",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "d9d2a913ec73865b64a156ed11b6a28a2ffac429cde741f47cfbdbaf28ef5f78"
+    },
+    {
+      "name": "marlin.messages.agentMode",
+      "root": "PT",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "1e9e1704d13aca0620c0ac3d6f5b23c70f78571d4cbe08d3ba194a22446aa09b"
+    },
+    {
+      "name": "marlin.messages.replyDirectly",
+      "root": "PT",
+      "source": "shared-36-fqRFYwOb.js",
+      "sha256": "2afb7944bc71091f11935dc817fcd5242ffb69f0958e31fed103a6513904dbbd"
+    },
+    {
+      "name": "marlin.mic.rule",
+      "root": "t_",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "00999f860dc80204994f8e101324279902a2c9a9cf9b82a2fbbc332f74f4378a"
+    },
+    {
+      "name": "marlin.mic.frame",
+      "root": "n_",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "5349a36f3d74aac1e4ad1cfa428198177f37092fc422ff92b448577e25e74670"
+    },
+    {
+      "name": "marlin.mic.testId",
+      "root": "n_",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "72a8747dfa41fc17cdf4ca13d6fd3bfaf1e6bbd304ad7fa61b72e7eec4175150"
+    },
+    {
+      "name": "marlin.mic.states",
+      "root": "n_",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "f7c525db5911276786e984cbec6bfbae01b5e25ae5399bbc13f4d4d672bef929"
+    },
+    {
+      "name": "marlin.mic.inert",
+      "root": "n_",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "872ea1766982d4ab13fb7f9a3c3b62e67c1d2f396f9503740ceb59bc8e78f9c2"
+    },
+    {
+      "name": "marlin.mic.split",
+      "root": "k_",
+      "source": "shared-9-BgdM6Y1f.js",
+      "sha256": "c7a6dd7ed80916b0de41f93a07fe708be9bddb6ea5cfc1f3f3f37d747989fbcd"
+    }
+  ]
+}
